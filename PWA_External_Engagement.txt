@@ -1,0 +1,1556 @@
+# MODULE 013 — PWA & EXTERNAL ENGAGEMENT
+
+## Complete Final Documentation
+
+---
+
+# PART I — MODULE FOUNDATION
+
+## 1.0 Introduction
+
+Module 013 — PWA & External Engagement is the external-facing half of the Smart Comrade ecosystem. It is where the platform leaves the student environment and meets the wider academic, professional, and commercial world. It is also where the platform must protect students most carefully, because this is where the boundary between "internal collaboration" and "external visibility" is enforced.
+
+The module provides:
+
+- A Progressive Web Application (PWA) that runs in a browser
+- A separate user ecosystem for external participants
+- A showcase where eligible student work is visible
+- An engagement pipeline where external users request relationships with projects
+- A communication relay where approved relationships exchange messages
+- A moderation and verification layer for external users
+- A boundary enforcement layer that protects student data
+
+Module 013 does not own student projects. It reads them. It does not own student data. It requests it, with consent. It does not own external users. It verifies them and mediates their interactions.
+
+## 1.1 Guiding Principles
+
+1. **Students should never be directly reachable by external users.**
+
+2. **External users should never reach internal systems directly.**
+
+3. **Every cross-boundary interaction is mediated, consented, scoped, and audited.**
+
+4. **Preview before verification.** An unverified external user can tour the system but cannot perform actions.
+
+5. **Profile-first verification.** An unverified user can edit their own profile to submit verification details.
+
+6. **Object-mediated interaction.** External users interact with objects (pitch cards, challenges, opportunities), not students.
+
+7. **Consent at every step.** Publication, engagement, relationship, and sponsorship each require consent.
+
+8. **Witness-based governance.** Sponsorships are witnessed by Regional and Super Admin, not approved by them.
+
+9. **Higher moderation standard.** External users are held to a higher standard because they interact with students.
+
+10. **One backend, two frontends.** The PWA and the App share the same backend, identity, and authorization.
+
+## 1.2 Scope
+
+**In scope:**
+
+- PWA frontend
+- External user registration
+- External user verification and onboarding
+- The Relay Service
+- Showcase browsing and discovery
+- Engagement requests
+- Relationship lifecycle
+- External user dashboard
+- External messaging
+- External user profile
+- Opportunity posting
+- Sponsorship (PWA side)
+- Moderation of external users
+- Integration with Modules 005, 006, 008, 009, 012, 014
+
+**Out of scope:**
+
+- Student-side functionality (Module 006 and others)
+- Internal project development (Module 006)
+- Internal communication (Module 007)
+- Internal assessments (Module 005)
+- Financial transactions (Module 012)
+- System administration (Module 014)
+
+## 1.3 Position in the Ecosystem
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                    Smart Comrade Ecosystem                  │
+├──────────────────────────┬──────────────────────────────────┤
+│   Native App             │   PWA                            │
+│   (Students)             │   (External Participants)        │
+│                          │                                  │
+│   - Groups               │   - Showcase browsing            │
+│   - Units                │   - Engagement requests          │
+│   - Assessments          │   - External user profiles       │
+│   - Projects (internal)  │   - Opportunity posting          │
+│   - Leadership           │   - Mentor/student matching      │
+│   - Communication        │   - External evaluation          │
+│   - Financial            │   - Sponsorship (witnessed)      │
+└──────────────────────────┴──────────────────────────────────┘
+                          │
+                          ▼
+              ┌───────────────────────┐
+              │   Backend Services    │
+              │   (Shared core)       │
+              │                       │
+              │  Relay Service        │
+              │  Consent Service      │
+              │  Verification Service │
+              │  Notification Service │
+              │  Audit Service        │
+              └───────────────────────┘
+```
+
+## 1.4 Terminology
+
+| Term | Meaning |
+|---|---|
+| **PWA** | Progressive Web Application — the external-facing browser environment |
+| **External User** | A verified participant who is not a student |
+| **Relay Service** | The mediator between external users and internal systems |
+| **Pitch Card** | The public representation of a student project |
+| **Engagement Request** | A request from an external user to contribute or sponsor |
+| **Relationship** | The governed, scoped, consented connection after a request is accepted |
+| **Verification** | The process of establishing an external user's legitimacy |
+| **Witness** | A Regional or Super Admin who records a sponsorship agreement (does not approve) |
+
+## 1.5 Relationship with Other Modules
+
+| Module | Relationship |
+|---|---|
+| 001 — Identity & Auth | Provides external user identity |
+| 002 — Academic Structure | Provides institution context for lecturers and researchers |
+| 005 — Assessment | Receives external evaluation invitations and sends results |
+| 006 — Projects & Innovation | Source of pitch cards, challenges, problems, awards, portfolios |
+| 007 — Communication | Provides messaging infrastructure for external relationships |
+| 008 — Mentorship | Provides mentor matching and certification |
+| 009 — Events | Provides public events for external participation |
+| 012 — Financial | Handles sponsorship transactions |
+| 014 — System Administration | Receives audit logs and moderation actions |
+
+---
+
+# PART II — EXTERNAL USER TYPES
+
+## 2.0 The Ten External User Types
+
+Module 013 accommodates ten external user types. Each is a distinct role with defined capabilities, verification requirements, and scope.
+
+| Type | Primary Purpose |
+|---|---|
+| **Lecturer** | Academic engagement, teaching support, evaluation |
+| **Senior Lecturer** | Higher-level academic oversight |
+| **Alumni** | Mentorship, career guidance, industry connection |
+| **Specialist** | Domain expertise, project review, specialist sessions |
+| **Researcher** | Research collaboration, data contribution |
+| **Industry Professional** | Practical guidance, mentorship, recruitment |
+| **Investor** | Funding, sponsorship, incubation |
+| **Organization** | Sponsorship, opportunities, partnerships |
+| **Mentor** | Structured academic/practical mentorship |
+| **Community Representative** | Community problem submission, impact |
+
+## 2.1 Roles, Not Behavior Modes
+
+These are distinct roles. A single person may hold more than one role if they satisfy the verification requirements for each. A lecturer can also be a mentor. An investor can also be a sponsor. But each role has its own permissions and its own verification.
+
+## 2.2 Role Capabilities Matrix
+
+| Capability | Lecturer | Senior Lecturer | Alumni | Specialist | Researcher | Industry Pro | Investor | Organization | Mentor | Community Rep |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Browse showcase | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Send contributor request | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | ✅ | ✅ |
+| Send sponsor request | — | — | — | — | — | ✅ | ✅ | ✅ | — | — |
+| Post opportunity | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Provide mentorship | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | ✅ | — |
+| Serve as external evaluator | ✅ | ✅ | — | ✅ | ✅ | ✅ | — | — | — | — |
+| Serve as project supervisor | ✅ | ✅ | — | ✅ | ✅ | — | — | — | ✅ | — |
+| Submit community problems | — | — | — | — | — | — | — | — | — | ✅ |
+
+## 2.3 Verification Requirements
+
+| Type | Documents Required | Approval Authority |
+|---|---|---|
+| Lecturer | Institutional email, referee | Institution + Platform |
+| Senior Lecturer | Institutional email, senior referee | Institution + Platform |
+| Alumni | Alumni record, ID | Platform |
+| Specialist | Credentials, reference | Platform + Specialist panel |
+| Researcher | Institutional affiliation | Institution + Platform |
+| Industry Professional | Employment letter, ID | Platform |
+| Investor | Org registration, KYC, financial standing | Platform + Compliance |
+| Organization | Registration, KYC, representative ID | Platform + Compliance |
+| Mentor | Certification, experience, referee | Platform + Mentorship module |
+| Community Rep | Community authorization | Platform + Regional Admin |
+
+---
+
+# PART III — ONBOARDING AND VERIFICATION
+
+## 3.0 Onboarding Flow
+
+```
+External user visits PWA
+        │
+        ▼
+Selects user type
+        │
+        ▼
+Completes minimal registration (name, email, password)
+        │
+        ▼
+Email verification
+        │
+        ▼
+Preview mode activated
+        │
+        ▼
+User tours the system (browse only, profile edit allowed)
+        │
+        ▼
+User submits verification documents via profile
+        │
+        ▼
+Automated checks (email domain, document format)
+        │
+        ▼
+Manual review (Platform / Institution / Compliance)
+        │
+        ▼
+Approved → full access per role
+Rejected → account denied with reason
+Pending → still in preview mode
+```
+
+## 3.1 Preview Mode — Confirmed Rule
+
+An unverified external user can:
+
+- Log in with a verified email address
+- Tour the system (browse the public showcase)
+- View public pitch cards
+- View public challenges
+- View public problem statements
+- View public events
+- **Edit their own profile** — this is the only action allowed
+- Submit verification documents through the profile
+
+An unverified external user **cannot**:
+
+- Send engagement requests
+- Form relationships
+- Post opportunities
+- Send messages
+- Participate in any transaction
+- Access any internal data
+- Perform any other action
+
+**Rationale:** The user sees what the platform offers before committing to full verification. This reduces abandonment. Profile editing is allowed because the user must be able to submit their verification details.
+
+## 3.2 Verification States
+
+| State | Meaning | Access |
+|---|---|---|
+| **unverified** | Registered, email verified | Preview mode |
+| **pending** | Verification documents submitted, awaiting review | Preview mode |
+| **under_review** | Being reviewed by authority | Preview mode |
+| **approved** | Verified | Full access per role |
+| **rejected** | Denied | Cannot log in |
+| **suspended** | Temporarily restricted | Preview mode only |
+| **revoked** | Permanently removed | Cannot log in |
+
+## 3.3 Profile Editing in Preview Mode
+
+An unverified user can edit:
+
+- Full name
+- Profile image
+- Organization
+- Role in organization
+- Expertise areas
+- Bio
+- Contact phone
+- Verification documents
+
+An unverified user cannot edit:
+
+- Email (must reverify if changed)
+- User type (would require new verification)
+- Verification status
+
+## 3.4 Re-Verification
+
+Some external types require periodic re-verification:
+
+| Type | Re-verification Interval |
+|---|---|
+| Lecturer | Annual (or when affiliation changes) |
+| Senior Lecturer | Annual |
+| Industry Professional | Annual |
+| Investor | Annual |
+| Organization | Annual |
+| Mentor | Per certification cycle |
+| Alumni | Never (one-time) |
+| Specialist | Every 2 years |
+| Researcher | Every 2 years |
+| Community Rep | Every 2 years |
+
+**V1 Implementation:** Structure exists. Enforcement begins in V2. V1 supports manual re-verification triggered by the platform.
+
+## 3.5 Verification Workflow
+
+```
+User submits verification documents
+        │
+        ▼
+Automated pre-checks
+        ├── Email domain format
+        ├── Document format
+        ├── Duplicate detection
+        └── Basic validity
+        │
+        ▼
+Manual review queue
+        │
+        ├── Platform reviewer
+        ├── Institution reviewer (if institution-specific)
+        └── Compliance reviewer (if financial)
+        │
+        ▼
+Decision
+        ├── approve → full access
+        ├── reject → reason recorded
+        └── request more info → user notified
+```
+
+## 3.6 Verification Record
+
+Every verification produces an immutable record containing:
+
+- User ID
+- User type
+- Documents submitted
+- Reviewers assigned
+- Review timeline
+- Decision
+- Decision reason
+- Verification expiration (if applicable)
+
+---
+
+# PART IV — THE RELAY SERVICE
+
+## 4.0 What the Relay Service Is
+
+The Relay Service is the architectural heart of Module 013. It is the mediator between external users and internal student systems. It enforces every boundary, every consent, every scope.
+
+**The Relay Service:**
+
+- Verifies the external user's identity
+- Ensures the relationship exists before delivering messages
+- Applies the relationship's scope rules
+- Logs every interaction for audit
+- Blocks communication if the relationship is terminated
+- Never reads message content for interpretation
+- Never exposes internal student data to external users
+- Never exposes external user data to students beyond what was consented
+
+## 4.1 Why a Relay
+
+- **Students should never be directly reachable by external users.** Without a relay, an external user with an approved relationship could message a student outside the scope.
+- **External users should never reach internal systems directly.** Without a relay, an external user could probe the API for student data.
+- **Relationships must be enforced, not assumed.** The relay checks the relationship on every interaction.
+- **Audit must be complete.** Every cross-boundary interaction is logged by the relay.
+
+## 4.2 Relay Flow
+
+```
+External user sends message
+        │
+        ▼
+Relay Service receives
+        │
+        ├── Verify external user is verified
+        │
+        ├── Verify relationship exists and is active
+        │
+        ├── Verify message is within scope
+        │
+        ├── Verify recipient is permitted
+        │
+        ├── Apply rate limits
+        │
+        ├── Verify consent is current
+        │
+        ├── Flag for moderation if content rules triggered
+        │
+        ├── Log the interaction
+        │
+        ▼
+Deliver to internal project
+        │
+        ▼
+Project owner / team receives message
+        │
+        ▼
+Response follows the same path in reverse
+```
+
+## 4.3 What the Relay Enforces
+
+| Rule | Enforcement |
+|---|---|
+| External user must be verified | Reject if not approved |
+| Relationship must exist | Reject if no active relationship |
+| Message must be in scope | Reject if outside relationship purpose |
+| Recipient must be in scope | Reject if recipient not part of relationship |
+| Rate limits | Reject if rate exceeded |
+| Consent must be current | Reject if consent revoked |
+| Content rules | Flag for moderation, do not reject silently |
+
+## 4.4 What the Relay Does Not Do
+
+- Does not read message content for interpretation
+- Does not store messages beyond what the Communication module requires
+- Does not decide whether a message is appropriate (moderation does)
+- Does not approve relationships (project owner does)
+- Does not verify user identity (verification service does)
+
+## 4.5 Architecture
+
+The Relay Service is a **distinct backend service** with a well-defined interface. It may be implemented as middleware initially, but it is architecturally separate so it can be scaled and audited independently.
+
+---
+
+# PART V — SHOWCASE AND DISCOVERY
+
+## 5.0 The Showcase
+
+The Showcase is the public-facing surface of the PWA. It displays pitch cards and other eligible objects.
+
+## 5.1 Objects Available for External Interaction
+
+| Object | Source Module | What External Users See |
+|---|---|---|
+| **Pitch Card** | 006 — Projects | Title, category, description (1500 chars), problem one-liner (200 chars), optional image, creator display, institution, status, engagement availability |
+| **Challenge** | 006 — Innovation | Challenge description, rules, deadlines, prizes |
+| **Problem Statement** | 006 — Innovation | Approved public problems |
+| **Award** | 006 — Innovation | Award name, recipient, category |
+| **Portfolio Item** | 006 — Projects | Selected verified items (with student consent) |
+| **Event** | 009 — Events | Public events open to external participation |
+| **Opportunity** | 013 — PWA | Internships, jobs, competitions, grants |
+
+## 5.2 What External Users Do Not See
+
+- Internal project workspaces
+- Source code
+- Internal discussions
+- Individual contributions
+- Evaluation rubrics
+- Assessment questions
+- Student personal data beyond consented display
+- Internal communication
+- Any object not explicitly published
+
+## 5.3 Discovery Filters
+
+External users can filter by:
+
+| Filter | Options |
+|---|---|
+| **Category** | Academic, Innovation, Research, Community |
+| **Institution** | List of participating institutions |
+| **Field / Domain** | Software, Hardware, Business, Education, etc. |
+| **Status** | Completed, Ongoing, Awarded |
+| **Engagement Available** | Contributor, Sponsor, Both |
+| **Award-Winning** | Only awarded projects |
+| **Challenge** | Projects submitted to a specific challenge |
+
+## 5.4 What External Users Cannot Filter By
+
+- Student name
+- Team member name
+- Individual contribution
+- Evaluation results
+- Academic performance
+
+Students are not searchable. They appear only through the projects they have consented to publish.
+
+## 5.5 Search
+
+Full-text search is permitted across:
+
+- Pitch card titles
+- Pitch card descriptions
+- Problem statements
+- Tags
+- Categories
+
+Search results do not reveal anything beyond the pitch card content.
+
+## 5.6 Recommendation
+
+The PWA provides limited recommendations based on:
+
+- Categories the user has previously viewed
+- Fields the user has declared interest in
+- Engagement history (if the user has engaged before)
+
+Recommendations must not use student data. They use external user behavior and public object metadata.
+
+---
+
+# PART VI — ENGAGEMENT REQUESTS
+
+## 6.0 What Is an Engagement Request?
+
+An engagement request is a formal expression of interest from an external user to a project. It is the only path by which an external user initiates contact.
+
+Two types exist:
+
+- **Contributor request** — the user wants to join the project as a contributor
+- **Sponsor request** — the user wants to support the project financially, with resources, or as an advisor
+
+## 6.1 Contributor Request Contents
+
+- Requester identity (verified)
+- Requester expertise and background
+- Why they want to contribute
+- What they propose to add
+- Expected commitment level
+- Reference to the pitch card they are engaging with
+
+## 6.2 Sponsor Request Contents
+
+- Requester identity (verified)
+- Organization (if applicable)
+- Type of support (financial, resources, mentorship, other)
+- Proposed amount or resources
+- Expected terms or conditions
+- Duration of support
+
+## 6.3 Request Limits
+
+| Limit | Value |
+|---|---|
+| Maximum pending requests | 5 |
+| Maximum per week | 20 |
+| Maximum per month | 100 |
+| Cooldown after decline | 30 days |
+| Cooling period after 3 consecutive declines | 14 days of no requests |
+
+These limits prevent spam without blocking legitimate engagement.
+
+## 6.4 Request Lifecycle
+
+```
+draft → submitted → delivered → under_review
+    → accepted | declined | withdrawn | expired
+```
+
+| State | Meaning |
+|---|---|
+| **draft** | User is composing, not yet sent |
+| **submitted** | Sent, awaiting delivery |
+| **delivered** | Delivered to project owner |
+| **under_review** | Project owner is reviewing |
+| **accepted** | Relationship created |
+| **declined** | Rejected with reason |
+| **withdrawn** | Requester withdrew |
+| **expired** | No response within 14 days |
+
+## 6.5 Delivery
+
+Requests are delivered to:
+
+- The project owner's PWA-linked notification stream
+- The project owner's in-app notification (via Communication)
+- The project owner's email (if configured)
+
+Requests are never delivered directly to other team members unless the project's governance rules require collective review.
+
+## 6.6 Review
+
+| Request Type | Who Reviews |
+|---|---|
+| Contributor request | Project owner (or team collectively if governance rules require) |
+| Sponsor request | Project owner (with institution notification, then seating) |
+
+**Review period:** 14 days maximum. After 14 days, the request expires.
+
+## 6.7 Decline
+
+If declined:
+
+- Requester is notified with reason (optional)
+- Request is archived
+- 30-day cooldown before re-request on the same project
+
+## 6.8 Withdrawal
+
+The requester may withdraw at any time before acceptance.
+
+---
+
+# PART VII — RELATIONSHIP LIFECYCLE
+
+## 7.0 What Is a Relationship?
+
+A relationship is the state that exists after an engagement request is accepted. It is the governed, scoped, consented connection between an external user and a project.
+
+## 7.1 Relationship Types
+
+| Type | Purpose | Scope |
+|---|---|---|
+| **Contributor** | External user contributes to the project | Scoped workspace access |
+| **Sponsor** | External user supports the project | Sponsor dashboard + reports |
+| **External Evaluator** | External user evaluates submissions | Evaluation scope only |
+| **External Mentor** | External user provides mentorship | Mentorship scope |
+| **External Supervisor** | External user supervises a project | Supervision scope |
+
+## 7.2 Relationship States
+
+```
+pending → active → completed | terminated | suspended
+```
+
+| State | Meaning |
+|---|---|
+| **pending** | Terms agreed, relationship not yet started |
+| **active** | Relationship is in effect |
+| **completed** | Project completed; relationship naturally ended |
+| **terminated** | Either party ended the relationship early |
+| **suspended** | Temporarily paused (moderation, dispute) |
+
+## 7.3 Relationship Formation
+
+```
+Request accepted
+        │
+        ▼
+Terms agreed (purpose, scope, duration)
+        │
+        ▼
+Consent recorded (both parties)
+        │
+        ▼
+Relationship active
+        │
+        ▼
+Communication channel created (via Communication, scoped to relationship)
+        │
+        ▼
+Access granted (scoped to relationship type)
+```
+
+## 7.4 Relationship Termination
+
+**Who can terminate:**
+
+- Project owner (with reason)
+- Team collectively (if governance requires)
+- External user (with reason)
+- Institution administrator (with reason, for policy reasons)
+- Platform administration (with reason, for policy violations)
+- Legal/compliance authority (for legal reasons)
+
+**What happens on termination:**
+
+- Communication channels become read-only
+- Access is revoked immediately
+- Historical records are preserved
+- Both parties are notified
+- Audit entry is created
+
+## 7.5 Relationship Renewal
+
+A relationship with a defined duration can be renewed by mutual consent. A relationship without a duration remains active until terminated or until the project completes.
+
+## 7.6 Contributor Relationship — Access
+
+**Contributor Access:**
+
+- View project discussions (if granted)
+- Participate in project discussions
+- Share files (subject to malware scan and team approval)
+- See assigned tasks
+- Update assigned task status
+- View project milestones
+- View selected documentation
+- Communicate with the team
+
+**Contributor Restrictions:**
+
+- Cannot modify project metadata
+- Cannot change visibility
+- Cannot submit the project
+- Cannot view or participate in evaluation
+- Cannot access internal workspace unless explicitly granted
+- Cannot message team outside project context
+- Cannot access other projects the team is working on
+- Cannot see evaluation results
+- Cannot see individual team contributions
+
+## 7.7 Sponsor Relationship — Access
+
+**Sponsor Access:**
+
+- View pitch card (same as public)
+- View sponsor-specific dashboard showing:
+  - Project progress over time
+  - Milestone completion rates
+  - Selected documentation (as agreed)
+  - Acknowledgement of support
+- Receive periodic reports as agreed
+- Communicate with project owner (not full team)
+
+**Sponsor Restrictions:**
+
+- Cannot access internal workspace
+- Cannot participate in discussions
+- Cannot see source code
+- Cannot see team member details beyond consented display
+- Cannot influence project decisions
+- Cannot access evaluation results
+- Cannot see internal communication
+
+**Sponsor Recognition:**
+
+- Acknowledged on pitch card (if team consents)
+- In project reports
+- In project history
+- Sponsorship does not grant ownership, control, or evaluation rights
+
+---
+
+# PART VIII — EXTERNAL USER EXPERIENCE
+
+## 8.0 External User Dashboard
+
+The external user dashboard is the PWA home screen for verified external users.
+
+## 8.1 Dashboard Sections
+
+| Section | Contents |
+|---|---|
+| **Profile** | Verification status, user type, organization |
+| **Engagement Requests** | Pending, accepted, declined, expired |
+| **Active Relationships** | Contributor, sponsor, mentor, evaluator relationships |
+| **Showcase Activity** | Recently viewed, saved, recently engaged |
+| **Opportunities** | Posted opportunities (if organization), received opportunities (if individual) |
+| **Mentorship** | Mentor relationships (if mentor), mentee relationships |
+| **Notifications** | Recent notifications from the platform |
+| **Settings** | Preferences, privacy, security |
+
+## 8.2 Analytics for External Users
+
+**What external users see:**
+
+- How many pitch cards they have viewed
+- How many engagement requests they have sent
+- How many relationships are active
+- Response rates on their requests
+- Sponsorship impact (if applicable)
+
+**What external users do not see:**
+
+- Student identity beyond what was consented
+- Individual engagement with their pitch cards (unless a student consented)
+- Analytics on internal student activity
+- Other external users' analytics
+
+## 8.3 External User Profile
+
+| Field | Required | Visibility |
+|---|---|---|
+| Full name | Yes | Public (to engaged students) |
+| User type | Yes | Public |
+| Organization | Optional | Public |
+| Role in organization | Optional | Public |
+| Expertise areas | Optional | Public |
+| Bio | Optional | Public |
+| Verified status | Yes | Public |
+| Profile image | Optional | Public |
+| Contact email | Yes | Private (platform only) |
+| Phone | Optional | Private (platform only) |
+| Verification documents | Yes | Private (compliance only) |
+
+## 8.4 Profile Privacy Settings
+
+External users control:
+
+- Which profile fields are visible to students they engage with
+- Whether their organization name is displayed publicly
+- Whether their engagement history is visible to other external users
+- Whether they appear in mentor matching
+
+## 8.5 Profile Discovery
+
+External user profiles are **not discoverable by students.** Students see an external user's profile only after the external user has sent an engagement request and the student is reviewing it.
+
+## 8.6 External Messaging
+
+**What external users can do:**
+
+- Send messages within an active relationship
+- Receive messages within an active relationship
+- Access a relationship-specific inbox
+
+**What external users cannot do:**
+
+- Message a student outside an active relationship
+- Message a student directly (all messages go through the Relay)
+- Access messages from other relationships
+- Access messages from the internal student environment
+
+**Communication channels per relationship:**
+
+| Relationship | Channel |
+|---|---|
+| Contributor | Contributor + project team |
+| Sponsor | Sponsor + project owner (not full team) |
+| Evaluator | Evaluator + project owner + supervisor |
+| Mentor | Mentor + mentee |
+| Supervisor | Supervisor + project team |
+
+**Retention:** Two years minimum, configurable.
+
+**Moderation:** All external relationship communication is subject to moderation. Platform administrators can review if a report is filed.
+
+---
+
+# PART IX — OPPORTUNITY POSTING
+
+## 9.0 What Is an Opportunity?
+
+An opportunity is a listing posted by an external user or organization that offers something to students.
+
+## 9.1 Opportunity Types
+
+- Internship
+- Industrial attachment
+- Scholarship
+- Fellowship
+- Competition
+- Training programme
+- Research opportunity
+- Mentorship programme
+- Volunteering
+- Apprenticeship
+- Employment
+
+## 9.2 Who Can Post Opportunities
+
+| User Type | Can Post |
+|---|---|
+| Organization | Any opportunity type |
+| Investor | Investment-related, incubation |
+| Industry Professional | Their organization's opportunities |
+| Alumni | Mentorship, career guidance |
+| Lecturer | Academic opportunities |
+| Researcher | Research opportunities |
+| Specialist | Domain-specific |
+| Community Representative | Community opportunities |
+
+## 9.3 Opportunity Lifecycle
+
+```
+draft → submitted → under_review → published → expired | closed
+```
+
+| State | Meaning |
+|---|---|
+| **draft** | Being composed |
+| **submitted** | Awaiting review |
+| **under_review** | Being reviewed by platform |
+| **published** | Visible to eligible students |
+| **expired** | Deadline passed |
+| **closed** | Filled or withdrawn |
+
+## 9.4 Verification of Opportunities
+
+Every opportunity is reviewed before publication. The platform verifies:
+
+- The external user's identity
+- The organization's legitimacy (if applicable)
+- The opportunity's terms
+- The legitimacy of any financial exchange
+
+**Review authority:** Platform administration. If the opportunity is institution-specific, the institution may also review.
+
+## 9.5 Opportunity Matching
+
+Opportunities may be matched to students based on:
+
+- Programme
+- Academic level
+- Skills
+- Competencies
+- Interests
+- Location
+- Experience
+- Project history
+
+Matching is a suggestion. The opportunity provider remains responsible for selection.
+
+---
+
+# PART X — SPONSORSHIP (PWA SIDE)
+
+## 10.0 Sponsorship Workflow
+
+```
+External user sees pitch card
+        │
+        ▼
+External user sends sponsor request
+        │
+        ▼
+Project owner reviews
+        │
+        ▼
+Project owner accepts
+        │
+        ▼
+Institution notified
+        │
+        ▼
+Seating convened (team + institution + sponsor)
+        │
+        ▼
+Letter of agreement produced
+        │
+        ▼
+Forwarded through Project Leader
+        │
+        ▼
+Regional and Super Admin witness
+        │
+        ▼
+Relationship active
+        │
+        ▼
+Financial transactions handled by Financial module
+```
+
+## 10.1 Institution Notification
+
+When a sponsor request is accepted:
+
+1. Institution is formally notified of the sponsorship
+2. Notification includes: sponsor identity, project identity, proposed terms
+3. Institution acknowledges receipt
+
+## 10.2 Seating Convening
+
+A seating is scheduled between:
+
+- Project team
+- Institution representative
+- Sponsor
+
+**Purpose:** Establish a cognitive relation — shared understanding of:
+
+- Project objectives
+- Sponsor's role and expectations
+- Institution's oversight
+- Terms of engagement
+
+**Recorded:** Date, participants, agenda, outcomes.
+
+## 10.3 Letter of Agreement
+
+A formal letter of agreement is produced and:
+
+1. Forwarded to the system
+2. Submitted through the Project Leader
+
+**Contents:**
+
+- Sponsor identity
+- Project identity
+- Institution identity
+- Scope of support
+- Duration
+- Terms
+- Termination conditions
+- Signatures
+
+## 10.4 Witness Distribution
+
+The agreement copy is sent to:
+
+- Regional Admin
+- Super Admin
+
+**Note:** Regional and Super Admin do not approve. They act as witnesses because they have log files.
+
+**Rationale:**
+
+- Protects all parties
+- Creates an auditable record
+- Ensures institutional awareness
+- Provides legal-grade evidence via log files
+- Prevents disputes
+
+## 10.5 Sponsor Dashboard
+
+After the sponsorship is active, the sponsor sees:
+
+- Project progress (aggregated)
+- Milestone completion (aggregated)
+- Selected documentation (as agreed)
+- Acknowledgement of their support
+- Reports (as agreed)
+
+## 10.6 Sponsorship Record
+
+The sponsorship record must contain:
+
+- Sponsorship ID
+- Project ID
+- Sponsor ID
+- Institution ID
+- Seating date and participants
+- Letter of agreement (document)
+- Forwarded by (Project Leader)
+- Witnessed by (Regional Admin, Super Admin)
+- Timestamps and audit trail
+
+---
+
+# PART XI — MODERATION AND COMPLIANCE
+
+## 11.0 Moderation Framework
+
+External users are held to a higher standard than internal users because:
+
+- They interact with students
+- They may have commercial interests
+- They may attempt to bypass the boundary
+
+## 11.1 Prohibited Behaviors
+
+- Multiple accounts
+- Impersonation
+- Harassment of students or other external users
+- Spam engagement requests
+- Attempting to bypass the Relay
+- Attempting to access internal student data
+- Fraudulent opportunities
+- Financial fraud
+- Misrepresentation of credentials
+- Unauthorized solicitation
+
+## 11.2 Moderation Actions
+
+| Action | Trigger |
+|---|---|
+| **Warning** | First minor violation |
+| **Rate limit reduction** | Repeated spam |
+| **Relationship suspension** | Pending investigation |
+| **Account suspension** | Serious violation |
+| **Account revocation** | Severe or repeated violation |
+| **Legal referral** | Fraud, harassment, or illegality |
+
+## 11.3 Appeals
+
+External users can appeal moderation actions through the platform's standard appeal process.
+
+## 11.4 Moderation Authority
+
+Platform administration with a dedicated external engagement moderation queue. Institution administrators can escalate specific cases.
+
+## 11.5 Rate Limiting
+
+| Action | Limit |
+|---|---|
+| Engagement requests | 5 pending, 20/week, 100/month |
+| Messages per relationship | 100/day |
+| Opportunities posted | 10/month |
+| Profile updates | 5/day |
+| Login attempts | 10/hour |
+| Password resets | 5/day |
+
+## 11.6 Abuse Detection
+
+- Multiple accounts from same device
+- Multiple accounts from same IP
+- Repeated declined requests
+- Repeated reports from other users
+- Suspicious verification patterns
+
+## 11.7 Abuse Response
+
+- Warning
+- Rate limit tightening
+- Feature restriction
+- Account suspension
+- Account revocation
+
+---
+
+# PART XII — DATA BOUNDARIES
+
+## 12.0 What Crosses from Internal to External
+
+| Data | Direction | Condition |
+|---|---|---|
+| Pitch card | Internal → External | Publication approved |
+| Challenge info | Internal → External | Challenge published |
+| Problem statement | Internal → External | Problem approved for public |
+| Award info | Internal → External | Award issued |
+| Portfolio item | Internal → External | Student consents |
+| Event listing | Internal → External | Event published |
+
+## 12.1 What Crosses from External to Internal
+
+| Data | Direction | Condition |
+|---|---|---|
+| Opportunity | External → Internal | Opportunity published |
+| External user profile | External → Internal | Engagement request |
+| Engagement request | External → Internal | Request sent |
+| Relationship messages | Bidirectional | Relationship active |
+| Verification documents | External → Internal | Verification submitted |
+| Sponsorship agreement | External → Internal | Seating completed |
+
+## 12.2 What Never Crosses
+
+| Data | Reason |
+|---|---|
+| Student internal files | Privacy |
+| Source code | IP protection |
+| Evaluation rubrics | Fairness |
+| Individual contributions | Privacy |
+| Assessment questions | Security |
+| Internal discussions | Privacy |
+| Student personal data | Privacy |
+| Milestone details | Internal |
+| Test results | Internal |
+| Any internal workspace content | Privacy |
+
+## 12.3 The Boundary Enforcement
+
+The Relay Service enforces the boundary. Every interaction between external and internal passes through the Relay. The Relay checks:
+
+- Who is asking
+- What they are asking for
+- Whether they are permitted
+- Whether the request is within scope
+- Whether consent is current
+
+## 12.4 Boundary Direction
+
+The boundary is **bidirectional but asymmetric**:
+
+- **Outbound:** Only pitch cards and other published objects
+- **Inbound:** Only engagement requests, verification documents, and relationship messages
+
+---
+
+# PART XIII — CONSENT CHAINS
+
+## 13.0 Publication Consent
+
+Before a project appears on PWA:
+
+1. Project owner requests publication
+2. All team members consent
+3. Institution reviews
+4. Platform confirms
+
+## 13.1 Engagement Consent
+
+Before a relationship is established:
+
+1. External user sends request
+2. Project owner reviews
+3. Team consents (if required by governance)
+4. Terms agreed
+5. Consent recorded
+6. Relationship active
+
+## 13.2 Sponsorship Consent
+
+Before a sponsorship is active:
+
+1. External user sends sponsor request
+2. Project owner reviews
+3. Institution notified
+4. Seating convened
+5. Letter of agreement produced
+6. Letter forwarded through Project Leader
+7. Regional and Super Admin witness
+8. Consent recorded
+9. Relationship active
+
+## 13.3 Consent Revocation
+
+Consent can be revoked at any time:
+
+- By the student
+- By the team (collectively)
+- By the institution
+- By the platform (for policy violations)
+- By the external user (to withdraw from the relationship)
+
+## 13.4 Consent Records
+
+Every consent is recorded with:
+
+- Consent type
+- Consenting party
+- Consenting party's role
+- Timestamp
+- Consent scope
+- Reference to the object or relationship
+
+---
+
+# PART XIV — STATE MACHINES
+
+## 14.1 External User Verification
+
+```
+unverified → pending → under_review → approved | rejected
+                                            │
+                                            ▼
+                                    suspended | revoked
+```
+
+## 14.2 Engagement Request
+
+```
+draft → submitted → delivered → under_review
+    → accepted | declined | withdrawn | expired
+```
+
+## 14.3 Relationship
+
+```
+pending → active → completed | terminated | suspended
+```
+
+## 14.4 Opportunity
+
+```
+draft → submitted → under_review → published → expired | closed
+```
+
+## 14.5 Sponsorship
+
+```
+requested → accepted → notified → seating_convened
+    → agreement_forwarded → witnessed → active
+    → completed | terminated
+```
+
+## 14.6 Moderation Action
+
+```
+warning → restriction → suspension → revocation
+```
+
+---
+
+# PART XV — PERMISSIONS MATRIX
+
+## 15.1 External User Permissions
+
+| Action | Unverified | Verified | Suspended |
+|---|---|---|---|
+| Log in | ✅ | ✅ | ✅ |
+| Tour showcase | ✅ | ✅ | ✅ |
+| Edit own profile | ✅ | ✅ | ❌ |
+| Submit verification docs | ✅ | — | — |
+| Send engagement request | ❌ | ✅ | ❌ |
+| Form relationship | ❌ | ✅ | ❌ |
+| Send messages | ❌ | ✅ | ❌ |
+| Post opportunity | ❌ | ✅ | ❌ |
+| Participate in mentorship | ❌ | ✅ | ❌ |
+
+## 15.2 Platform Admin Permissions
+
+| Action | Platform Admin | Institution Admin | Compliance |
+|---|---|---|---|
+| Review verification | ✅ | ✅ (institution) | ✅ (financial) |
+| Approve verification | ✅ | ✅ (institution) | ✅ (financial) |
+| Moderate external users | ✅ | ✅ (escalation) | — |
+| Review opportunities | ✅ | ✅ (institution) | — |
+| Witness sponsorship | ✅ (Regional, Super) | — | — |
+| Force-unpublish | ✅ | ✅ | — |
+
+---
+
+# PART XVI — NOTIFICATION CATALOGUE
+
+| Event Key | Trigger | Recipients |
+|---|---|---|
+| `external.registered` | User registers | User |
+| `external.email_verified` | Email verified | User |
+| `external.verification_submitted` | Documents submitted | Reviewer |
+| `external.verification_approved` | Verification approved | User |
+| `external.verification_rejected` | Verification rejected | User |
+| `engagement.request_sent` | Request sent | Project owner |
+| `engagement.request_delivered` | Request delivered | Project owner |
+| `engagement.request_accepted` | Request accepted | Requester, Team |
+| `engagement.request_declined` | Request declined | Requester |
+| `engagement.request_expired` | Request expired | Requester |
+| `relationship.created` | Relationship created | Both parties |
+| `relationship.terminated` | Relationship terminated | Both parties |
+| `relationship.suspended` | Relationship suspended | Both parties |
+| `opportunity.submitted` | Opportunity submitted | Reviewer |
+| `opportunity.published` | Opportunity published | Eligible students |
+| `opportunity.expired` | Opportunity expired | Poster |
+| `sponsorship.accepted` | Sponsorship accepted | Institution, Team |
+| `sponsorship.seating_convened` | Seating scheduled | Team, Institution, Sponsor |
+| `sponsorship.agreement_forwarded` | Agreement forwarded | Regional Admin, Super Admin |
+| `sponsorship.witnessed` | Agreement witnessed | Team, Institution, Sponsor |
+| `moderation.action` | Moderation action taken | Affected user |
+
+---
+
+# PART XVII — INTEGRATION WITH OTHER MODULES
+
+## 17.1 Integration with Module 006 (Projects)
+
+| Direction | What |
+|---|---|
+| PWA reads from Projects | Pitch cards |
+| PWA reads from Projects | Award information |
+| PWA reads from Projects | Portfolio items (consented) |
+| PWA reads from Projects | Problem statements (approved public) |
+| PWA reads from Projects | Challenge information (published) |
+| PWA sends to Projects | Engagement requests |
+| PWA sends to Projects | Relationship messages |
+| PWA sends to Projects | Consent records |
+
+## 17.2 Integration with Module 005 (Assessment)
+
+| Direction | What |
+|---|---|
+| PWA reads from Assessment | External evaluation invitations |
+| PWA sends to Assessment | External evaluation results (for external assessors) |
+
+## 17.3 Integration with Module 008 (Mentorship)
+
+| Direction | What |
+|---|---|
+| PWA reads from Mentorship | Mentor availability and matching criteria |
+| PWA sends to Mentorship | Mentor verification documents |
+| PWA sends to Mentorship | Mentor-mentee relationship requests |
+| PWA reads from Mentorship | Mentor certification status |
+
+## 17.4 Integration with Module 009 (Events)
+
+| Direction | What |
+|---|---|
+| PWA reads from Events | Public events open to external participation |
+| PWA sends to Events | External event registration |
+
+## 17.5 Integration with Module 012 (Financial)
+
+| Direction | What |
+|---|---|
+| PWA sends to Financial | Sponsorship financial transactions |
+| PWA sends to Financial | Opportunity fee payments (if applicable) |
+| PWA reads from Financial | Transaction receipts for sponsors |
+
+## 17.6 Integration with Module 014 (System Administration)
+
+| Direction | What |
+|---|---|
+| PWA sends to System Administration | All moderation actions |
+| PWA sends to System Administration | Verification records |
+| PWA sends to System Administration | Audit logs |
+
+---
+
+# PART XVIII — SECURITY AND PRIVACY
+
+## 18.0 Security Requirements
+
+- All external user sessions use secure authentication
+- All messages pass through the Relay Service
+- All cross-boundary interactions are logged
+- Verification documents are encrypted at rest
+- Sensitive data is encrypted in transit
+- Rate limits are enforced
+- Abuse detection is active
+
+## 18.1 Privacy Requirements
+
+- External users control their profile visibility
+- Students control what appears on their pitch cards
+- Consent is recorded at every step
+- Consent can be revoked at any time
+- Data minimization is applied
+- Retention policies are enforced
+
+## 18.2 Audit Requirements
+
+- Every verification decision is logged
+- Every engagement request is logged
+- Every relationship is logged
+- Every message is logged (metadata, not content)
+- Every moderation action is logged
+- Every sponsorship event is logged
+
+---
+
+# PART XIX — FUTURE EXPANSION
+
+## 19.1 V2 Features
+
+- External evaluation workflows
+- Mentor matching and certification integration
+- Public research findings
+- Public case studies
+- Public certificates
+- Cross-institution expansion
+- Advanced opportunity matching
+- Periodic re-verification enforcement
+
+## 19.2 V3 Features
+
+- Voice communication within relationships
+- Video meetings within relationships
+- Collaborative external workspaces
+- AI-assisted matching
+- External user reputation system
+- Public API for partner integration
+
+---
+
+# PART XX — SUMMARY
+
+Module 013 — PWA & External Engagement is the external-facing half of the Smart Comrade ecosystem. It provides the PWA, the external user ecosystem, the showcase, the engagement pipeline, the Relay Service, and the moderation framework.
+
+The module's core principle is:
+
+**Students should never be directly reachable by external users. External users should never reach internal systems directly. Every cross-boundary interaction is mediated, consented, scoped, and audited.**
+
+**Preview before verification is allowed.** An unverified external user can tour the system but cannot perform actions, except profile editing to submit verification details.
+
+Everything else follows from these principles.
+
+The Relay Service is the architectural heart. The engagement request is the only inbound path. The pitch card is the only outbound path. Consent is recorded at every step. Moderation protects both sides.
+
+The module is documented. It is ready for design.
+
+---
+
+**END OF MODULE 013 — PWA & EXTERNAL ENGAGEMENT**
+
+**Document status:** Final
+**Document version:** 1.0
+**Generated:** 2026-09-27
+
+---
+
+# Implementation Report — 2026-09-29
+
+## What was built
+
+Module 013 is implemented end to end: external registration and
+verification, engagement requests and relationships, relay messaging with an
+audit trail, consent, opportunities and matching, and external moderation.
+It ships as **38 endpoints** under the `PWA & External` tag, backed by **13
+tables**.
+
+### Delivered surfaces
+
+- **External identity** — self-registration, email verification, own-profile
+  read and update, a capabilities payload, own dashboard, and a verification
+  submission.
+- **Verification review** — institutional review of a document, an explicit
+  decision, and a re-verification request when a verification ages out, plus
+  a scheduled sweep (`/external/system/expire-reverifications`).
+- **Engagement requests** — creation, withdrawal, institutional review, an
+  expiry sweep, and conversion of an accepted request into a relationship.
+- **Relationships** — listing, terminate, suspend, renew, and per-relationship
+  audit.
+- **Relay messaging** — messages are exchanged through the platform, never
+  peer-to-peer. Every message is written to `RelayMessage` and every read or
+  write is journalled to `RelayAuditLog`, so an institution can always show
+  what passed between the two parties.
+- **Consent** — granular `ExternalConsentRecord` grants and withdrawals, with
+  a read of the caller's current consent state.
+- **Opportunities** — publishing, listing, public review, closing, an expiry
+  sweep, per-opportunity matches, a personalised `for-me` feed, and sharing a
+  match.
+- **Moderation** — moderation actions against external content, action
+  listing, appeals, appeal decisions, and abuse-signal responses.
+
+## Files
+
+### Created — model
+
+`app/models/pwa_external.py` (379 lines, 13 tables): `ExternalUser`,
+`ExternalVerificationDocument`, `ExternalVerificationReview`,
+`ExternalEngagementRequest`, `ExternalRelationship`, `RelayMessage`,
+`RelayAuditLog`, `ExternalOpportunity`, `ExternalOpportunityMatch`,
+`ExternalModerationAction`, `ExternalModerationAppeal`, `ExternalAbuseSignal`,
+`ExternalConsentRecord`.
+
+### Created — services
+
+| File | Lines |
+| --- | --- |
+| `external_engagement_service.py` | 783 |
+| `external_opportunity_service.py` | 537 |
+| `external_verification_service.py` | 438 |
+| `external_notification_service.py` | 80 |
+
+### Created — schema and API
+
+`app/schemas/pwa_external.py` (160 lines) and `app/api/pwa_external.py` (518
+lines, 38 routes). The router is mounted in `app/main.py`.
+
+## Rules held
+
+- **An unverified external user cannot do external things.** Capabilities are
+  derived from the verification status; the verification is a reviewable
+  record, not a self-declared flag.
+- **Contact between a student and an outsider is brokered, never direct.**
+  There is no route in this module through which an external user can obtain
+  a student's contact details, and relay messages are audited on both sides.
+- **Consent is revocable.** Withdrawal immediately changes what the external
+  party can see and do, and is recorded.
+- **Moderation appeals are separate records.** An appeal against an external
+  moderation action is a first-class row, decided by the platform, and an
+  abuse signal gets its own response path.
+- **Notifications are force-capable.** `external_notification_service.emit`
+  accepts `force_send`, so safety and consent notices cannot be suppressed by
+  a user's notification preferences.
+
+## Bugs found and fixed during testing
+
+- `external_notification_service.emit` did not accept `force_send`, which
+  callers pass for non-suppressible notices. Added, with precedence over the
+  legacy `force` flag.
+
+## Verification performed
+
+- `python -m compileall -q app` — clean.
+- The whole module is exercised by
+  `backend/scripts/modules_006_014_endpoint_test.py`: registration, email
+  verification, profile read/update, verification submission and review,
+  re-verification, dashboard, capabilities, engagement request → review →
+  relationship, relationship suspend/renew/terminate, relay messaging and
+  relay audit, consent grant and withdrawal, opportunity publishing → review →
+  matches → close, moderation action → appeal → decision, and an abuse-signal
+  response. The run finished **617 / 617 passed** over all five modules,
+  including a sweep of every route that fails on any 405, any 500 and any
+  router-level 404.
+- The 13 tables exist in PostgreSQL and the migration is applied
+  (`alembic_version = modules006_014`).
+
+## What a deployment must still do
+
+- Schedule the sweeps this module exposes
+  (`/external/system/expire-reverifications`,
+  `/engagement-requests/system/expire`, `/opportunities/system/expire`).
+- Decide and document the real re-verification period, and provision email
+  delivery — the notice is emitted correctly, delivery depends on
+  `notification_service` being configured.

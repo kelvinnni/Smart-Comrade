@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 
 from app.api import (
     auth, admin_roles, academic, group, admin, upload, break_glass, lecturer,
@@ -12,13 +12,28 @@ from app.api import (
     webhooks,
     unit_representation,
     assessment,
-    # Communication module — new
+    # Communication module
     messages,
     announcements,
     notifications,
     files,
     forums,
+    # Events module
+    event,
+    event_class,
+    event_governance,
+    # Module 006 — Projects & Innovation
+    project,
+    # Module 008 — Mentorship
+    mentorship,
+    # Module 010 — Student Productivity
+    productivity,
+    # Module 013 — PWA & External Engagement
+    pwa_external,
+    # Module 014 — System Administration extensions
+    admin_platform,
 )
+from app.api.deps import require_module_active
 from app.core.config import settings
 
 app = FastAPI(
@@ -62,12 +77,38 @@ app.include_router(assessment.router)
 app.include_router(financial.router)
 app.include_router(webhooks.router)
 
-# Communication module — new
+# Communication module
 app.include_router(messages.router)
 app.include_router(announcements.router)
 app.include_router(notifications.router)
 app.include_router(files.router)
 app.include_router(forums.router)
+
+# Events module
+app.include_router(event.router)
+app.include_router(event_class.router)
+app.include_router(event_governance.router)
+
+# Module 006 — Projects & Innovation
+app.include_router(
+    project.router, dependencies=[Depends(require_module_active("projects"))])
+
+# Module 008 — Mentorship
+app.include_router(
+    mentorship.router, dependencies=[Depends(require_module_active("mentorship"))])
+
+# Module 010 — Student Productivity
+app.include_router(
+    productivity.router, dependencies=[Depends(require_module_active("productivity"))])
+
+# Module 013 — PWA & External Engagement
+app.include_router(
+    pwa_external.router, dependencies=[Depends(require_module_active("external"))])
+
+# Module 014 — System Administration extensions. Deliberately NOT gated by a
+# kill switch: the Super Administrator must always be able to reach the switch
+# to release it.
+app.include_router(admin_platform.router)
 
 
 @app.get("/health", tags=["Health"])

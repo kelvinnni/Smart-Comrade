@@ -1,0 +1,250 @@
+# Module 010 — Student Productivity: Final Verdict
+
+## Verdict
+
+Productivity is a **personal coordination and recovery hub** — gated by subscription, always available to paying students, and enriched by a **paid AI catch-up layer** that helps students cope when academic schedules collide with real life. It is a **read-live** module: it pulls schedules, resources, and calendars from other modules without owning or copying them. It writes only to itself. It exposes no data to any other module and produces no evidence for competence, portfolio, or external visibility. Its only outward-facing behavior is emitting notification events and consuming AI requests against a daily paid allowance.
+
+---
+
+## What Productivity Depends On
+
+Productivity reads live from the following modules. It does not write to any of them.
+
+**Authentication & Identity (001)** — the student's identity, session, and role. All Productivity access is bound to an authenticated, active student.
+
+**Academic Structure (002)** — the student's institution, school, course, current academic year, semester, and the units the student is undertaking. The academic calendar (semester start/end, exam periods, registration windows) comes from here. Without a valid academic context, Productivity cannot function.
+
+**Student Groups (003)** — the group timetable for the groups the student belongs to. This feeds the merged timetable as a shared block source. Productivity does not write back into groups.
+
+**Unit Representation (004)** — resources shared by Unit Representatives. These are already AI-scanned for unit relevance at the point of sharing, so Productivity can trust them as candidate resources during catch-up.
+
+**Assessments (005)** — question banks and assessment-linked resources, used during catch-up resource discovery. Also, upcoming assessment dates are picked up as high-priority deadlines for the merged schedule.
+
+**Projects (006)** — project-linked tasks and milestones may appear in the merged schedule as personal commitments. This is optional and only when the student has projects in progress.
+
+**Communication (007)** — the notification pipeline. Productivity does not send messages; it emits notification events (task due, session reminder, goal milestone, catch-up suggested, AI pass expiring) that Communication delivers according to user preferences.
+
+**Events & Conferences (009)** — the class schedule for the student's enrolled units. This is the primary source of the student's fixed academic time commitments. Also, when a class is marked missed, Productivity references the EventClass to keep the missed record correctly linked.
+
+**Financial (012)** — the student's subscription state. Productivity is gated on write. It also initiates the daily AI pass payment (KSh 20 for 25 AI requests) through the existing Financial infrastructure.
+
+**System Administration (014)** — audit logging. Every AI request, every daily pass purchase, and every missed-class record is logged.
+
+**Notifications come from (007)**, not directly from Productivity. Productivity produces events; Communication delivers them.
+
+---
+
+## Services to Implement
+
+The following services constitute the full Productivity module. Each is a discrete, testable unit. Nothing here overlaps with existing services.
+
+**Time Merge Service** — reads the student's academic calendar, class schedule, group timetable, project milestones, and assessment deadlines from the source modules and produces a merged week view alongside the student's personal TimeBlocks. Handles conflict detection, free-window computation, and timezone normalization. This service is purely read-only on external modules.
+
+**Personal TimeBlock Service** — manages the student's own TimeBlocks: study sessions planned, business hours, unavailable blocks, personal commitments. These are stored only in Productivity.
+
+**Study Plan Service** — manages StudyPlans with topics, activities, target dates, revision periods, personal objectives, and available study time. Semi-structured. Topics are student-typed free text with optional links to assessment question bank tags.
+
+**Task Service** — manages tasks with category, priority, status, due date, and a single optional link to a unit, assessment, or project. Task lifecycle is: To Do → In Progress → Completed / Postponed / Cancelled. No auto-completion on linked object closure.
+
+**Goal Service** — manages goals with category, description, target date, milestones, and progress tracking. Goals may optionally link to an assessment or a project. Missed target dates mark the goal as overdue; the student is prompted once and then the system leaves it alone.
+
+**Study Session Service** — manages logged study sessions with unit/topic, start time, duration, activities completed, notes, and effectiveness rating. Supports both real-time timer and retrospective entry. Sessions are never auto-generated from other activity.
+
+**Reminder Service** — manages reminders linked to tasks, sessions, and goal milestones. Provides snooze (15 min, 1 hour, next day) and dismiss. Dismissed reminders do not return. Reminders route through Communication (007) but are categorized as productivity notifications so users can mute independently.
+
+**Missed Class Service** — handles the entire missed-class flow: student marks a class as missed (no reason required), enters a brief topic overview, the system records a MissedClassCatchUp, and the flow moves into resource discovery.
+
+**Catch-Up Resource Discovery Service** — takes the student's topic overview and searches the platform's existing resources for that unit: unit learning materials (002), Unit Rep shared resources (004), and question bank items (005). Applies an AI relevance filter when the candidate set is large. Returns a ranked list of candidate resources.
+
+**AI Summary Service** — when the platform's resources do not adequately cover the topic, generates a short AI summary. The summary is clearly labeled as AI-generated and does not feed the competence profile. Uses the same AI assistance infrastructure already established in Module 005.
+
+**AI Allowance Service** — enforces the daily paid allowance. Manages the daily pass (KSh 20 for 25 AI requests), tracks consumption per day, blocks AI calls when the allowance is exhausted, and expires unused requests at end of local day. All AI-triggering features (resource discovery when using AI, AI summaries, AI-assisted recommendations) consume from this allowance.
+
+**Catch-Up Task Service** — automatically generates a catch-up task when a missed class flow completes. Task links to the missed class, has medium priority, and defaults to a due date within the same academic week. The student can adjust.
+
+**Productivity Analytics Service** — aggregates the student's own data into personal insights: study time, completion rates, goal progress, study habits, peak productive times. Does not compare students. Does not feed competence. Presents patterns developmentally, not judgementally.
+
+**Subscription Gate Service** — enforces the subscription requirement on write operations. Reads subscription state from Financial (012). Behavior: full access during trial and active subscription; read-only during grace; full block after grace lapses with data preserved. Every write endpoint checks this gate.
+
+**Missed Class Catch-Up Notifier** — when a catch-up task becomes overdue, sends a single reminder. Does not nag. Does not escalate. Does not inform anyone else.
+
+---
+
+## The Daily AI Payment Model (KSh 20 for 25 Requests)
+
+This is a distinct commercial layer on top of the subscription. The subscription gives access to Productivity. The daily AI pass gives access to AI-assisted features inside Productivity.
+
+**What the student pays for:**
+
+KSh 20 buys 25 AI requests, valid until midnight of the student's local day. Requests do not carry over. The student pays only if they want to use AI features. The rest of Productivity works without AI.
+
+**What counts as one AI request:**
+
+A single AI-assisted operation. Concretely:
+
+- One catch-up resource discovery that uses AI relevance ranking counts as one request.
+- One AI summary on a topic counts as one request.
+- One AI-assisted study recommendation (e.g. "given your free time, here is what to prioritize") counts as one request.
+
+Non-AI operations do not consume the allowance. Merging timetables, creating tasks, logging sessions, setting goals, and viewing analytics are all free.
+
+**How the flow works:**
+
+When a student triggers an AI feature and has no valid pass for the day, the system offers the daily pass. The student pays via the existing Financial module (M-Pesa or other provider). On successful payment, the AI allowance for that day is set to 25 requests and remains active until local midnight.
+
+When the student has an active pass and uses an AI feature, the allowance is decremented by one. If the allowance reaches zero, further AI features are blocked until the student purchases another pass — even within the same day.
+
+If the student does not purchase a pass and does not use AI, Productivity works fully. AI is a convenience and enrichment layer, not a requirement.
+
+**Local-day definition:**
+
+The pass expires at the student's local midnight (from the timezone field on the user record). This prevents timezone exploitation and matches how students actually think about their day.
+
+**Enforcement point:**
+
+The AI Allowance Service is the single gatekeeper. Every AI-triggering feature must call it before making the AI call. The Financial module handles the money; Productivity only checks and decrements the allowance.
+
+**Failures and refunds:**
+
+If an AI request fails due to a platform error, the request is refunded to the student's daily allowance. If it fails due to a provider-side error that the platform cannot control, the request still counts — matching the pattern used in Module 005's AI assistance logging.
+
+**Audit:**
+
+Every pass purchase and every AI request consumption is logged. The student can see their daily AI usage in their own settings.
+
+**Subscription gating still applies:**
+
+A student with a lapsed subscription cannot purchase a daily AI pass. The subscription is the outer gate; the daily AI pass is the inner gate. Both must be satisfied.
+
+**Pricing rationale:**
+
+KSh 20 for 25 requests works out to KSh 0.80 per AI call, which is affordable for a student and sustainable for the platform given that AI calls are typically cheaper per-token than what a small allowance covers. It also prevents abuse: the daily reset discourages hoarding, and the small allowance keeps costs predictable.
+
+---
+
+## What This Means at the Boundary
+
+Productivity is now the most interconnected read layer in the platform, but it exposes nothing outward. The only external interaction it produces is:
+
+- Notification events to Communication (007).
+- Daily AI pass payments to Financial (012).
+- Audit records to System Administration (014).
+- AI requests to the shared AI service (already existing in 005).
+
+Everything else is internal. The student's productivity data never leaves the module. This is the correct boundary — it makes Productivity safe to build without affecting any other module's behavior, and it makes future updates to Productivity low-risk because no other module reads from it.
+
+---
+
+## Final Position
+
+Productivity is ready to be documented. The verdict is:
+
+- **Gated by subscription** — enforced on write.
+- **Reads live from 002, 003, 004, 005, 006, 009, 012.**
+- **Writes only to itself.**
+- **Emits events to 007 and payments to 012.**
+- **AI is a paid daily layer** — KSh 20 for 25 requests, expires at local midnight.
+- **Missed-class flow is manual** — student marks it, enters a brief topic overview, the system finds resources and generates a catch-up task.
+- **No competence, portfolio, or external visibility** — this module is exclusively personal.
+
+If this matches your intent, the next step is the full documentation of Module 010, incorporating all of the above. Once it is written and approved, we move to Module 006 — Projects & Innovation.
+
+---
+
+# Implementation Report — 2026-09-29
+
+## What was built
+
+Module 010 is implemented end to end: the personal timetable, study plans,
+tasks, goals, study sessions, reminders, the manual missed-class catch-up
+flow, and the AI daily allowance. It ships as **37 endpoints** under the
+`Productivity` tag, backed by **11 tables**.
+
+### Delivered surfaces
+
+- **Personal timetable** — `TimeBlock` create / list / update / delete and a
+  weekly view (`/productivity/week`) that assembles the week from blocks,
+  tasks, sessions and mentorship commitments.
+- **Study plans** — create a plan, add topics, and complete a topic.
+  Nothing about a plan leaks into academic records.
+- **Tasks** — create, list, update, delete, with `todo | in_progress |
+  completed | postponed | cancelled` and a `linked_type` of
+  `unit | assessment | project`, so a task can point at live academic data
+  without copying it.
+- **Goals** — create, update, milestone completion, and an overdue sweep.
+- **Study sessions** — start, end, record, and list, so time actually spent
+  is visible next to time planned.
+- **Reminders** — create, snooze, dismiss, and dispatch. A reminder is
+  linked (`task | session | goal_milestone`) and carries its own delivery
+  time.
+- **Missed-class catch-up** — the flow the document insists stays manual: the
+  student marks the missed class and writes a brief topic overview, then asks
+  the system to discover resources, generate an AI summary, and create a
+  catch-up task; the entry is closed when the work is done. A scheduled sweep
+  notifies on overdue catch-ups.
+- **AI as a paid daily layer** — `/ai/catalogue`, `/ai/allowance`, and
+  `/ai/passes`, with allowance expiry at local midnight and a stale-pass
+  sweep. The allowance is consumed by the Projects AI surface too, so the
+  same daily budget is shared.
+- **Insights and access** — personal insights and the caller's access state.
+
+## Files
+
+### Created — model
+
+`app/models/productivity.py` (247 lines, 11 tables): `TimeBlock`,
+`StudyPlan`, `StudyPlanTopic`, `ProductivityTask`, `ProductivityGoal`,
+`ProductivityGoalMilestone`, `StudySession`, `ProductivityReminder`,
+`MissedClassCatchUp`, `AIDailyPass`, `AIRequestLog`.
+
+### Created — services
+
+| File | Lines |
+| --- | --- |
+| `productivity_service.py` | 797 |
+| `productivity_catchup_service.py` | 399 |
+| `productivity_notification_service.py` | 58 |
+
+`ai_allowance_service.py` (256 lines, shared with Module 006) owns the pass,
+the charge, and the expiry.
+
+### Created — schema and API
+
+`app/schemas/productivity.py` (131 lines) and `app/api/productivity.py` (437
+lines, 37 routes). The router is mounted in `app/main.py`.
+
+## Rules held
+
+- **Writes only to itself.** Nothing in this module writes to an academic
+  table; the links to units, assessments and projects are by reference.
+- **Writes require the access gate.** `access_gate_service` decides whether
+  the student may write, on the same terms as Projects and Mentorship.
+- **The missed-class flow is manual.** The student asserts the miss and
+  writes the overview; the system never infers it from attendance data.
+- **AI is a paid daily layer and never a silent success.** The pass is
+  charged on use, expires at local midnight, and an unconfigured provider
+  produces a business error, never a 500.
+
+## Verification performed
+
+- `python -m compileall -q app` — clean.
+- The whole module is exercised by
+  `backend/scripts/modules_006_014_endpoint_test.py`: the weekly view, time
+  blocks, study plans and topics, tasks, goals and milestones, study sessions
+  (start/end/record/list), reminders (create/snooze/dismiss/dispatch), the
+  full missed-class catch-up flow, the AI catalogue / allowance / pass
+  endpoints, insights, and access. The run finished **617 / 617 passed** over
+  all five modules, including a sweep of every route that fails on any 405,
+  any 500 and any router-level 404.
+- The 11 tables exist in PostgreSQL and the migration is applied
+  (`alembic_version = modules006_014`).
+
+## What a deployment must still do
+
+- Schedule the sweeps this module exposes
+  (`/productivity/goals/system/flag-overdue`,
+  `/productivity/reminders/dispatch`,
+  `/productivity/missed-classes/system/notify-overdue`,
+  `/ai/allowance/expire-stale`).
+- Configure a funded AI provider key; the metering, expiry and error paths
+  are complete.

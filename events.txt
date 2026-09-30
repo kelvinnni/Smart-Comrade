@@ -1,0 +1,375 @@
+# The Events Module — Final Take
+
+---
+
+## What the Module Is
+
+The Events module is the place where things that happen at a particular time, in a particular place, and for a particular audience are announced, discovered, attended, and — where appropriate — remembered. It is a listing system, not a registration system, and not a video platform. Those two refusals determine almost everything else about how the module behaves.
+
+A listing tells the right people that something is happening. A participation layer records who showed up, what they asked, how they voted, and what evidence remains. The module does both. It does neither by building a registration form and it does neither by hosting video. The video runs elsewhere; the registration form does not exist.
+
+---
+
+## The Two Faces
+
+The module has two faces that share an underlying structure but serve different purposes.
+
+**The event face** is the listing. An event is either free — educational, institution-scoped, expiring thirty days after approval — or paid — commercial, reaching county or national, staying live while its advertisement subscription is active. Every event passes through a scope-based approval chain. Every state change is written to an append-only audit trail. The event face is about governance: who may publish what, to whom, and on whose authority.
+
+**The class face** is teaching. A class is created by a lecturer, bound to a unit, visible only to the unit's cohort, and running the length of a semester. It is not approved per-class. It is not priced at the event tier. It is not scoped beyond the unit. The class face is about the teaching relationship: the lecturer, the cohort, the schedule, and the record of who was present.
+
+The two faces share the module's memory — the tables, the audit trail, the notification system, the attendance machinery — but they diverge in purpose, in who may create them, and in how they are governed. That divergence is deliberate. An event reaches outward; a class stays inward. Treating them the same would either over-govern the class or under-govern the event.
+
+---
+
+## The Event Face in Full
+
+An event begins with an organiser — a student group, an institution, an administrator, or an external organisation — submitting a listing for approval. The listing declares what the event is, when it happens, where it happens, and who it is for. The scope is the audience. The audience determines who approves.
+
+Institution-scoped events go to institution administrators. County-scoped events go to county administrators. National events go to regional administrators, and the specification requires each region to decide independently — a rejection in one region does not block publication in another. That last rule is not yet built, but the model supports it, and when it is built it will slot in without restructuring anything else.
+
+Free events are institution-only. This is not a policy preference; it is a database constraint. A free event cannot reach county or national scope, no matter who submits it, because the platform's economics depend on the rule that reaching beyond your institution is a paid proposition. A free event also expires thirty days after approval. It does not linger on the feed competing with newer listings for attention.
+
+Paid events can reach institution, county, or national scope. They stay live for as long as their advertisement subscription is active. When the subscription lapses, the event is hidden — not deleted — for a fourteen-day grace window, then archived. When the subscription renews within the window, the event reappears. This is the module's revenue model. The institution gets free educational listings. Anyone who wants to reach a wider audience pays.
+
+Every state change — submission, approval, rejection, withdrawal, resubmission, publication, cancellation, hiding, expiry, archiving — is written to an audit table that is never updated and never deleted. The audit trail is the platform's memory of how a decision was reached. If an event is disputed, the record answers the question. If an institution wants to know what it approved six months ago, the record answers that too.
+
+When a submission is rejected and the publisher fixes the issue and resubmits, the platform creates a new approval row rather than overwriting the old one. Previous decisions remain visible. The audit trail does not lie about what happened.
+
+---
+
+## The Participation Layer
+
+Once an event is live, the participation layer takes over. Three things were built here: attendance, Q&A, and polls. A fourth — recordings — was built as metadata only.
+
+**Attendance** is driven entirely by meeting provider webhooks. The platform never watches the video. When a participant joins a Zoom, Google Meet, or Jitsi meeting, the provider sends a webhook. When they leave, another webhook fires. The platform opens a heartbeat on join and closes it on leave, and sums the durations per user. The classification — full, partial, minimal, or not attended — is derived from the ratio of time present to the session's scheduled duration.
+
+The record is the platform's answer to "who was actually there?" It is not a guess. It is not an estimate. It is a sum of the timestamps the provider reported, and it is the same record regardless of whether the student joined via the platform's interface or bypassed it and pasted the meeting URL into the provider's own app. The webhooks fire either way.
+
+**Capacity** is enforced at the join endpoint. If an event declares a maximum participant count and the current attendee count has reached it, the join is refused. This preserves the listing-only philosophy — nothing is being collected before the session — while making capacity real. A student who bypasses the endpoint and pastes the URL directly is not blocked by the platform, but their presence is still tracked by webhooks, so the record remains honest.
+
+**Q&A** lets participants submit questions during a session, upvote the ones they want to see answered, and observe which have been resolved. Upvotes are unique per user per question, enforced at the database level. Answers mark the question resolved with the answerer's identity and timestamp. The Q&A mechanism is what makes a live session interactive without requiring voice, and it produces a searchable archive of what the room wanted to know.
+
+**Polls** let the organiser pose a question to the room, offer options, collect votes, and display results. One vote per user per poll. Anonymity is a per-poll flag.
+
+**Recordings** are metadata only. When a provider sends a recording-ready event, the platform stores the URL, the duration, the file size, and a publication state — private, participants, or public. The recording file itself lives on the provider. Smart Comrade holds the reference, not the file. This is not a technical limitation; it is a cost decision. Storing and serving recordings on AWS would be the single most expensive line item in the module, and it is not one the platform needs to carry.
+
+---
+
+## The Class Face in Full
+
+The class face is where the module becomes teaching.
+
+A lecturer creates a class. The class declares a unit. The lecturer's institutional email has been verified, and their affiliation to the unit is on file. Those two things — verified email and recorded affiliation — are the entire gate. There is no per-class approval. There is no admin in the loop after the lecturer has been verified.
+
+This is correct. The approval chain exists for events because an event reaches an audience the organiser is not necessarily entitled to reach. A class does not reach beyond the unit. The unit's cohort is the audience, and the cohort is determined by the institution's own enrolment records. The lecturer is speaking to the people they already teach. There is no wider audience to protect, so there is no one to approve.
+
+The verification happened at the lecturer level. Once the lecturer is verified, the classes they teach within their unit are inherently permitted. Requiring per-class approval would be like requiring an administrator to approve each individual lecture in a semester — bureaucratic, slow, and pointless.
+
+A class is bound to three scheduling rules and three temporal rules.
+
+The class starts no earlier than 7:00 AM. It ends no later than 8:00 PM. It runs between sixty and one hundred and eighty minutes. Those three bounds define the shape of a class session. A lecturer cannot schedule a class at 6:00 AM, cannot run one past 8:00 PM, cannot run one for four hours. The bounds exist because the platform is hosting a class, not an all-day event, and the video infrastructure that will serve the session has a predictable cost envelope tied to duration.
+
+The class must be set at least four hours before it starts. The same four-hour floor applies to reschedules. Below four hours, an emergency override is available with a mandatory reason that students see in the notification. This gives the lecturer both the ability to plan ahead and the ability to respond to life.
+
+The class joins through a window. The window opens fifteen minutes before the scheduled start, allows free joining for the first ten minutes, marks late arrivals between ten and thirty minutes, and closes to new joins after thirty minutes or half the session — whichever comes first. Duration is measured from actual join to actual leave, not from scheduled times. A student who joins during the grace window and stays to the end has their full attendance recorded. A student who joins forty minutes into a one-hour class is refused; they were not attending, they were wandering in.
+
+Reschedules are the lecturer's prerogative. Students receive immediate notification on all their enabled channels. The audit trail records every change. Conflicts are detected and surfaced but not arbitrated by the platform. A lecturer double-booking is a hard block; a lecturer cannot be in two places. A student's class clash with another class is detected and notified, but not blocked — the institution owns the timetable, and the platform is not going to arbitrate which class wins. A clash with an assessment is warned at creation. A clash with a confirmed examination period is hard-blocked, because the harm of missing an exam is asymmetric and institutionally catastrophic. In every case, the platform makes the conflict visible and the institution resolves it.
+
+---
+
+## The Consent Bridge
+
+The class service raised a question the event face did not have to answer: should a lecturer see who attended their own class?
+
+The answer rests on two modes.
+
+**Unit Instructor Mode** applies when the lecturer is verified as the instructor of the unit the class serves. The event is tied to that unit. The students attending are enrolled in it. Attendance is visible to the lecturer in full — names, join times, leave times, classification. No opt-in is required, because the teaching relationship already justifies the visibility. The student is informed at join time, because the event states it.
+
+**Seminar Mode** applies when a lecturer runs an event not tied to a unit they teach. Attendance defaults to count-only. Individual identities are shared only if the student chooses, after the session, within a seventy-two-hour window. What is shared is chosen per field — name by default, email optional, registration number optional and only if the lecturer declares an institutional reason, phone never. Consent is per event, per student, per lecturer, and revocable.
+
+A student's page shows every event attended, who was informed, whether their identity was shared, and what was shared. Every consent has a revoke control while the retention window is open.
+
+The rule underneath is simple. A stranger with no verified relationship receives nothing. A verified participant receives only what the relationship justifies. The student decides when the relationship is not one the platform can verify on its own.
+
+---
+
+## What the Module Refuses to Do
+
+A module's character is defined by what it will not do as much as by what it does.
+
+**It refuses to build video.** Zoom, Google Meet, and Jitsi host the sessions. Smart Comrade orchestrates around them. The platform receives webhooks and writes records. It does not host, transcribe, or stream. This refusal is what makes the module affordable and what keeps the platform's operational burden small.
+
+**It refuses to build registration.** Registration would collect student data before any relationship exists. That is the shape the platform's privacy rule was written to prevent. Capacity and attendance are retrospective; registration is prospective. Attendance is governed by the teaching relationship; registration cannot be.
+
+**It refuses to gate the lesson.** A student whose subscription has lapsed still attends their own lecturer's class. They lose the engagement features — Q&A, polls, recordings, the post-session opt-in invite — but the class itself is never blocked. The lesson is not a premium feature. It is not a hostage.
+
+**It refuses to arbitrate academic conflicts.** When a class collides with another class or an assessment, the platform surfaces the conflict and defers to the institution. The institution owns the timetable. The platform owns visibility.
+
+**It refuses to expose students to strangers.** No external organisation ever receives student data without explicit consent. No lecturer sees beyond the relationship that justifies their access. No seminar attendee appears in an organiser's contact list unless they chose to.
+
+---
+
+## The Economics
+
+Two tiers. That is all.
+
+**Bring Your Own Provider.** Free. The lecturer connects their own Zoom or Google account. Smart Comrade orchestrates the class — schedule, attendance, Q&A, polls, the consent bridge, the notification flow. Nothing is charged. This is the default for any lecturer whose institution has a video provider.
+
+**Jitsi Hosting.** KSh 25 per thirty-minute block. KSh 50 minimum for a one-hour class. KSh 150 maximum for a three-hour class. Charged at session creation. Refunded if cancelled more than four hours before the session. Refunded if the session never starts. Recording and transcription are separate add-ons, priced at cost, enabled only when an institution or lecturer chooses them.
+
+The economics only work if the video hosting is not on AWS. AWS egress alone costs roughly KSh 126 for a thirty-participant hour — against KSh 50 of revenue at the current rate card. Every session on AWS is a loss. The Jitsi servers must run on a provider with cheap egress — Hetzner, OVH, or a similar host — while the rest of the platform stays on AWS where its costs are negligible. The pricing and hosting decisions are coupled. Neither is viable without the other. On the right hosting, the module is profitable. On the wrong hosting, it is bankrupt.
+
+---
+
+## What Remains Unbuilt
+
+Relative to the full Module 009 specification, the following are still out of scope.
+
+Conference sessions — multi-session events with parallel tracks — are not modelled. The platform can list and govern a single-meeting event, but it cannot host a programme. Per-region national approval is not built; national events are approved once and published everywhere. Group, school, and regional scope levels — three of the six specified scopes — are not modelled. Per-event eligibility rules do not exist; scope is the only filter. Participant-directed communication is not built. Event reminders — the twenty-four-hour, one-hour, and fifteen-minute nudges — do not fire. The fuller notification lifecycle is not wired. Recording consent governance — the rules that must accompany recording — does not exist. Provider API integration for creating meetings is not built; the lecturer still pastes the meeting link manually.
+
+The module has been built to a specific scope, deliberately. It is not a shrunken version of the specification. It is the specification's first half, done cleanly, with the boundaries between listing, teaching, privacy, and economics all resolved.
+
+---
+
+## Where the Module Stands
+
+The Events module can list and govern an event. It can record who attended, what they asked, how they voted, and that a recording exists. It can host a class for a verified lecturer, enforce a schedule, detect conflicts, and — where a teaching relationship justifies it — show the lecturer who was there. It can do all of this without exposing a student to anyone outside the relationship that justifies their access, without gating the lesson behind a payment, and without losing money on the video.
+
+It cannot yet host a conference, show an organiser their analytics, or prove to a regional administrator that their region approved a national event. Those are the remaining gaps, and they group into structural gaps, governance gaps, and integration gaps.
+
+The module's progress sits at roughly fifty-five percent of the specification. The number is not a shortfall. It is a boundary — the boundary between what the platform has decided to do well and what it has decided not to do yet.
+
+---
+
+## The Character of the Module
+
+Read as a whole, the Events module is best understood as a platform's answer to a question most platforms get wrong: what does it mean to run an academic event responsibly?
+
+Most platforms answer by building a registration form, a video tool, and an analytics dashboard. They hand the organiser a list of names, the students a URL, and the institution a report. The privacy question is not asked. The economic question is answered by charging someone — usually the student, sometimes the organiser. The video tool becomes the platform's burden and its liability.
+
+Smart Comrade answers differently. It treats the listing as a governed decision, not a form submission. It treats the video as infrastructure the institution brings, not a service the platform must build. It treats attendance as a record governed by relationships, not a contact list handed over on request. It treats the student as a party to every disclosure, not a data point to be shipped. It treats the lecturer's verified email and recorded affiliation as sufficient authority to teach, without adding an admin approval step that would slow down the honest lecturer and add nothing of substance.
+
+That is the character of the module. A governance system wrapped around a participation layer. A privacy architecture that decides who sees what, and why. An economic model that refuses to bankrupt the platform or exploit the student. A teaching service that trusts verified lecturers to run their classes without being slowed down.
+
+---
+
+## The Final Statement
+
+The Events module is not finished. It is, however, coherent. Every decision that has been made — the free and paid split, the scope-based approval, the audit trail, the webhook-driven attendance, the two-tier lecturer access, the consent bridge, the scheduling envelope, the join window, the lead time, the per-session pricing, the hosting choice, the removal of per-class approval — fits with every other decision. Nothing contradicts anything else. Nothing was added for convenience that breaks a principle elsewhere.
+
+What remains is a body of work. Conference sessions, per-region approval, notification fan-out, recording governance, provider integration. Each is bounded, and each will need to respect the same principles the rest of the module already holds.
+
+The module is at the point where it can serve real students in real classes, run by real lecturers, at real institutions, without exposing anyone to anyone they should not be exposed to, without gating the lesson behind a payment, and without losing money on the video. That is the state it is in. It is a defensible state. It is a state the platform can build on.
+
+---
+
+## One Line
+
+The Events module is a governed listing and participation system with a class service on top — free to attend, safe to teach with, honest about cost, and structured so that no lesson, no student, and no lecturer is ever compromised by the platform that hosts them.
+
+---
+
+# Implementation Report — 2026-09-27
+
+## What changed
+
+The essay above described the module as roughly fifty-five percent complete, with a named list of unbuilt work. That list has now been implemented in full. Nothing in the essay's principles was traded away to do it: the module still refuses registration, still refuses to host video, still gates the lesson behind nothing, and still makes the student a party to every disclosure.
+
+Every item in **What Remains Unbuilt** is now built:
+
+| Was unbuilt | Now built |
+|---|---|
+| Conference sessions / parallel tracks | `event_conference_service` + `events.is_conference`, `parent_event_id`, `track_name`, `series_id` |
+| Per-region national approval | `EventNationalRegionApproval` + `decide_region_approval` |
+| Group, school, regional scopes | Six scope levels validated in `event_service` and gated in `event_approval_service` |
+| Per-event eligibility rules | `event_eligibility_service` |
+| Participant-directed communication | `event_participation_service` (recipient list never returned) |
+| Reminders (24h / 1h / 15m) | `event_reminder_service` + due sweep |
+| Fuller notification lifecycle | `event_notification_service` + append-only `event_notification_log` |
+| Recording consent governance | `event_consent_service` + `RecordingConsentGrant` |
+| Provider API integration | `event_provider_service` (Zoom, Google Meet, Jitsi) |
+
+## Files
+
+### Created — models
+- `app/models/event_class.py` — `UnitInstructorAssignment`, `EventClass`, `ClassAttendance`, `ClassAttendanceHeartbeat`, `ClassAttendanceConsent`, `ClassChangeAudit`, `ClassScheduleConflict` + scheduling/join-window constants.
+- `app/models/event_governance.py` — `EventNationalRegionApproval`, `EventEligibilityRule`, `EventReminder`, `EventNotificationLog`, `EventParticipantMessage`, `EventParticipantMessageRecipient`.
+- `app/models/event_meeting.py` — `MeetingProviderCredential`, `ProviderMeeting`, `MeetingHostingCharge`, `RecordingConsentGrant` + Jitsi pricing constants.
+
+### Created — services
+- `event_provider_service.py` — meeting creation through Zoom / Google Meet / Jitsi, credential resolution, webhook signature verification (`verify_webhook`).
+- `event_class_service.py` — the two-part gate, scheduling envelope, 4-hour lead time + emergency override, join window, conflict detection (lecturer double-booking and exam period are hard blocks; class and assessment clashes warn), reminders, attendance.
+- `event_notification_service.py` — `dispatch`, audience resolution, and the full lifecycle fan-out.
+- `event_reminder_service.py` — schedule / cancel / deliver due reminders.
+- `event_consent_service.py` — the consent bridge (Unit Instructor Mode vs Seminar Mode, per-field opt-in, 72-hour window, revocable) and recording consent governance.
+- `event_eligibility_service.py` — rule evaluation over institution / county / course / unit / group / academic year / semester / user type.
+- `event_participation_service.py` — participant-directed messages that never expose the recipient list.
+- `event_analytics_service.py` — attendance, capacity, engagement, recordings, notifications, publisher dashboard.
+- `event_hosting_service.py` — Jitsi quote / charge / refund; BYO is free.
+- `event_conference_service.py` — conferences, sessions, tracks, programme.
+
+### Created — schemas + API
+- `app/schemas/event_class.py`, `app/schemas/event_governance.py`, `app/schemas/event_meeting.py`.
+- `app/api/event_class.py` — classes, join/leave, attendance, lecturer consent-bridge view, unit instructor assignment.
+- `app/api/event_governance.py` — eligibility, messages, reminders + sweep, region approvals, conference sessions/programme, analytics, meetings, hosting charges, recording consent.
+
+### Created — migration
+- `alembic/versions/events003_events_completion.py` (`revision = "events003"`, `down_revision = "75bce41cfb49"`) — 17 tables and the conference columns. It chains after the real existing head (`75bce41cfb49`, the file misnamed `events002`) rather than duplicating its work. **Not applied** — no database was configured, per instruction.
+
+### Changed
+- `app/models/event.py` — six scope levels; `is_conference`, `parent_event_id`, `track_name`, `series_id`; parent/conference indexes.
+- `app/models/event_governance.py` — `EventReminder.event_id` made nullable so class reminders (which carry `detail = "class:<id>"`) can exist without an event row.
+- `app/models/__init__.py` — all 17 event tables registered.
+- `app/services/event_service.py` — scope-ref validation for all six levels, region-approval initialisation for national events, change/cancel notification fan-out, conference session cancel.
+- `app/services/event_approval_service.py` — scope map extended to six levels; the single-decision path now rejects national events and delegates to per-region approval; publisher + scope notification on publish.
+- `app/services/event_recording_service.py` — recordings start private, publish requires consent governance, availability/removal notifications, expiry sweep.
+- `app/services/event_qa_service.py` — answer notification.
+- `app/services/event_poll_service.py` — poll-opened and results notifications.
+- `app/services/meeting_webhook_service.py` — routes to class attendance when the meeting belongs to a class; materialises the consent bridge on join.
+- `app/api/webhooks.py` — the three signature TODO stubs are gone; every meeting webhook is verified through `event_provider_service.verify_webhook` before its payload is trusted.
+- `app/main.py` — mounts the two new routers.
+- `app/core/config.py` — Zoom / Google Meet / Jitsi credentials and webhook secrets, plus events scheduling defaults.
+- `backend/.env.example` and `backend/.env` — the same keys added.
+
+## Stubs removed
+
+The only TODO stubs in the module were the three meeting-webhook signature checks. They are replaced by real verification:
+
+- Zoom — HMAC-SHA256 over `v0:{timestamp}:{body}` (`ZOOM_WEBHOOK_SECRET`).
+- Jitsi — HMAC-SHA256 over the raw body (`JITSI_WEBHOOK_SECRET`).
+- Google Meet — signed JWT audience check (`GOOGLE_MEET_WEBHOOK_AUDIENCE`).
+
+When a secret is not configured the check is skipped with a logged warning, matching the existing payment-webhook behaviour. This is development-only and is flagged as such in code.
+
+## .env
+
+Added an **Events (Module 009)** section to `backend/.env` and `backend/.env.example`:
+
+```
+ZOOM_ACCOUNT_ID / ZOOM_CLIENT_ID / ZOOM_CLIENT_SECRET / ZOOM_WEBHOOK_SECRET
+GOOGLE_MEET_CLIENT_EMAIL / GOOGLE_MEET_PRIVATE_KEY / GOOGLE_MEET_CALENDAR_ID / GOOGLE_MEET_WEBHOOK_AUDIENCE
+JITSI_BASE_URL / JITSI_APP_ID / JITSI_APP_SECRET / JITSI_WEBHOOK_SECRET
+EVENT_CLASS_LEAD_TIME_HOURS / EVENT_CLASS_MIN_DURATION_MINUTES / EVENT_CLASS_MAX_DURATION_MINUTES
+EVENT_FREE_LISTING_EXPIRY_DAYS / EVENT_PAID_GRACE_PERIOD_DAYS / EVENT_REMINDER_OFFSETS_HOURS
+```
+
+All values are blank or safe defaults; nothing needs to be filled in for the module to import and run. `Settings` has `extra = "ignore"`, so the new keys are inert until used.
+
+## Verification performed
+
+- `python -m compileall` over `app/` and `alembic/versions/` — clean.
+- `venv/Scripts/python.exe -c "import app.main"` — **IMPORT OK**; 171 tables in `Base.metadata`.
+- `alembic heads` — a single head, `events003`.
+- Pure-logic smoke test of the economics and envelope, which matched the essay exactly:
+
+```
+jitsi  30min -> blocks=1 KSh=50      jitsi  60min -> blocks=2 KSh=50
+jitsi  90min -> blocks=3 KSh=75      jitsi 180min -> blocks=6 KSh=150
+jitsi 240min -> blocks=6 KSh=150     zoom  60min -> BYO KSh=0
+valid schedule (120 min) accepted; 30 min rejected; pre-07:00 rejected;
+21:00 end rejected; 1-hour lead rejected without the emergency override
+```
+
+Not performed, by instruction: no database was configured, so the migration was written but never applied, and no live queries were run.
+
+## Design notes worth keeping
+
+- **National approval is regional.** First region to approve publishes; the event is visible only to regions whose row says `approved`. Rejection in one region never blocks another. `publish_sessions` runs when a conference publishes.
+- **Consent bridge is enforced at read time, not stored as a decision.** Unit Instructor Mode materialises `shared` rows; Seminar Mode materialises `pending` rows and the lecturer's view returns counts plus only the fields a student explicitly shared. Revocation is permitted while the 72-hour window is open.
+- **Participant messages never return identities.** `recipient_count` is stored; the recipient rows stay in `event_participant_message_recipients` and are only ever queried from the recipient's side.
+- **Hosting is charged at session creation and refunded if cancelled >4h before or never started.** BYO creates no charge row.
+- **Recording is consent-gated.** A recording can only be published once every attendee holds a live grant; non-consenting participants must be excluded provider-side. Without attendees, publication is permitted.
+- **Webhook attendance is provider-agnostic.** The same join/leave path serves events and classes; a class meeting is matched before an event one, and the join window is enforced even for a student who pasted the URL into the provider's own app.
+
+## What a deployment must still do
+
+1. Apply the migration: `alembic upgrade head` (chains `events001 → 75bce41cfb49 → events003`).
+2. Run the reminder sweep on a schedule — `POST /admin/deliver-reminders` (Super Admin) or call `event_reminder_service.deliver_due_reminders` from Celery beat / cron. No Celery task was wired because the deployment's beat configuration was not in scope.
+3. Fill provider credentials only if meeting creation is wanted; pasting a link still works with none set.
+4. Run the four sweeps that exist but are not scheduled anywhere: `expire_stale_events`, `expire_due_recordings`, `expire_stale_consents`, `deliver_due_reminders`.
+
+The module is no longer fifty-five percent of the specification. The structural gaps (conference), the governance gaps (per-region approval, eligibility, participant communication), and the integration gaps (provider API, reminders, notifications, recording governance) are all closed. What remains is operational: apply the schema and put the sweeps on a timer.
+
+---
+
+# Addendum — Applied and Tested (2026-09-27)
+
+## Migration applied
+
+`alembic upgrade head` ran against the development database and succeeded:
+
+```
+Running upgrade 75bce41cfb49 -> events003, Events module — completion ...
+```
+
+Verified afterwards:
+
+- `alembic_version` = `events003`
+- All 17 new tables exist (`to_regclass` returns a non-null oid for each):
+  `unit_instructor_assignments`, `event_classes`, `class_attendance`,
+  `class_attendance_heartbeats`, `class_attendance_consents`,
+  `class_change_audit`, `class_schedule_conflicts`,
+  `event_national_region_approvals`, `event_eligibility_rules`,
+  `event_reminders`, `event_notification_log`,
+  `event_participant_messages`, `event_participant_message_recipients`,
+  `meeting_provider_credentials`, `provider_meetings`,
+  `meeting_hosting_charges`, `recording_consent_grants`
+
+## Endpoint test — 74 / 74 passed
+
+A smoke test at `backend/scripts/events_endpoint_test.py` drives every
+non-auth Events endpoint through FastAPI's `TestClient`. Auth is bypassed
+with a dependency override, so **no `/auth` endpoint is exercised**. A
+seeded region → county → institution → school → course → unit chain plus
+an admin, a verified lecturer, and an enrolled student provide the
+prerequisites; test data is cleaned up at the end unless
+`KEEP_TEST_DATA=1`.
+
+Covered: event create / list / mine / read / update / approval / history /
+pending-approval / decide / withdraw / reject / resubmit / cancel /
+join / expire-stale; attendance + Q&A + polls + recordings; recording
+consent grant/revoke/governance; eligibility rules + evaluate + audience;
+participant messages; reminders + sweep; analytics + dashboard; hosting
+quote; conference mark/session/programme; unit instructor assignment;
+classes create/list/get/conflicts/join/leave/reschedule/cancel;
+lecturer consent-bridge view; consent share/revoke/list; provider meeting
+creation; hosting charges; the Zoom/Google/Jitsi meeting webhooks;
+and per-region national approval.
+
+## Two real bugs found and fixed
+
+1. **`GET /events/pending-approval` was unreachable (404).** It was
+   declared after `GET /events/{event_id}`, so the dynamic route swallowed
+   the static path and looked up an event whose id was the literal string
+   `pending-approval`. The route is now declared before the dynamic one.
+   This was a pre-existing defect, not introduced by this work.
+2. **`Institution.region_id` does not exist.** Two services built the
+   regional audience by querying it directly. Region is reached through
+   the county (`Institution.county_id → County.region_id`). Fixed in
+   `event_eligibility_service.get_user_context` and
+   `event_notification_service.scope_audience_ids`.
+
+The remaining six initial failures were test-sequencing artefacts, not
+code defects: an event with no meeting link cannot be joined; a class two
+days out has a closed join window (a live-window class is now inserted for
+that flow); and the Google webhook correctly rejects a request with no
+Authorization header.
+
+## Code bundle
+
+Every line of the Events module — 34 files, roughly 11,800 lines — was
+collected in `events_code.txt` at the project root, each file preceded by
+its path and line count.
+
+That bundle has since grown into a full-project listing: `events_code.txt`
+now carries **322 files and 107,966 lines** — every Python module in the
+backend (models, schemas, services, routers, core, migrations, scripts) plus
+project config, with the five later modules (006, 008, 010, 013, 014)
+included. Regenerate it with `python scripts/dump_code_bundle.py` from
+`backend/`.
+
+## Deployment note
+
+Item 1 of the earlier checklist (apply the migration) is done in
+development. The sweeps still need a timer in the deployment environment.

@@ -257,3 +257,30 @@ def get_admin_setup_user(
     if not is_admin_user(db, user.id):
         raise HTTPException(status_code=403, detail="Not an admin account.")
     return user
+
+# ============================================================================
+# Kill-switch gate (Module 014)
+#
+# A module, feature or region disabled by the Super Administrator must stop
+# serving immediately, without a deployment. Applied at router level so it
+# covers every route of the module it guards.
+# ============================================================================
+
+def require_module_active(module: str):
+    """Reject requests to a module that a kill switch has disabled."""
+
+    def _guard(db: Session = Depends(get_db)) -> None:
+        from app.services.rollout_service import kill_switch_active
+
+        try:
+            active = kill_switch_active(db, target_type="module", target_id=module)
+        except Exception:
+            # Never let an enforcement lookup break an otherwise valid request.
+            return
+        if active:
+            raise HTTPException(
+                status_code=503,
+                detail=f"The {module} module is temporarily disabled.",
+            )
+
+    return _guard

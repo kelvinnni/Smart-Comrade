@@ -507,7 +507,7 @@ def post_candidate_fee(
         verify_payment_reference(
             provider_name=provider,
             reference=payment_reference,
-            amount=nomination_fee_amount(election.level),
+            amount=nomination_fee_amount(election.level, db),
         )
         return record_nomination_fee(db, candidate_id, payment_reference)
     except (ElectionError, FeeError) as e:

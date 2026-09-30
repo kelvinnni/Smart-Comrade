@@ -7,7 +7,45 @@ from app.models.academic import (
     AcademicStructureAudit,
     InstitutionTransition, InstitutionTransitionRequest,
 )
-
+from app.models.event import (
+    Event,
+    EventApproval,
+    EventApprovalHistory,
+    EventAttendance,
+    EventAttendanceHeartbeat,
+    EventQuestion,
+    EventQuestionUpvote,
+    EventPoll,
+    EventPollOption,
+    EventPollVote,
+    EventRecording,
+)
+# Events module — class face (teaching layer)
+from app.models.event_class import (
+    UnitInstructorAssignment,
+    EventClass,
+    ClassAttendance,
+    ClassAttendanceHeartbeat,
+    ClassAttendanceConsent,
+    ClassChangeAudit,
+    ClassScheduleConflict,
+)
+# Events module — governance + participant communication
+from app.models.event_governance import (
+    EventNationalRegionApproval,
+    EventEligibilityRule,
+    EventReminder,
+    EventNotificationLog,
+    EventParticipantMessage,
+    EventParticipantMessageRecipient,
+)
+# Events module — provider integration + hosting economics + consent
+from app.models.event_meeting import (
+    MeetingProviderCredential,
+    ProviderMeeting,
+    MeetingHostingCharge,
+    RecordingConsentGrant,
+)
 from app.models.group import (
     Group, GroupMembership, GroupOfficial,
     GroupMeeting, GroupMeetingAttendee,
@@ -143,6 +181,134 @@ from app.models.forum import (
     ForumReply,
 )
 
+# ============================================================================
+# Module 006 — Projects & Innovation
+# ============================================================================
+from app.models.project import (
+    Project,
+    ProjectMember,
+    ProjectRoleHistory,
+    ProjectInvitation,
+    ProjectJoinRequest,
+    ProjectMilestone,
+    ProjectTask,
+    ProjectProgressUpdate,
+    ProjectDocumentation,
+    ProjectDocumentationVersion,
+    ProjectFile,
+    ProjectDiscussion,
+    ProjectAnnouncement,
+    ProjectSubmission,
+    ProjectEvaluation,
+    ProjectContributionScore,
+    ProjectPeerRating,
+    PortfolioItem,
+    ProjectConsent,
+)
+from app.models.project_innovation import (
+    ProblemStatement,
+    InnovationChallenge,
+    ChallengeRegistration,
+    ChallengeTeam,
+    ChallengeTeamMember,
+    ChallengeSubmission,
+    ChallengeExpert,
+    ChallengeExpertReview,
+    ProjectTestPlan,
+    ProjectTestRun,
+    ProjectAward,
+    AwardVerificationRecord,
+    IncubationReferral,
+    PitchCard,
+    PublicationRequest,
+    Sponsorship,
+    SponsorshipSeating,
+    LetterOfAgreement,
+    SponsorshipWitness,
+)
+
+# ============================================================================
+# Module 008 — Mentorship
+# ============================================================================
+from app.models.mentorship import (
+    MentorProfile,
+    MentorAvailabilitySlot,
+    MentorCandidate,
+    MentorCertificationStageRecord,
+    MentorTrainingModule,
+    MentorSupervisedExperience,
+    MentorPanelReview,
+    MentorCodeOfConductSignature,
+    MentorCertificationEvent,
+    MentorshipRelationship,
+    GroupMentorship,
+    GroupMentorshipMember,
+    MentorshipSession,
+    MentorshipGoal,
+    MentorshipGoalMilestone,
+    MentorshipFeedback,
+    MentorEvaluation,
+    MentorEvaluationAppeal,
+    MentorMisconductInvestigation,
+    MentorMatchRequest,
+)
+
+# ============================================================================
+# Module 010 — Student Productivity
+# ============================================================================
+from app.models.productivity import (
+    TimeBlock,
+    StudyPlan,
+    StudyPlanTopic,
+    ProductivityTask,
+    ProductivityGoal,
+    ProductivityGoalMilestone,
+    StudySession,
+    ProductivityReminder,
+    MissedClassCatchUp,
+    AIDailyPass,
+    AIRequestLog,
+)
+
+# ============================================================================
+# Module 013 — PWA & External Engagement
+# ============================================================================
+from app.models.pwa_external import (
+    ExternalUser,
+    ExternalVerificationDocument,
+    ExternalVerificationReview,
+    ExternalEngagementRequest,
+    ExternalRelationship,
+    RelayMessage,
+    RelayAuditLog,
+    ExternalOpportunity,
+    ExternalOpportunityMatch,
+    ExternalModerationAction,
+    ExternalModerationAppeal,
+    ExternalAbuseSignal,
+    ExternalConsentRecord,
+)
+
+# ============================================================================
+# Module 014 — System Administration extensions
+# ============================================================================
+from app.models.platform_admin import (
+    FeeSchedule,
+    EnvironmentConfig,
+    IdempotencyKey,
+    ProcessedWebhook,
+    EncryptionKey,
+    EncryptedSecret,
+    EncryptionEvent,
+    RolloutConfig,
+    RolloutChangeLog,
+    KillSwitch,
+    PlatformReport,
+    DataExportJob,
+    ContentModerationCase,
+    SecurityIncident,
+)
+
 
 __all__ = [
     "Base", "User",
@@ -211,4 +377,64 @@ __all__ = [
     "SharedFile",
     "Forum", "ForumApprovalRequest", "ForumJoin",
     "ForumTopic", "ForumReply",
+    # Events module — listing + approval
+    "Event", "EventApproval", "EventApprovalHistory",
+    # Events module — participation layer
+    "EventAttendance", "EventAttendanceHeartbeat",
+    "EventQuestion", "EventQuestionUpvote",
+    "EventPoll", "EventPollOption", "EventPollVote",
+    "EventRecording",
+    # Events module — class face
+    "UnitInstructorAssignment",
+    "EventClass", "ClassAttendance", "ClassAttendanceHeartbeat",
+    "ClassAttendanceConsent", "ClassChangeAudit", "ClassScheduleConflict",
+    # Events module — governance + participant communication
+    "EventNationalRegionApproval", "EventEligibilityRule",
+    "EventReminder", "EventNotificationLog",
+    "EventParticipantMessage", "EventParticipantMessageRecipient",
+    # Events module — provider integration + hosting + consent
+    "MeetingProviderCredential", "ProviderMeeting",
+    "MeetingHostingCharge", "RecordingConsentGrant",
+    # Module 006 — Projects & Innovation
+    "Project", "ProjectMember", "ProjectRoleHistory", "ProjectInvitation",
+    "ProjectJoinRequest", "ProjectMilestone", "ProjectTask",
+    "ProjectProgressUpdate", "ProjectDocumentation",
+    "ProjectDocumentationVersion", "ProjectFile", "ProjectDiscussion",
+    "ProjectAnnouncement", "ProjectSubmission",
+    "ProjectEvaluation", "ProjectContributionScore", "ProjectPeerRating",
+    "PortfolioItem", "ProjectConsent",
+    "ProblemStatement", "InnovationChallenge", "ChallengeRegistration",
+    "ChallengeTeam", "ChallengeTeamMember", "ChallengeSubmission",
+    "ChallengeExpert", "ChallengeExpertReview", "ProjectTestPlan",
+    "ProjectTestRun", "ProjectAward", "AwardVerificationRecord",
+    "IncubationReferral", "PitchCard", "PublicationRequest",
+    "Sponsorship", "SponsorshipSeating", "LetterOfAgreement",
+    "SponsorshipWitness",
+    # Module 008 — Mentorship
+    "MentorProfile", "MentorAvailabilitySlot", "MentorCandidate",
+    "MentorCertificationStageRecord", "MentorTrainingModule",
+    "MentorSupervisedExperience", "MentorPanelReview",
+    "MentorCodeOfConductSignature", "MentorCertificationEvent",
+    "MentorshipRelationship", "GroupMentorship", "GroupMentorshipMember",
+    "MentorshipSession", "MentorshipGoal", "MentorshipGoalMilestone",
+    "MentorshipFeedback", "MentorEvaluation", "MentorEvaluationAppeal",
+    "MentorMisconductInvestigation", "MentorMatchRequest",
+    # Module 010 — Student Productivity
+    "TimeBlock", "StudyPlan", "StudyPlanTopic", "ProductivityTask",
+    "ProductivityGoal", "ProductivityGoalMilestone", "StudySession",
+    "ProductivityReminder", "MissedClassCatchUp", "AIDailyPass",
+    "AIRequestLog",
+    # Module 013 — PWA & External Engagement
+    "ExternalUser", "ExternalVerificationDocument",
+    "ExternalVerificationReview", "ExternalEngagementRequest",
+    "ExternalRelationship", "RelayMessage", "RelayAuditLog",
+    "ExternalOpportunity", "ExternalOpportunityMatch",
+    "ExternalModerationAction", "ExternalModerationAppeal",
+    "ExternalAbuseSignal", "ExternalConsentRecord",
+    # Module 014 — System Administration extensions
+    "FeeSchedule", "EnvironmentConfig", "IdempotencyKey",
+    "ProcessedWebhook", "EncryptionKey", "EncryptedSecret",
+    "EncryptionEvent", "RolloutConfig", "RolloutChangeLog", "KillSwitch",
+    "PlatformReport", "DataExportJob", "ContentModerationCase",
+    "SecurityIncident",
 ]

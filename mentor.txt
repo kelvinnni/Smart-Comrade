@@ -1,0 +1,983 @@
+# MODULE 008 — MENTORSHIP
+## Complete Requirements Documentation
+
+---
+
+## 1. Module Overview
+
+### 1.1 Module Purpose
+
+The Mentorship module provides the structured guidance and development ecosystem that connects students with qualified individuals who can support their academic, practical, professional, and personal development. It exists because students do not develop in isolation, and because capable individuals within and outside the student community can meaningfully contribute to the growth of others — provided that contribution is structured, accountable, and privacy-respecting.
+
+The module operates at the platform level, not the institution level. Certification is granted by N.O.U. Digital Systems. The mentor directory is cross-institution by default. A mentor certified anywhere is recognized everywhere. This makes mentorship a shared resource for the entire student community rather than a fragmented feature belonging to individual institutions.
+
+### 1.2 Core Principles
+
+**Structured Assistance.** Mentorship is organized, not open-ended. Every relationship has a defined purpose, scope, and duration. Mentors do not have unrestricted access to students.
+
+**Student-Centered Development.** The mentee drives their own development. The mentor provides guidance and challenge, but the student defines what they want to work on.
+
+**Professional Boundaries.** Mentors maintain appropriate limits. They do not exploit, harass, manipulate, discriminate, or trade guidance for personal benefit.
+
+**Evidence-Based Evaluation.** Mentor quality is assessed through defined criteria: student feedback, responsiveness, relevance, professionalism, consistency, and compliance with program requirements.
+
+**Competency-Based Certification.** Internal mentors are certified only after demonstrating competence across multiple dimensions. Certification is not a self-declaration.
+
+**Archetype-Aware Matching.** Mentors differ in how they help: some excel at explaining theory, some at demonstrating practice, some at both. Matching respects what the mentee or group actually needs.
+
+**Goal-Oriented Development.** Every mentorship works toward defined goals. Goals are set jointly, tracked together, and reviewed at each session.
+
+**Continuous Feedback.** Feedback flows in both directions. Students evaluate mentors; mentors provide developmental feedback on student progress.
+
+**Privacy Protection.** Session content, goals, and individual feedback are private to the relationship. Platform administration accesses them only through formal investigations with recorded justification.
+
+**Time-Boxed Group Mentorship.** Group mentorship is a focused intervention, not an ongoing relationship. It runs for a bounded window and releases the mentor's capacity afterward.
+
+### 1.3 Module Scope
+
+The module covers internal mentor certification, external mentor admission, mentor archetype classification, individual and group mentorship relationships, matching, sessions, goals, feedback, evaluation, certification lifecycle, cross-institution discovery, the Unit Rep coordination role, the AI economy for mentors, and privacy controls.
+
+The module does not cover student assessment or grading (Module 005), institutional academic supervision by lecturers in their formal capacity, public project showcase (Modules 006 and 013), or financial transactions for student subscriptions (Module 012).
+
+---
+
+## 2. Mentor Categories
+
+Two distinct categories of mentor exist. They share the relationship model, the session model, the goal model, and the feedback model, but they differ in admission, governance, and evaluation.
+
+### 2.1 Internal Mentors
+
+Internal mentors are students who have completed the certification pathway. They are still enrolled in an institution, still part of the student community, and their authority derives from demonstrated competence and platform certification. They are recognized across all institutions.
+
+Their certification is granted by N.O.U. Digital Systems through a structured pathway that requires service, academic competence, practical competence, training, supervised experience, panel recommendation, and a signed code of conduct.
+
+### 2.2 External Mentors
+
+External mentors are lecturers, alumni, industry professionals, specialists, and researchers who register through the PWA. Their authority derives from professional credibility, verified through administrative approval. They do not go through the internal certification pathway.
+
+They provide guidance in domains where their professional experience is the credential: career development, industry practice, research, entrepreneurship, and specialized technical fields.
+
+### 2.3 Shared Profile, Different Governance
+
+Both categories share a single MentorProfile entity. What differs is:
+
+- **Admission** — certification vs. administrative approval
+- **Evaluation frequency** — per semester for internal, annual for external
+- **Removal consequence** — possible recertification for internal, account restriction for external
+- **AI economy** — student-tier for internal, professional-tier for external
+
+---
+
+## 3. Mentor Archetypes
+
+### 3.1 The Three Archetypes
+
+Mentors differ in how they help. Three archetypes are recognized:
+
+**Theory-Dominant.** Strong at explaining concepts, clarifying reasoning, articulating abstract principles. Weak at demonstrating practical implementation, hands-on work, and troubleshooting.
+
+**Practical-Dominant.** Strong at demonstrating implementation, guiding hands-on work, troubleshooting. Weak at explaining abstract concepts or providing theoretical depth.
+
+**All-Rounder.** Strong at both theory and practice. Able to move fluidly between explaining and demonstrating.
+
+### 3.2 Two-Dimensional Competency Scoring
+
+Every mentor is scored on two independent dimensions: **theory competency** and **practical competency**. Each dimension is rated as:
+
+- **Developing** — the mentor can operate but requires support
+- **Competent** — the mentor demonstrates reliable ability
+- **Advanced** — the mentor demonstrates strong, consistent ability
+
+The archetype is derived from the combination:
+
+- Theory Advanced + Practical Developing → Theory-Dominant
+- Theory Developing + Practical Advanced → Practical-Dominant
+- Theory Advanced + Practical Advanced → All-Rounder
+- Theory Competent + Practical Competent → Balanced (interim classification)
+
+### 3.3 How Archetypes Are Determined
+
+**Internal mentors.** Archetype is determined by the certification panel based on assessment history, practical project evidence, training performance, and supervised mentoring observation.
+
+**External mentors.** Archetype is self-declared during PWA registration and validated during administrative approval. External mentors may indicate limitations ("I can advise on architecture but not on implementation") which shapes their archetype.
+
+### 3.4 How Archetypes Are Used
+
+Archetypes drive matching. A student struggling with theory is matched to a theory-dominant mentor. A student comfortable with concepts but weak in implementation is matched to a practical-dominant mentor. A group that has resolved its conceptual gaps but needs to build is matched to a practical-dominant mentor.
+
+The archetype is not a competence achievement. It is a matching attribute. It does not feed the mentor's own competence profile. It is private to the mentorship context.
+
+---
+
+## 4. Internal Certification Pathway
+
+Certification is granted by N.O.U. Digital Systems through a seven-stage pathway. Each stage is a gate. Failing a stage defers certification until the candidate addresses the gap.
+
+### 4.1 Stage One — Service
+
+The candidate must have served as a Unit Representative for at least one full semester. This is verified against Module 004 records. Service demonstrates that the candidate can coordinate, communicate, and be trusted by peers.
+
+### 4.2 Stage Two — Academic Competence
+
+The candidate must demonstrate academic strength. The canonical threshold is a 4.0+ average assessment score, verified against Module 005 records. Additional evidence may include high performance in specific technical assessments relevant to the mentorship domain.
+
+### 4.3 Stage Three — Practical Competence
+
+The candidate must demonstrate applied ability. This is verified against Module 006 records: completed projects, submissions, evaluations. The candidate must show that they can build, not just explain.
+
+### 4.4 Stage Four — Training Program
+
+The candidate completes a structured training program. The program covers pedagogical basics, ethical boundaries, communication skills, privacy obligations, session facilitation, feedback delivery, and platform tooling. Each module has an assessment. Completion requires passing all modules.
+
+### 4.5 Stage Five — Practical Experience
+
+The candidate completes supervised mentoring experience across three phases:
+
+- **Shadowing** — the candidate observes an existing certified mentor across multiple sessions
+- **Co-mentoring** — the candidate co-leads sessions under supervision
+- **Supervised independent mentoring** — the candidate leads sessions with a supervising mentor reviewing notes and outcomes
+
+Each phase is signed off by the supervising mentor.
+
+### 4.6 Stage Six — Panel Recommendation
+
+A panel reviews the candidate's full record. The panel is composed of:
+
+- One lecturer with expertise in the unit or domain the candidate will mentor
+- One certified mentor with demonstrated competence in the same domain
+- One institution representative
+
+The panel reviews service, assessment evidence, project evidence, training completion, supervised experience, and conduct history. The panel recommends or defers certification.
+
+### 4.7 Stage Seven — Code of Conduct
+
+The candidate signs the mentor code of conduct. The code codifies boundaries, confidentiality, non-exploitation, professional behavior, and the consequences of violation. Signature is recorded with timestamp and version.
+
+### 4.8 Certification Grant
+
+On successful completion of all seven stages, certification is granted. The certification is valid for one year from the date of grant. The mentor is added to the directory, receives the mentor role, and can begin accepting mentees.
+
+---
+
+## 5. External Mentor Admission
+
+External mentors do not complete the internal certification pathway. They are admitted through administrative verification.
+
+### 5.1 Registration via PWA
+
+External mentors register through the PWA. They provide identity information, professional background, areas of expertise, experience summary, and availability. They specify which mentorship types they are willing to offer: Academic, Career, Technical, Entrepreneurship, Research, Innovation.
+
+They also declare their archetype. They may indicate limitations that shape their profile.
+
+### 5.2 Verification
+
+Verification depends on category:
+
+- **Lecturers** verify institutional affiliation through institutional email and admin confirmation
+- **Alumni** verify academic records through their former institution
+- **Industry professionals** verify professional identity through organization confirmation
+- **Specialists and researchers** verify through institutional or professional affiliation
+
+### 5.3 Administrative Approval
+
+Approval is granted by the platform's mentorship administration. The approval review confirms that the mentor's declared expertise and archetype are consistent with their background, and that no red flags exist (prior misconduct, fraudulent claims, etc.).
+
+On approval, the mentor profile is created, the mentor is added to the directory, and they can be matched.
+
+---
+
+## 6. Matching
+
+Matching connects students (individually or in groups) with suitable mentors. Three mechanisms exist and are available in parallel.
+
+### 6.1 AI-Assisted Suggestions
+
+The system reads the student's academic context, skills, interests, stated development goals, assessment history, and project history. It suggests mentors whose expertise and archetype align with the student's needs. The student sees the full list, reviews candidates, and decides.
+
+The AI does not select the mentor. It produces candidates. The student decides.
+
+### 6.2 Directory Browsing
+
+The student browses the mentor directory. The directory supports filtering by field, expertise, archetype, availability, category (internal or external), and institution affiliation. The directory is cross-institution. A student can browse mentors from any institution.
+
+### 6.3 Directed Request
+
+A supervisor, lecturer, or program coordinator recommends a specific mentor-mentee pairing. This is used in structured programs, for at-risk students, or in research supervision. The recommendation must still be accepted by both parties.
+
+### 6.4 Matching Criteria
+
+Matching considers:
+
+- **Subject expertise** — does the mentor know the domain?
+- **Archetype fit** — does the mentor's archetype match the student's need?
+- **Availability** — does the mentor have capacity and time?
+- **Development goal alignment** — does the mentorship serve the student's stated objectives?
+- **Mentorship type** — academic, career, technical, entrepreneurship, research, or innovation
+
+The archetype is the primary differentiator. Two mentors with identical subject expertise may serve very different needs based on archetype.
+
+---
+
+## 7. Individual Mentorship
+
+Individual mentorship is a one-to-one relationship between a mentor and a mentee. It is ongoing, within a defined scope and duration.
+
+### 7.1 Formation
+
+The relationship is established when both parties agree. The student proposes the relationship (or the mentor offers). The mentor accepts. The relationship is created with a defined scope.
+
+### 7.2 Scope
+
+The scope defines what the mentorship is for. It may be:
+
+- A specific skill ("learn Django")
+- A specific academic goal ("pass the Database Systems exam")
+- A career direction ("prepare for interviews")
+- A project ("build and ship the MVP")
+- A research direction ("explore topic X")
+
+The scope is not fixed. It can evolve, but changes are explicit and mutual.
+
+### 7.3 Duration
+
+The relationship has an expected duration. Internal mentorships typically align with the academic semester. External mentorships may span a year or longer. Either party can propose termination at any time, with a reasonable notice.
+
+### 7.4 Multiple Mentorships
+
+A student can hold more than one mentorship for different domains. A mentor can hold multiple mentees, within their cap.
+
+### 7.5 Eligibility Breaks
+
+A mentorship is suspended if:
+
+- The mentee loses eligibility (graduation, withdrawal, suspension)
+- The mentor's certification is suspended
+- A misconduct investigation is opened against either party
+
+The mentorship resumes when the issue is resolved, or is terminated if resolution is not possible.
+
+---
+
+## 8. Group Mentorship
+
+Group mentorship is a one-to-many engagement between a mentor and a group of students. It is time-boxed and focused on a specific need.
+
+### 8.1 Modes
+
+Two modes exist:
+
+**3-Day Window.** The mentor is assigned to the group for a bounded 3-day period. Multiple sessions may occur across the window. The engagement concludes automatically at end of day 3.
+
+**Single-Day Session.** The mentor comes for one specific day. The session is a scheduled meeting, typically 2 to 4 hours. The engagement concludes at end of session.
+
+### 8.2 Initiation
+
+Group mentorship is initiated by the Unit Representative in coordination with the Group Leader. The group articulates its need profile — what kind of mentor is required, what the group already understands, what the group needs help with.
+
+The Unit Rep contacts a suitable mentor via the mentorship module. The mentor reviews the need profile and the proposed time window. The mentor accepts or declines based on their schedule and fit.
+
+### 8.3 Extensions
+
+A group may request an extension of a 3-day window if the mentor's schedule permits and it does not displace already-approved commitments to other groups. An extension is a new engagement, not a modification of the original.
+
+### 8.4 Cooling Period
+
+After a group mentorship concludes, the same group cannot request the same mentor again for at least 10 days. This prevents dependency and gives other groups access to the mentor.
+
+### 8.5 No-Show Handling
+
+If the mentor does not appear for a scheduled single-day session or the first day of a 3-day window, the engagement is cancelled. The mentor is flagged in their evaluation. The group can request a different mentor immediately.
+
+### 8.6 Cap Accounting
+
+Every member of a group mentorship counts against the mentor's mentee cap for the duration of the engagement. When the engagement concludes, the count is released. This prevents cap gaming and ensures accurate load tracking.
+
+### 8.7 Multiple Mentors per Group
+
+A group may work with more than one mentor simultaneously — for example, a practical-dominant mentor for implementation and a theory-dominant mentor for conceptual depth. Each mentorship is a separate engagement and counts separately against caps.
+
+### 8.8 Consent
+
+Every member of a group mentorship must consent individually. A Group Leader cannot enroll members without their agreement. Consent is recorded. Any member may withdraw from the group mentorship at any time; their withdrawal does not end the mentorship for others.
+
+### 8.9 Short-Term Goals
+
+Group mentorships have short-term goals appropriate to the window. Examples: "complete the API implementation," "review the design before building," "resolve the specific blocker." Long-term goals are not appropriate for time-boxed engagements.
+
+### 8.10 Post-Engagement
+
+After the window closes, the engagement is archived. Feedback is collected from each group member. The group can request another mentorship later, with a different mentor or the same one after the cooling period.
+
+---
+
+## 9. The Unit Rep Coordination Role
+
+### 9.1 Scope of the Role
+
+The Unit Representative acts as the coordinating contact for group mentorship within their group or unit. This is an extension of the Unit Rep's existing coordination role from Module 004.
+
+The Unit Rep:
+
+- Identifies the group's mentorship need
+- Articulates the need profile
+- Contacts the mentor
+- Schedules the day or window
+- Coordinates logistics (virtual link, physical location)
+- Receives notification when a private individual mentorship is requested by any group member
+
+### 9.2 Private Mentorship Notification
+
+If a student wishes to pursue private individual mentorship, they may request it directly through the mentorship module. The Unit Rep receives a notification of the request — not the content, not the sessions, just the fact that the student is pursuing private mentorship.
+
+This provides coordination transparency without compromising the privacy of the individual relationship.
+
+### 9.3 Interaction with Group Sessions
+
+The Unit Rep is the scheduling contact, not the mentorship participant. During sessions, all group members interact directly with the mentor. The Unit Rep's role is coordination, not mediation.
+
+### 9.4 Escalation
+
+If the mentor does not show, or if issues arise, the Unit Rep raises the matter through the mentorship module. The mentorship administration investigates. The group can request a different mentor.
+
+---
+
+## 10. Communication (Inherited from Module 007)
+
+Mentorship does not build its own messaging. It uses the existing Communication module with mentor-specific privileges.
+
+### 10.1 Mentor Privileges
+
+A mentor can directly message their assigned mentees without a consent flow — the relationship itself is the consent, established when the mentee accepted.
+
+A mentor cannot message arbitrary students. Their communication scope is limited to active mentees and mentor-specific communication spaces.
+
+A mentor cannot broadcast announcements. Mentors guide, they do not govern.
+
+A mentor cannot access a mentee's other communication.
+
+### 10.2 Conversation Context
+
+Mentor-mentee conversations carry a `mentorship` context flag. This flag enables:
+
+- Longer retention than ordinary messages (to support disputes and evaluations)
+- Tighter access controls (only the two parties; super admin only under investigation)
+- Distinct moderation escalation (misconduct reports route to the mentorship evaluation process in addition to standard moderation)
+
+### 10.3 Mentor Badge
+
+Messages from a mentor display a small "Mentor" badge so the mentee can distinguish guidance from ordinary messages.
+
+### 10.4 Post-Termination State
+
+When a mentorship ends, the conversation remains in read-only mode. History is preserved. Neither party can post new messages in that conversation. The mentee can archive it. The mentor cannot initiate a new conversation outside the mentorship context.
+
+### 10.5 Group Mentorship Communication
+
+Group mentorship has a dedicated communication space shared by all group members and the mentor. Individual mentees retain the ability to message the mentor privately, subject to the mentor's availability.
+
+---
+
+## 11. Sessions
+
+### 11.1 Scheduling
+
+Sessions are proposed by either party and confirmed by the other. Once confirmed, they appear in both parties' schedules.
+
+For individual mentorship, sessions appear in the student's productivity timetable as fixed commitments.
+
+For group mentorship, sessions appear in each group member's timetable.
+
+External mentors see their sessions in their PWA dashboard.
+
+### 11.2 Modes
+
+Sessions may be virtual, physical, or hybrid. The mode is set at scheduling time.
+
+### 11.3 Notes
+
+Session notes are private to the mentor and mentee (or to the mentor and group members for group mentorship). Notes capture what was discussed, decisions made, and follow-up items.
+
+Platform administrators do not see session notes. The only exception is a super admin acting on a formal misconduct investigation, with recorded justification, and with notification to both parties that their content has been accessed.
+
+### 11.4 Session Lifecycle
+
+Proposed → Confirmed → Conducted → Completed.
+
+Cancellation is available at any stage before Conducted. The other party is notified.
+
+No-shows are handled gracefully. The session is marked missed and can be rescheduled if both parties agree.
+
+### 11.5 Frequency
+
+No mandated cadence. Session frequency is defined by the relationship scope. A research mentorship may meet weekly. A career mentorship may meet monthly.
+
+---
+
+## 12. Goals
+
+### 12.1 Goal Setting
+
+Goals are set jointly. The mentee proposes; the mentor agrees. Alternatively, the mentor proposes and the mentee agrees. Either party can propose, both must confirm.
+
+### 12.2 Milestones
+
+Larger goals are broken into milestones. Each milestone has a target date and a status. Milestone completion is marked by the mentee and confirmed by the mentor.
+
+### 12.3 Progress Tracking
+
+Progress is tracked over time. The mentor reviews progress at sessions. The mentee updates status between sessions. Neither party can unilaterally mark a goal as achieved — it requires mutual confirmation.
+
+### 12.4 Missed Goals
+
+If a goal's target date passes without completion, the goal is marked as overdue. The mentor and mentee discuss it at the next session. The system does not escalate. It does not penalize. It does not auto-close.
+
+### 12.5 Privacy
+
+Goals are private to the relationship. Admins see aggregate metrics (how many mentorships have goals, average progress) but not individual goals unless a formal investigation requires access.
+
+---
+
+## 13. Feedback
+
+### 13.1 Student Feedback on Mentor
+
+After sessions and at the end of the mentorship, the student provides feedback on the mentor. Feedback covers helpfulness, relevance of guidance, professionalism, responsiveness, and consistency. The student chooses whether the feedback is anonymous or attributed.
+
+### 13.2 Mentor Feedback on Student
+
+The mentor provides developmental feedback on the student's progress, contributions, and growth areas. This is the substance of the mentorship. It is private to the relationship and never surfaces outside the mentorship context — not to group leaders, not to admins, not to the student's competence profile.
+
+### 13.3 Feedback Aggregation
+
+Student feedback on the mentor contributes to the mentor's performance evaluation. Feedback is aggregated for this purpose; individual feedback is never exposed.
+
+### 13.4 What Feedback Feeds and What It Does Not
+
+**Feeds:** mentor evaluation, mentor certification review.
+
+**Does not feed:** student competence profile, student assessment, student portfolio.
+
+---
+
+## 14. Mentor Evaluation
+
+### 14.1 Evaluation Areas
+
+Evaluation covers responsiveness, relevance of guidance, professionalism, consistency, student feedback, and compliance with program requirements.
+
+### 14.2 Frequency
+
+Internal mentors are evaluated at the end of each academic semester. External mentors are evaluated annually. Evaluation can also be triggered by a specific concern (misconduct report, pattern of student complaints, loss of eligibility).
+
+### 14.3 Evaluators
+
+For internal mentors, evaluation is conducted by the platform's mentorship administration with input from existing certified mentors in the relevant domain.
+
+For external mentors, evaluation is conducted by the platform's mentorship administration.
+
+### 14.4 Outcomes
+
+Escalating responses: continue, warn and remediate, require additional training, suspend, remove.
+
+Each outcome is documented. The mentor has the opportunity to respond before the outcome is finalized.
+
+### 14.5 Appeals
+
+A mentor subject to suspension or removal can appeal. The appeal is reviewed by a panel that does not include the original evaluator.
+
+---
+
+## 15. Certification Lifecycle
+
+### 15.1 Granted
+
+On successful completion of the seven-stage pathway. Valid for one year from grant.
+
+### 15.2 Active
+
+During the year, the mentor must maintain activity, complete required training updates, and pass periodic reviews.
+
+### 15.3 Renewed
+
+At end of year, the mentor can renew. Renewal requires evidence of activity, updated training, and a positive review. Renewal is not automatic.
+
+### 15.4 Suspended
+
+A mentor may be suspended for misconduct, poor evaluation, or inactivity. During suspension, the mentor cannot take on new mentees. Existing mentorships are frozen or transferred at the mentee's choice.
+
+### 15.5 Revoked
+
+After serious misconduct or repeated failures. The mentor is removed from the program. Recertification is possible after a defined period (6 months minimum) with evidence of remediation.
+
+### 15.6 Expired
+
+If the mentor does not renew, certification expires. Existing mentorships continue to a natural end or mentor-caused termination, but no new mentorships form. The mentor may reapply for renewal.
+
+---
+
+## 16. The Unit Rep → Mentor Pathway
+
+### 16.1 Identification
+
+Candidates are identified automatically based on:
+
+- Successful Unit Rep service
+- Strong assessment performance
+- Active project involvement
+- Positive feedback from peers and supervisors
+
+The system surfaces candidates. Platform administrators and institution representatives review and invite them.
+
+### 16.2 Invitation
+
+Invited candidates enter the development program. Invitation is not automatic enrollment; the candidate accepts.
+
+### 16.3 Development
+
+The candidate progresses through the seven-stage pathway. Each stage is signed off. Progress is tracked.
+
+### 16.4 Certification
+
+On completion, the candidate becomes a certified mentor.
+
+---
+
+## 17. Cross-Institution Mentorship
+
+### 17.1 Platform-Scoped Discovery
+
+The mentor directory is cross-institution by default. A student at institution A can discover and request mentorship from an internal mentor at institution B.
+
+### 17.2 Global Caps
+
+The mentor's mentee cap applies across all institutions. Ten mentees from institution A and ten from institution B still exceed the cap of ten.
+
+### 17.3 Certification Recognition
+
+Certification granted by N.O.U. Digital Systems is recognized platform-wide.
+
+### 17.4 Dispute Resolution
+
+Cross-institution mentorship disputes are handled by the platform-level mentorship administration, not by either institution's administration.
+
+### 17.5 Institution Affiliation as Display
+
+Institution affiliation appears on the mentor's profile as context, not as a boundary. Institutions cannot block their mentors from being contacted cross-institution.
+
+---
+
+## 18. Privacy Boundaries
+
+### 18.1 Session Privacy
+
+Session notes are private to the participants. Admins do not see them. Super admin access requires a formal investigation with recorded justification and notification to both parties.
+
+### 18.2 Goal Privacy
+
+Goals are private to the relationship.
+
+### 18.3 Feedback Privacy
+
+Individual feedback is private. Aggregated feedback informs evaluation. Anonymity is chosen by the feedback author.
+
+### 18.4 Administrative Access
+
+Platform-level mentorship administration sees:
+
+- Aggregate metrics (number of active mentorships, average session frequency, average feedback rating)
+- Certification records
+- Evaluation outcomes
+- Misconduct investigation results
+
+Administration does not see session content, goals, or individual feedback outside investigations.
+
+### 18.5 Unit Rep Notification
+
+The Unit Rep receives notification when a member of their group pursues private mentorship. The notification includes the fact of the request, not the content of the mentorship.
+
+---
+
+## 19. Subscription and AI Economy
+
+### 19.1 Mentee Subscription Gate
+
+Students using mentorship as mentees are gated by their subscription state, consistent with the rest of the platform. Full access during trial and active subscription. Read-only during grace. Blocked after grace, with data preserved.
+
+### 19.2 Internal Mentor Exemption
+
+Internal mentors are not gated for their mentor functions. Their mentor privileges remain active even if their subscription lapses. Their student-side access (productivity, projects, assessments) is gated normally.
+
+This ensures that a mentee does not lose their mentor because the mentor's subscription lapsed.
+
+### 19.3 External Mentor Access
+
+External mentors do not have subscriptions. Their access is governed by their PWA professional account.
+
+### 19.4 Student AI Economy (Shared with Productivity)
+
+Students access AI features through the shared daily AI pass: KSh 20 for 25 AI requests, expiring at local midnight. This applies across Mentorship and Productivity. The pass is purchased through the Financial module.
+
+### 19.5 External Mentor AI Economy (Professional Tier)
+
+External mentors purchase AI access separately:
+
+- **Daily pass:** KSh 100 for 50 AI requests, expiring at local midnight
+- **Monthly subscription:** KSh 1,400 per month, with 50 requests per day
+
+The monthly subscription auto-renews with cancel option. The professional tier reflects the higher expected volume and the professional use context.
+
+### 19.6 AI in Mentorship Features
+
+AI supports:
+
+- Mentor matching (suggest candidates based on need profile)
+- Session preparation (suggest topics based on recent activity)
+- Goal suggestions (propose goals based on the mentee's profile)
+- Progress summaries (aggregate session and goal progress over a period)
+
+AI never grades, evaluates, or decides. It assists.
+
+### 19.7 AI Allowance Service
+
+The AI Allowance Service is generalized into shared infrastructure. It supports three tiers:
+
+- Student daily (KSh 20, 25 requests)
+- External mentor daily (KSh 100, 50 requests)
+- External mentor monthly (KSh 1,400, 50 requests/day)
+
+The service handles purchase, consumption, expiration, and audit.
+
+---
+
+## 20. Permissions
+
+### 20.1 Student (Mentee)
+
+Can view the mentor directory, request mentorships, participate in sessions, set goals, provide feedback, terminate mentorships, and view their own mentorship history.
+
+### 20.2 Internal Mentor
+
+Can accept mentorship requests, conduct sessions, set goals, provide feedback on mentees, view their mentee list, manage their availability, participate in the mentor community, and view their own evaluation summary.
+
+Cannot message arbitrary students, broadcast announcements, access mentee data outside the mentorship, or make academic decisions.
+
+### 20.3 External Mentor
+
+Same privileges as internal mentors, with the external-facing identity and professional-tier AI access.
+
+### 20.4 Unit Representative
+
+Can coordinate group mentorship scheduling, contact mentors, articulate the group's need profile, and receive notification of private mentorship requests from group members.
+
+### 20.5 Group Leader
+
+Can co-initiate group mentorship with the Unit Rep, provide consent on behalf of the group (subject to individual member consent), and participate in group sessions.
+
+### 20.6 Institution Administrator
+
+Can nominate candidates for internal certification, review certification applications, participate in panels, and view aggregate mentorship metrics for their institution.
+
+### 20.7 Super Administrator
+
+Can access all mentorship data, manage platform-level program configuration, override mentor caps, suspend or revoke certifications, and access individual records for formal investigations.
+
+---
+
+## 21. Notifications
+
+The following events trigger notifications:
+
+- Mentorship request received (to mentor)
+- Mentorship request accepted / declined (to mentee)
+- Session proposed / confirmed / cancelled (to both parties)
+- Session reminder (24 hours, 1 hour before)
+- Goal milestone reached
+- Feedback request (after session, at mentorship end)
+- Certification granted / renewed / suspended / revoked
+- Evaluation outcome
+- Group mentorship requested (to mentor, via Unit Rep)
+- Group mentorship accepted / declined (to Unit Rep, Group Leader)
+- Private mentorship request notification (to Unit Rep)
+- AI allowance purchase confirmation, allowance low, allowance exhausted
+
+Notifications are delivered through the Communication module. Users can configure preferences for non-essential notifications. Security and certification notifications are mandatory.
+
+---
+
+## 22. Integration Points
+
+### 22.1 Reads From
+
+Authentication (001) for identities and roles.
+
+Unit Representation (004) for the Unit Rep service history and the coordination role.
+
+Assessments (005) for academic competence evidence and matching context.
+
+Projects (006) for practical competence evidence and matching context.
+
+Communication (007) for messaging, notifications, and conversation context.
+
+Academic Structure (002) for institutional context.
+
+Productivity (010) for session scheduling integration.
+
+Financial (012) for subscription state and AI allowance payment.
+
+System Administration (014) for audit logging.
+
+PWA (013) for external mentor registration and dashboard.
+
+### 22.2 Writes To
+
+Nothing outside itself, except:
+
+- Notification events (to 007)
+- AI allowance payments (to 012)
+- Audit records (to 014)
+
+### 22.3 Emitted Events
+
+- `mentorship.requested`, `mentorship.accepted`, `mentorship.declined`, `mentorship.terminated`
+- `session.proposed`, `session.confirmed`, `session.completed`, `session.missed`
+- `goal.created`, `goal.milestone_reached`, `goal.completed`, `goal.overdue`
+- `certification.granted`, `certification.renewed`, `certification.suspended`, `certification.revoked`
+- `group_mentorship.requested`, `group_mentorship.accepted`, `group_mentorship.concluded`
+- `evaluation.completed`
+
+---
+
+## 23. Services to Implement
+
+**Mentor Profile Service** — manages mentor profiles for internal and external mentors, expertise, availability, archetype, certification status.
+
+**External Mentor Registration Service** — the PWA registration flow for external mentors.
+
+**Internal Mentor Certification Service** — orchestrates the seven-stage pathway.
+
+**Mentor Candidate Identification Service** — reads Unit Rep service, assessments, and project activity to identify candidates.
+
+**Mentor Development Program Service** — manages training, tracking, completion.
+
+**Mentor Archetype Classification Service** — determines archetype from two-dimensional competency scoring.
+
+**Mentor Matching Service** — AI-assisted suggestions, directory browsing, directed requests.
+
+**Mentorship Relationship Service** — manages individual mentorship lifecycle.
+
+**Group Mentorship Service** — manages time-boxed group engagements, Unit Rep coordination, extension rules, cooling period.
+
+**Mentorship Session Service** — scheduling, confirmation, notes, completion, integration with Productivity.
+
+**Mentorship Goal Service** — goal setting, milestones, progress, mutual confirmation.
+
+**Mentorship Feedback Service** — student-on-mentor and mentor-on-student feedback, anonymization, aggregation.
+
+**Mentor Evaluation Service** — periodic evaluations, evaluation scores, outcomes, appeals.
+
+**Mentor Certification Lifecycle Service** — grant, renewal, suspension, revocation, expiry.
+
+**Mentor Directory Service** — cross-institution search, filtering, profile display.
+
+**Mentor Suspension and Removal Service** — administrative removal process, graceful mentorship closure.
+
+**Mentorship Analytics Service** — aggregates program health data.
+
+**Mentorship Notification Service** — emits events for delivery through Communication.
+
+**Subscription and AI Allowance Gate** — reads subscription state and enforces the shared or professional AI pass.
+
+**Mentorship Moderation Integration** — coordinates with Communication moderation and Mentor Evaluation.
+
+---
+
+## 24. Open Decisions
+
+The following remain for the module team to decide before implementation:
+
+**Panel Appeal Composition.** When a mentor appeals a suspension or removal, who sits on the appeal panel? The panel for certification is defined; the appeal panel is not.
+
+**Mentorship Type Taxonomy.** Six types are referenced (Academic, Career, Technical, Entrepreneurship, Research, Innovation). Their boundaries and default archetypes per type need formal definition.
+
+**Cooling Period Details.** The cooling period is 10 days. Does it apply between a group and a specific mentor only, or also between the group and any mentor from the same institution? My leaning: specific mentor only.
+
+**Group Extension Rules.** Extensions are permitted if the mentor's schedule allows. The precise rule (max 1 extension? max total duration?) needs definition. My leaning: single extension, total duration capped at 6 days.
+
+**External Mentor Recertification.** Does an external mentor's administrative approval expire, or is it open-ended? My leaning: annual review, but no formal recertification unless issues arise.
+
+**Mentorship Session Recording.** Should sessions be recordable (audio or video)? My leaning: no. Notes only. Sessions are private; recording introduces risk.
+
+**Cross-Institution Consent.** When a student at institution A requests a mentor at institution B, does institution A need to be notified? My leaning: no. Platform-level coordination is sufficient.
+
+**Mentee Eligibility for External Mentors.** Can first-year students access external mentors, or is there a minimum progression? My leaning: no restriction. Any active student can request any mentor.
+
+---
+
+## 25. Module Summary
+
+The Mentorship module provides the structured guidance and development ecosystem that connects students with individuals who can support their growth. It operates at the platform level, recognizing that capable mentors are a shared resource for the entire student community.
+
+The module distinguishes internal mentors (certified through a seven-stage pathway) from external mentors (admitted through administrative verification). Both are classified by archetype — theory-dominant, practical-dominant, or all-rounder — which drives matching.
+
+Individual mentorship is an ongoing 1-to-1 relationship. Group mentorship is a time-boxed engagement coordinated by the Unit Representative, running for 3 days or a single scheduled session. Both are governed by strict privacy rules and clear boundaries.
+
+Mentorship does not build its own messaging; it inherits Communication's infrastructure with mentor-specific privileges. It does not grade students, evaluate competence, or feed the competence profile. It provides guidance, challenge, and structured development.
+
+AI is a paid layer shared with Productivity for students and offered on a professional tier for external mentors. The AI allowance service is generalized to support multiple tiers.
+
+The module's quality is protected by structured certification, periodic evaluation, and clear accountability. Its integrity is protected by strict privacy, no-surveillance rules, and clear separation from academic authority.
+
+Mentorship is not a shortcut to academic achievement. It is a structured, accountable, and respectful partnership in student development.
+
+---
+
+**End of Module 008 Documentation.**
+
+---
+
+# Implementation Report — 2026-09-29
+
+## What was built
+
+Module 008 is implemented end to end: candidate identification, structured
+certification, matching, individual and group mentorship, sessions, goals,
+feedback, the evaluation programme, and moderation. It ships as **77
+endpoints** under the `Mentorship` tag, backed by **20 tables**.
+
+### Delivered surfaces
+
+- **Mentor registry** — internal profile registration (promoting an existing
+  user), external profile registration (promoting an `ExternalUser`), the
+  browsable directory, per-profile read/update, competency scoring
+  (`developing | competent | advanced`), and weekly availability slots.
+- **Certification pipeline** — candidate identification, invitation and
+  candidate response, staged progress, training records, supervised
+  experience, panel review, code-of-conduct signature, and grant; plus
+  renewal, suspension, revocation, and a scheduled maintenance sweep.
+- **Matching** — match requests, ranked mentor suggestions, and a decide step
+  that opens an individual mentorship.
+- **Individual mentorship** — request, respond, list (mentee view and
+  `as_mentor=true` view), scope change with full history, suspend, resume,
+  terminate (exit notice), and close.
+- **Group mentorship** — request, mentor response, per-member consent, start,
+  conclude, a **single** extension that is duration-capped, and no-show
+  reporting. A group request is only accepted from the Unit Representative or
+  the Group Leader, and a no-show frees the group, decrements the mentor's
+  load, and flags the mentor for the next evaluation.
+- **Sessions** — propose, confirm (the *other* party must confirm), reschedule,
+  conduct, complete, cancel, missed marking, list/filter, and session notes.
+  Confirmed individual sessions are mirrored into the mentee's productivity
+  timetable as a fixed commitment block, and 24-hour and 1-hour reminders are
+  created.
+- **Goals and milestones** — propose with milestones, confirm, progress
+  updates, milestone completion, achievement, and an overdue sweep.
+- **Feedback** — directional feedback (`student_on_mentor |
+  mentor_on_student`), per-relationship feedback lists, and per-mentor
+  summaries.
+- **Evaluation programme** — schedule sweep, trigger, record
+  (`continue | warn_remediate | additional_training | suspend | remove`),
+  mentor response, finalize, appeal, and appeal decision. An appeal must be
+  decided by a **different** administrator than the one who recorded the
+  evaluation.
+- **Moderation** — misconduct reports that open both a mentorship
+  investigation and a standard content-moderation case, investigation access
+  journals, and resolution.
+- **Analytics and access** — mentorship analytics and the caller's access
+  state.
+
+## Files
+
+### Created — model
+
+`app/models/mentorship.py` (497 lines, 20 tables): `MentorProfile`,
+`MentorAvailabilitySlot`, `MentorCandidate`, `MentorCertificationStageRecord`,
+`MentorTrainingModule`, `MentorSupervisedExperience`, `MentorPanelReview`,
+`MentorCodeOfConductSignature`, `MentorCertificationEvent`,
+`MentorshipRelationship`, `GroupMentorship`, `GroupMentorshipMember`,
+`MentorshipSession`, `MentorshipGoal`, `MentorshipGoalMilestone`,
+`MentorshipFeedback`, `MentorEvaluation`, `MentorEvaluationAppeal`,
+`MentorMisconductInvestigation`, `MentorMatchRequest`.
+
+### Created — services
+
+| File | Lines |
+| --- | --- |
+| `mentorship_service.py` | 1298 |
+| `mentor_certification_service.py` | 898 |
+| `mentorship_feedback_service.py` | 595 |
+| `mentor_profile_service.py` | 471 |
+| `mentorship_notification_service.py` | 100 |
+
+### Created — schema and API
+
+`app/schemas/mentorship.py` (280 lines) and `app/api/mentorship.py` (998
+lines, 77 routes). The router is mounted in `app/main.py`.
+
+### Shared, introduced by this module
+
+`access_gate_service.py` (128 lines) — the single place that resolves a
+student's write access from a live subscription status, and the gate every
+Projects, Mentorship and Productivity write path calls before mutating data.
+
+## Enum vocabularies enforced
+
+`mentorship_type`, competency (`developing | competent | advanced`),
+relationship status, session status, group modes (`three_day_window |
+single_day_session`), evaluation areas (`responsiveness | relevance |
+professionalism | consistency | student_feedback | compliance`), evaluation
+outcomes (`continue | warn_remediate | additional_training | suspend |
+remove`), and feedback direction.
+
+## Privacy rules held
+
+- A private mentorship is never disclosed to the unit representative: the
+  representative is notified that *a member* requested private mentorship,
+  with no detail about the mentor or the scope.
+- A personal mentorship is never a matter of academic record; the module
+  writes no academic data.
+- Investigations have a separate access journal rather than open read access.
+
+## Bugs found and fixed during testing
+
+1. **Accepting a mentorship request silently did not take effect.**
+   `_ensure_conversation` swallowed its own failure and called
+   `db.rollback()`, which discarded the `status = 'active'` transition the
+   caller had staged but not yet committed. Every accepted request stayed
+   `pending`, so no session, goal or feedback could ever be created on it.
+   The helper now creates the conversation inside a SQLAlchemy SAVEPOINT
+   (`db.begin_nested()`), so a failure to create the convenience conversation
+   can no longer destroy the caller's transaction.
+2. **Misconduct reports could be swallowed.** The mirror into standard
+   content moderation used the same rollback-on-failure shape; it now uses a
+   SAVEPOINT, so the mentorship investigation can no longer be rolled back
+   with it.
+3. `ReasonRequest` was missing from `app/schemas/mentorship.py`, so
+   terminate / suspend / cancel-session / trigger-evaluation rejected every
+   body. Added.
+4. `mentorship_notification_service.emit` did not accept `force_send`, which
+   callers pass for non-suppressible notices. Added.
+
+## Verification performed
+
+- `python -m compileall -q app` — clean.
+- The whole module is exercised by
+  `backend/scripts/modules_006_014_endpoint_test.py`. The run that covers this
+  module finished **617 / 617 passed** across all five modules (Projects,
+  Mentorship, Productivity, PWA & External, Admin-Platform), including a
+  route sweep that fails on any 405, any 500, and any router-level 404.
+- The mentorship flow is driven for real: profile → certification → match →
+  request → accept → scope change → session (propose, confirm, reschedule,
+  conduct, complete) → goals and milestones → feedback → suspend/resume →
+  group request → consent → start → extension → no-show → conclude →
+  evaluation → appeal → moderation report.
+- The 20 tables exist in PostgreSQL and the migration is applied
+  (`alembic_version = modules006_014`).
+
+## What a deployment must still do
+
+- Schedule the sweeps this module exposes (`/mentors/system/maintenance`,
+  `/mentor-evaluations/system/schedule`,
+  `/mentorship-goals/system/flag-overdue`) as timers.
+- Wire a real email/SMS provider. The notifications are emitted correctly;
+  delivery is whatever `notification_service` is configured with.
+

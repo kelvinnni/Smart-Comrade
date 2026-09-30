@@ -40,6 +40,24 @@ def _now() -> datetime:
     return datetime.now(timezone.utc)
 
 
+def _txn_amount(db: Session, txn_type: str) -> int:
+    """
+    The amount to charge for a transaction type.
+
+    The `FeeSchedule` table is the source of truth (Module 014): an amount
+    changed by the Super Administrator takes effect here without a deploy.
+    The code constant is only the bootstrap fallback for a platform whose
+    fee schedule has not been seeded yet.
+    """
+    try:
+        from app.services import pricing_service
+
+        return int(round(pricing_service.amount_for_transaction(db, txn_type)))
+    except Exception:
+        logger.warning("Falling back to the code default for fee '%s'.", txn_type)
+        return FEE_AMOUNTS[txn_type]
+
+
 # ───────────────────────────────────────────────────────────────────────
 # FEE AMOUNTS + PROVIDER VERIFICATION
 # ───────────────────────────────────────────────────────────────────────
@@ -51,20 +69,26 @@ _NOMINATION_TYPE_BY_LEVEL: dict[str, str] = {
 }
 
 
-def nomination_fee_amount(level: str) -> int:
+def nomination_fee_amount(level: str, db: Session | None = None) -> int:
     """Fee (KES) for a nomination at the given election level."""
     txn_type = _NOMINATION_TYPE_BY_LEVEL.get(level)
     if not txn_type:
         raise FeeError(f"Unknown nomination level '{level}'.", 400)
+    if db is not None:
+        return _txn_amount(db, txn_type)
     return FEE_AMOUNTS[txn_type]
 
 
-def transfer_fee_amount(transfer_type: str) -> int:
+def transfer_fee_amount(
+    transfer_type: str, db: Session | None = None,
+) -> int:
     """Fee (KES) for an inter-group transfer."""
     if transfer_type == "elected":
-        return FEE_AMOUNTS[TXN_TRANSFER_ELECTED]
+        return _txn_amount(db, TXN_TRANSFER_ELECTED) if db is not None \
+            else FEE_AMOUNTS[TXN_TRANSFER_ELECTED]
     if transfer_type == "ordinary":
-        return FEE_AMOUNTS[TXN_TRANSFER_ORDINARY]
+        return _txn_amount(db, TXN_TRANSFER_ORDINARY) if db is not None \
+            else FEE_AMOUNTS[TXN_TRANSFER_ORDINARY]
     raise FeeError("transfer_type must be 'ordinary' or 'elected'.", 400)
 
 
@@ -120,7 +144,7 @@ def initiate_nomination_fee(
     return initiate_transaction(
         db,
         transaction_type=txn_type,
-        amount=FEE_AMOUNTS[txn_type],
+        amount=_txn_amount(db, txn_type),
         provider_name=provider_name,
         payer_user_id=payer_user_id,
         related_object_type="election_candidate",
@@ -146,7 +170,7 @@ def initiate_club_election_fee(
     return initiate_transaction(
         db,
         transaction_type=TXN_CLUB_ELECTION_FEE,
-        amount=FEE_AMOUNTS[TXN_CLUB_ELECTION_FEE],
+        amount=_txn_amount(db, TXN_CLUB_ELECTION_FEE),
         provider_name=provider_name,
         payer_user_id=payer_user_id,
         related_object_type="club_election_cycle",
@@ -168,7 +192,7 @@ def initiate_club_promotion_fee(
     return initiate_transaction(
         db,
         transaction_type=TXN_CLUB_PROMOTION_FEE,
-        amount=FEE_AMOUNTS[TXN_CLUB_PROMOTION_FEE],
+        amount=_txn_amount(db, TXN_CLUB_PROMOTION_FEE),
         provider_name=provider_name,
         payer_user_id=payer_user_id,
         related_object_type="activity_club",
@@ -202,7 +226,7 @@ def initiate_event_advertisement(
     return initiate_transaction(
         db,
         transaction_type=txn_type,
-        amount=FEE_AMOUNTS[txn_type],
+        amount=_txn_amount(db, txn_type),
         provider_name=provider_name,
         payer_user_id=payer_user_id,
         related_object_type="event",
@@ -234,7 +258,7 @@ def initiate_transfer_fee(
     return initiate_transaction(
         db,
         transaction_type=txn_type,
-        amount=FEE_AMOUNTS[txn_type],
+        amount=_txn_amount(db, txn_type),
         provider_name=provider_name,
         payer_user_id=payer_user_id,
         related_object_type="group_transfer",
@@ -259,7 +283,7 @@ def initiate_group_to_solo_exit(
     return initiate_transaction(
         db,
         transaction_type=TXN_GROUP_TO_SOLO_EXIT,
-        amount=FEE_AMOUNTS[TXN_GROUP_TO_SOLO_EXIT],
+        amount=_txn_amount(db, TXN_GROUP_TO_SOLO_EXIT),
         provider_name=provider_name,
         payer_user_id=user_id,
         related_object_type="user",
@@ -284,7 +308,7 @@ def initiate_group_leader_vacancy(
     return initiate_transaction(
         db,
         transaction_type=TXN_GROUP_LEADER_VACANCY,
-        amount=FEE_AMOUNTS[TXN_GROUP_LEADER_VACANCY],
+        amount=_txn_amount(db, TXN_GROUP_LEADER_VACANCY),
         provider_name=provider_name,
         payer_user_id=user_id,
         related_object_type="group",

@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Smart Comrade — Full Project Report</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         font-size: 10.5pt; line-height: 1.5; color: #1c2430; }
+  h1 { font-size: 26pt; margin: 0 0 6px; letter-spacing: -0.5px; }
+  h2 { font-size: 15pt; margin: 26px 0 10px; padding-bottom: 6px;
+       border-bottom: 2px solid #1f6feb; color: #10243f; page-break-after: avoid; }
+  h3 { font-size: 12pt; margin: 16px 0 6px; color: #123; page-break-after: avoid; }
+  h4 { font-size: 10.5pt; margin: 12px 0 4px; color: #33475e;
+       text-transform: uppercase; letter-spacing: .4px; }
+  p { margin: 6px 0; }
+  small { color: #5a6b80; }
+  .cover { height: 250mm; display: flex; flex-direction: column; justify-content: center;
+           page-break-after: always; }
+  .cover .rule { width: 90px; height: 6px; background: #1f6feb; margin: 14px 0 22px; }
+  .cover .sub { font-size: 13pt; color: #45566c; }
+  .cover .meta { margin-top: 40px; font-size: 10pt; color: #45566c; }
+  .cover .meta div { margin: 3px 0; }
+  .page-break { page-break-before: always; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 9.5pt; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #dde3ea; vertical-align: top; }
+  th { background: #f2f6fb; color: #10243f; font-weight: 600; }
+  tr { page-break-inside: avoid; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  .badge { display: inline-block; font-size: 8.5pt; font-weight: 600; padding: 2px 8px;
+           border-radius: 10px; color: #fff; white-space: nowrap; }
+  .b-green { background: #1a9c53; } .b-amber { background: #c9962b; }
+  .b-red { background: #b93131; } .b-grey { background: #64748b; }
+  .module { page-break-inside: avoid; margin-bottom: 18px; border: 1px solid #dfe6ee;
+            border-radius: 8px; padding: 12px 14px; }
+  .module .head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .module .head h3 { margin: 0; }
+  .module .meta2 { font-size: 9pt; color: #5a6b80; white-space: nowrap; }
+  ul { margin: 4px 0; padding-left: 18px; }
+  li { margin: 2px 0; }
+  .ok li::marker { color: #1a9c53; }
+  .gap li::marker { color: #b93131; }
+  .note { background: #f7fafd; border-left: 4px solid #1f6feb; padding: 8px 12px;
+          margin: 12px 0; font-size: 9.5pt; border-radius: 0 6px 6px 0; }
+  .warn { background: #fff8f0; border-left: 4px solid #c9962b; padding: 8px 12px;
+          margin: 12px 0; font-size: 9.5pt; border-radius: 0 6px 6px 0; }
+  .kpi { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+  .kpi .card { flex: 1 1 22%; border: 1px solid #dfe6ee; border-radius: 8px;
+               padding: 10px; text-align: center; }
+  .kpi .card .v { font-size: 18pt; font-weight: 700; color: #1f6feb; }
+  .kpi .card .l { font-size: 8.5pt; color: #5a6b80; text-transform: uppercase;
+                  letter-spacing: .3px; }
+  code { background: #f2f5f9; padding: 1px 4px; border-radius: 3px; font-size: 9pt; }
+  .foot { margin-top: 24px; font-size: 8.5pt; color: #7a8aa0;
+          border-top: 1px solid #dde3ea; padding-top: 8px; }
+</style>
+</head>
+<body>
+
+<!-- ============================== COVER ============================== -->
+<section class="cover">
+  <div class="rule"></div>
+  <h1>Smart Comrade</h1>
+  <div class="sub">Full Project Implementation Report</div>
+  <div class="sub">Modules 001–005, 012, Communication, Events, and the
+    delivered Modules 006, 008, 010, 013 and 014</div>
+  <div class="meta">
+    <div><strong>Repository:</strong> NOU-PRODUCT / smart-comrade</div>
+    <div><strong>Report date:</strong> 29 September 2026</div>
+    <div><strong>Stack:</strong> FastAPI · SQLAlchemy 2 · PostgreSQL 18 · Alembic</div>
+    <div><strong>Database state:</strong> 268 tables · 32 applied migrations ·
+      head <code>modules006_014</code></div>
+    <div><strong>API surface:</strong> 948 routes across 38 module tags</div>
+    <div><strong>Verification:</strong> 617/617 endpoint checks passed for the
+      five modules delivered in this pass; 74/74 for the Events module</div>
+  </div>
+</section>
+
+<!-- =========================== EXEC SUMMARY ========================= -->
+<h2>1. Executive summary</h2>
+
+<p>Smart Comrade is a student-life platform: academic structure, groups and
+elections, unit representation, assessment, financial services, communication,
+national events, and — as of this pass — projects, mentorship, personal
+productivity, external engagement and the administrative controls that govern
+them.</p>
+
+<p>This pass implemented five modules from their specifications end to end:
+<b>006 Projects &amp; Innovation</b>, <b>008 Mentorship</b>, <b>010 Student
+Productivity</b>, <b>013 PWA &amp; External Engagement</b>, and the
+<b>014 System Administration extensions</b>. Migration
+<code>modules006_014</code> was generated and applied, all routers were mounted,
+every stub was removed, and the whole surface was driven through a two-pass
+endpoint harness — a scenario pass that exercises real lifecycles and a sweep
+pass that calls every route in all five routers.</p>
+
+<div class="kpi">
+  <div class="card"><div class="v">320</div><div class="l">New endpoints</div></div>
+  <div class="card"><div class="v">96</div><div class="l">New tables</div></div>
+  <div class="card"><div class="v">26</div><div class="l">New services</div></div>
+  <div class="card"><div class="v">948</div><div class="l">Total routes</div></div>
+</div>
+<div class="kpi">
+  <div class="card"><div class="v">617/617</div><div class="l">Checks passed</div></div>
+  <div class="card"><div class="v">268</div><div class="l">DB tables</div></div>
+  <div class="card"><div class="v">93,110</div><div class="l">Lines of app code</div></div>
+  <div class="card"><div class="v">0</div><div class="l">Stubs remaining</div></div>
+</div>
+
+<div class="note">
+  <strong>How to read the verification claim.</strong> “617/617” means 617
+  assertions produced by the harness, each one an HTTP call through FastAPI's
+  test client against the real PostgreSQL database. The sweep half of the
+  harness treats <em>any</em> 405, <em>any</em> 500 and any router-level 404 as
+  a failure, so a green run means no route is unreachable, mis-typed, or
+  crashing. Business-rule refusals (400/403/409) are acceptable outcomes and are
+  asserted as such where the rule is the point of the test.
+</div>
+
+<!-- ======================== WHAT THIS PASS DELIVERED ================ -->
+<h2>2. What this pass delivered</h2>
+
+<table>
+  <thead>
+    <tr><th>Module</th><th class="num">Endpoints</th><th class="num">Tables</th>
+        <th>Central guarantee</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>006 — Projects &amp; Innovation</td><td class="num">113</td>
+        <td class="num">38</td>
+        <td>Work only becomes a credential when it is finished and verified</td></tr>
+    <tr><td>008 — Mentorship</td><td class="num">77</td><td class="num">20</td>
+        <td>Mentorship is earned through certification and stays private</td></tr>
+    <tr><td>010 — Student Productivity</td><td class="num">37</td><td class="num">11</td>
+        <td>Personal by construction; writes only to itself</td></tr>
+    <tr><td>013 — PWA &amp; External Engagement</td><td class="num">38</td>
+        <td class="num">13</td>
+        <td>An outsider is brokered, never connected directly</td></tr>
+    <tr><td>014 — Administration extensions</td><td class="num">55</td>
+        <td class="num">14</td>
+        <td>Nothing financial or configurational changes without a record</td></tr>
+  </tbody>
+</table>
+
+<p>Alongside the new modules, one shared service — <code>access_gate_service</code>
+— now decides whether a student may write at all, resolving their live
+subscription into <code>full_access | read_only | blocked | none</code>. Every
+write path in Projects, Mentorship and Productivity consults it, so a lapsed
+subscription stops writes with a clear reason instead of failing somewhere deep
+in a handler.</p>
+
+<!-- ============================== MODULE 006 ======================== -->
+<div class="page-break"></div>
+<h2>3. Module 006 — Projects &amp; Innovation</h2>
+
+<div class="module">
+  <div class="head">
+    <h3>Delivered surface</h3>
+    <div class="meta2">113 endpoints · 38 tables · 11 services</div>
+  </div>
+  <ul class="ok">
+    <li>Project lifecycle from creation to archive, with a computed
+      <code>forming | open | complete | under_staffed | closed | dissolved</code>
+      team state.</li>
+    <li>Teams: invitations, join requests, role assignment with history, peer
+      ratings, and per-member contribution scores.</li>
+    <li>Workspace: discussions, files with a scan callback, tasks,
+      announcements, progress updates and milestones with review decisions.</li>
+    <li>Documentation with structured and technical section vocabularies plus
+      version history and per-version review.</li>
+    <li>Submissions with marking and locking, and evaluations with appeals
+      decided by a different administrator.</li>
+    <li>Portfolio curation limited to completed work, with supervisor
+      verification and public verification codes.</li>
+    <li>Problem statements, innovation challenges with teams, experts, reviews
+      and aggregation; test plans and test runs; awards with revocation.</li>
+    <li>Incubation referrals, pitch cards, the public showcase and publication
+      requests gated on student consent and institution review.</li>
+    <li>Sponsorships: acknowledgement, seating outcomes, letters of agreement
+      with forwarding and witnessing, dashboards and termination.</li>
+    <li>An AI layer (ideas, plan, documentation review, code, tests,
+      presentation, summary) metered against the shared daily allowance.</li>
+  </ul>
+  <p><strong>Files:</strong> <code>models/project.py</code> (445),
+    <code>models/project_innovation.py</code> (374),
+    <code>schemas/project.py</code> (435), <code>api/project.py</code> (1557)
+    and eleven services led by <code>project_innovation_service.py</code> (722).</p>
+</div>
+
+<!-- ============================== MODULE 008 ======================== -->
+<h2>4. Module 008 — Mentorship</h2>
+
+<div class="module">
+  <div class="head">
+    <h3>Delivered surface</h3>
+    <div class="meta2">77 endpoints · 20 tables · 5 services</div>
+  </div>
+  <ul class="ok">
+    <li>Mentor registry for internal users and external mentors, with a public
+      directory, competency scoring and weekly availability.</li>
+    <li>The full certification pipeline: identification, invitation, staged
+      progress, training, supervised experience, panel review, conduct
+      signature, grant — and renewal, suspension and revocation.</li>
+    <li>Matching: requests, ranked suggestions and a decide step.</li>
+    <li>Individual mentorship: request, response, scope change with history,
+      suspend, resume, terminate, close.</li>
+    <li>Group mentorship: request, mentor response, per-member consent, start,
+      conclude, a single duration-capped extension, and no-show reporting that
+      frees the group and flags the mentor.</li>
+    <li>Sessions: propose, confirm, reschedule, conduct, complete, cancel,
+      missed, notes — with confirmed sessions mirrored into the mentee's
+      productivity timetable and reminders scheduled.</li>
+    <li>Goals and milestones, directional feedback, and an evaluation
+      programme with appeals decided independently.</li>
+    <li>Moderation: a misconduct report opens both a mentorship investigation
+      and a standard content-moderation case.</li>
+  </ul>
+  <p><strong>Privacy held:</strong> a private mentorship is never disclosed to
+    the unit representative — the representative learns only that <em>a
+    member</em> requested private mentorship, not the mentor and not the
+    scope.</p>
+  <p><strong>Files:</strong> <code>models/mentorship.py</code> (497),
+    <code>schemas/mentorship.py</code> (280), <code>api/mentorship.py</code>
+    (998), <code>mentorship_service.py</code> (1298),
+    <code>mentor_certification_service.py</code> (898),
+    <code>mentorship_feedback_service.py</code> (595),
+    <code>mentor_profile_service.py</code> (471).</p>
+</div>
+
+<!-- ============================== MODULE 010 ======================== -->
+<div class="page-break"></div>
+<h2>5. Module 010 — Student Productivity</h2>
+
+<div class="module">
+  <div class="head">
+    <h3>Delivered surface</h3>
+    <div class="meta2">37 endpoints · 11 tables · 3 services</div>
+  </div>
+  <ul class="ok">
+    <li>A personal timetable: time blocks plus a weekly view assembled from
+      blocks, tasks, sessions and mentorship commitments.</li>
+    <li>Study plans with topics, tasks linked by reference to a unit,
+      assessment or project, and goals with milestones.</li>
+    <li>Study sessions (start, end, record, list) so time spent is visible next
+      to time planned.</li>
+    <li>Reminders with snooze, dismiss and dispatch.</li>
+    <li>The manual missed-class catch-up flow: the student asserts the miss and
+      writes a brief topic overview, then asks for resources, an AI summary and
+      a catch-up task.</li>
+    <li>The AI daily allowance: catalogue, allowance, passes, expiry at local
+      midnight and a stale-pass sweep — shared with the Projects AI
+      surface.</li>
+  </ul>
+  <p><strong>Boundaries held:</strong> reads live from other modules, writes
+    only to itself; the missed-class flow is never inferred from attendance
+    data; AI is a paid daily layer and an unconfigured provider produces a
+    clean business error, never a 500.</p>
+  <p><strong>Files:</strong> <code>models/productivity.py</code> (247),
+    <code>schemas/productivity.py</code> (131), <code>api/productivity.py</code>
+    (437), <code>productivity_service.py</code> (797),
+    <code>productivity_catchup_service.py</code> (399).</p>
+</div>
+
+<!-- ============================== MODULE 013 ======================== -->
+<h2>6. Module 013 — PWA &amp; External Engagement</h2>
+
+<div class="module">
+  <div class="head">
+    <h3>Delivered surface</h3>
+    <div class="meta2">38 endpoints · 13 tables · 4 services</div>
+  </div>
+  <ul class="ok">
+    <li>External registration, email verification, own profile, capabilities
+      and dashboard, plus a verification submission.</li>
+    <li>Institutional verification review and re-verification when a
+      verification ages out, with an expiry sweep.</li>
+    <li>Engagement requests: create, withdraw, review, expiry, and conversion
+      into a relationship.</li>
+    <li>Relationships: list, suspend, renew, terminate, per-relationship
+      audit.</li>
+    <li>Relay messaging with a written audit trail on both sides — the platform
+      brokers every exchange.</li>
+    <li>Consent grants and withdrawals.</li>
+    <li>Opportunities: publish, review, close, expiry, matching, a personalised
+      feed, and match sharing.</li>
+    <li>Moderation actions, appeals, appeal decisions and abuse-signal
+      responses.</li>
+  </ul>
+  <p><strong>Guarantee held:</strong> there is no route through which an
+    external user can obtain a student's contact details, and capability is
+    derived from a reviewable verification record rather than a self-declared
+    flag.</p>
+  <p><strong>Files:</strong> <code>models/pwa_external.py</code> (379),
+    <code>schemas/pwa_external.py</code> (160),
+    <code>api/pwa_external.py</code> (518),
+    <code>external_engagement_service.py</code> (783),
+    <code>external_opportunity_service.py</code> (537),
+    <code>external_verification_service.py</code> (438).</p>
+</div>
+
+<!-- ============================== MODULE 014 ======================== -->
+<div class="page-break"></div>
+<h2>7. Module 014 — System Administration extensions</h2>
+
+<div class="module">
+  <div class="head">
+    <h3>Delivered surface</h3>
+    <div class="meta2">55 endpoints · 14 tables · 7 services</div>
+  </div>
+  <ul class="ok">
+    <li>Fee schedules with versions, history, review, soft delete, amount
+      verification and activate-due / review-due sweeps.</li>
+    <li>Environment configuration with rotation, review, soft delete, a review
+      cycle and a sandbox-credential-in-production check.</li>
+    <li>Idempotency keys with statistics, TTL and cleanup — enforced across
+      mutating financial endpoints and webhooks.</li>
+    <li>Rollout configuration with effective and per-region views, change
+      history, reviews and a review cycle.</li>
+    <li>Kill switches by module, feature or region, each raising a critical
+      security notification.</li>
+    <li>Encryption: key inventory, rotation, a rotation job, envelope-encrypted
+      secrets, purpose-logged reveal, and revocation.</li>
+    <li>Reporting and export across seven report types and six export
+      types.</li>
+    <li>Content moderation with an appeal that a different administrator must
+      decide, and security incidents with advancement and lessons learned.</li>
+  </ul>
+  <p><strong>The constants are no longer the price.</strong>
+    <code>fee_service</code> now resolves every charge through
+    <code>pricing_service.amount_for_transaction()</code>, so a fee the Super
+    Administrator changes in <code>FeeSchedule</code> takes effect on the next
+    charge without a deployment. The <code>FEE_AMOUNTS</code> constants survive
+    only as the bootstrap fallback, and a live check confirmed all 17
+    transaction codes still resolve to their original amounts on an unseeded
+    platform.</p>
+  <p><strong>Kill-switch enforcement.</strong> The four data modules delivered
+    here are gated at router level: activating a kill switch for a module makes
+    its routes return <code>503</code> immediately. Verified live — 503 for the
+    disabled module while a neighbouring module stayed at 200, and 200 again
+    after release. The administration router is deliberately left ungated so
+    the Super Administrator can always reach the switch.</p>
+  <p><strong>Files:</strong> <code>models/platform_admin.py</code> (385),
+    <code>schemas/platform_admin.py</code> (162),
+    <code>api/admin_platform.py</code> (691),
+    <code>platform_reporting_service.py</code> (707),
+    <code>rollout_service.py</code> (444), <code>pricing_service.py</code> (441),
+    <code>environment_config_service.py</code> (421),
+    <code>encryption_service.py</code> (388),
+    <code>idempotency_service.py</code> (374),
+    <code>platform_notification_service.py</code> (93).</p>
+</div>
+
+<!-- ========================= PLATFORM INVENTORY ===================== -->
+<div class="page-break"></div>
+<h2>8. Platform inventory</h2>
+
+<h3>Routes by module</h3>
+<table>
+  <thead><tr><th>Module tag</th><th class="num">Routes</th>
+    <th>Module tag</th><th class="num">Routes</th></tr></thead>
+  <tbody>
+    <tr><td>Projects</td><td class="num">113</td><td>Impeachment</td><td class="num">21</td></tr>
+    <tr><td>Mentorship</td><td class="num">77</td><td>Communities</td><td class="num">18</td></tr>
+    <tr><td>Assessments</td><td class="num">57</td><td>Direct Messaging</td><td class="num">18</td></tr>
+    <tr><td>Admin-Platform</td><td class="num">55</td><td>Forums</td><td class="num">17</td></tr>
+    <tr><td>Academic Structure</td><td class="num">54</td><td>Events — Classes</td><td class="num">14</td></tr>
+    <tr><td>Unit Representation</td><td class="num">54</td><td>Announcements</td><td class="num">10</td></tr>
+    <tr><td>Activity Clubs</td><td class="num">48</td><td>Admin — Platform Management</td><td class="num">9</td></tr>
+    <tr><td>Elections</td><td class="num">43</td><td>Registration Verification</td><td class="num">9</td></tr>
+    <tr><td>Authentication</td><td class="num">38</td><td>Upload — Timetable Pipeline</td><td class="num">9</td></tr>
+    <tr><td>PWA &amp; External</td><td class="num">38</td><td>Election Cascade</td><td class="num">9</td></tr>
+    <tr><td>Financial</td><td class="num">37</td><td>Solo Learners</td><td class="num">9</td></tr>
+    <tr><td>Productivity</td><td class="num">37</td><td>Unit Proposals</td><td class="num">8</td></tr>
+    <tr><td>Student Groups</td><td class="num">36</td><td>Unit Offerings</td><td class="num">7</td></tr>
+    <tr><td>Events</td><td class="num">27</td><td>Webhooks</td><td class="num">7</td></tr>
+    <tr><td>Events — Governance</td><td class="num">24</td><td>Files</td><td class="num">7</td></tr>
+    <tr><td>Admin — Roles &amp; Permissions</td><td class="num">6</td><td>Combinations</td><td class="num">6</td></tr>
+    <tr><td>Notifications</td><td class="num">6</td><td>Break-Glass</td><td class="num">5</td></tr>
+    <tr><td>Lecturers — Affiliations</td><td class="num">5</td><td>Group Transfers</td><td class="num">5</td></tr>
+    <tr><td>Health</td><td class="num">1</td><td><strong>Total</strong></td><td class="num"><strong>948</strong></td></tr>
+  </tbody>
+</table>
+
+<h3>Database and migrations</h3>
+<table>
+  <thead><tr><th>Measure</th><th class="num">Value</th><th>Notes</th></tr></thead>
+  <tbody>
+    <tr><td>Tables in <code>public</code></td><td class="num">268</td>
+        <td>172 before this pass; the new migration adds 96</td></tr>
+    <tr><td>Alembic revisions</td><td class="num">32</td>
+        <td>single head, <code>modules006_014</code></td></tr>
+    <tr><td>New migration</td>
+        <td class="num">96 tables</td>
+        <td><code>modules006_014_projects_mentorship_productivity.py</code>,
+          <code>down_revision = events003</code></td></tr>
+    <tr><td>Python in <code>app/</code></td><td class="num">93,110</td>
+        <td>models, schemas, services, routers, core, migrations, scripts</td></tr>
+  </tbody>
+</table>
+
+<!-- =========================== VERIFICATION ======================== -->
+<h2>9. Verification performed</h2>
+
+<table>
+  <thead><tr><th>Check</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>Byte-compile the whole application</td>
+        <td><span class="badge b-green">clean</span>
+          <code>python -m compileall -q app</code></td></tr>
+    <tr><td>Application imports and mounts every router</td>
+        <td><span class="badge b-green">948 routes</span></td></tr>
+    <tr><td>Modules 006/008/010/013/014 endpoint harness</td>
+        <td><span class="badge b-green">617 / 617</span></td></tr>
+    <tr><td>Events module endpoint harness</td>
+        <td><span class="badge b-green">74 / 74</span></td></tr>
+    <tr><td>Migration applied against PostgreSQL</td>
+        <td><span class="badge b-green">head modules006_014</span></td></tr>
+    <tr><td>Stub audit (AST scan for <code>pass</code>, bare
+        <code>return None</code>, <code>NotImplementedError</code>)</td>
+        <td><span class="badge b-green">none introduced</span></td></tr>
+    <tr><td>Kill-switch enforcement</td>
+        <td><span class="badge b-green">503 on disable, 200 on release</span></td></tr>
+    <tr><td>Fee lookup against the bootstrap constants (17 codes)</td>
+        <td><span class="badge b-green">all match</span></td></tr>
+    <tr><td>Scheduled fee overrides the constant</td>
+        <td><span class="badge b-green">175 charged over a 100 constant</span></td></tr>
+  </tbody>
+</table>
+
+<h3>The harness</h3>
+<p><code>backend/scripts/modules_006_014_endpoint_test.py</code> is a two-pass
+harness. The <em>scenario</em> pass seeds a real chain (region → county →
+institution → school → course → unit → year → semester) plus an
+administrator, a second administrator, a lecturer, three students, a mentor,
+an external user, memberships, subscriptions, a group with its officials, and
+then drives each module's actual lifecycles end to end. The <em>sweep</em>
+pass walks every route registered under the five tags, substitutes real ids for
+path parameters, supplies the minimal body each write route needs, and fails on
+any 405, any 500 or any router-level 404. Test data is removed afterwards
+unless <code>KEEP_TEST_DATA=1</code>.</p>
+
+<p>Authentication is bypassed with a FastAPI dependency override, so no
+<code>/auth</code> endpoint is exercised and this harness makes no claim about
+the login surface. Step-up tokens are minted per request because they are
+time-limited and context-bound.</p>
+
+<!-- ============================== DEFECTS ========================== -->
+<div class="page-break"></div>
+<h2>10. Defects found and fixed</h2>
+
+<table>
+  <thead><tr><th>#</th><th>Defect</th><th>Impact</th><th>Fix</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>Accepting a mentorship request silently did nothing —
+        <code>_ensure_conversation</code> swallowed its failure and called
+        <code>db.rollback()</code>, discarding the pending
+        <code>status = 'active'</code>.</td>
+      <td>Every accepted mentorship stayed <code>pending</code>; no session,
+        goal or feedback could ever exist on it.</td>
+      <td>The conversation is created inside a SAVEPOINT
+        (<code>db.begin_nested()</code>) so a convenience failure can no longer
+        destroy the caller's transaction.</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td><code>POST /portfolio/items/{id}/verify</code> returned 500 — it
+        imported the non-existent name <code>ProjectAward</code> from
+        <code>models.project</code>.</td>
+      <td>A documented endpoint crashed on every call.</td>
+      <td>Removed the dead import line.</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>A scheduled fee and a canonical fee were two different rows: the
+        transaction-code alias map used names that did not match the financial
+        module's real <code>TXN_*</code> values.</td>
+      <td>A price set by the Super Administrator could be ignored.</td>
+      <td>Alias map corrected to the real codes, canonicalisation applied on
+        both read and write, and the bootstrap fallback resolves in both
+        directions.</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td><code>set_fee</code> did not accept <code>FeeSet.amount</code>
+        (parameter was <code>amount_value</code>).</td>
+      <td>The fee-setting endpoint could not set a price.</td>
+      <td>Renamed throughout.</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>The moderation decision could be rolled back by its own side effect
+        (<code>_remove_content</code> swallowed failure with
+        <code>db.rollback()</code>).</td>
+      <td>A resolved case could silently remain open.</td>
+      <td>SAVEPOINT-scoped side effect.</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td><code>ReasonRequest</code> was missing from the mentorship schemas.</td>
+      <td>Terminate, suspend, cancel-session and trigger-evaluation rejected
+        every body.</td>
+      <td>Schema added.</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td><code>project_ai_service._guard</code> let
+        <code>AIAllowanceError</code> escape as a 500.</td>
+      <td>An exhausted AI allowance looked like a server fault.</td>
+      <td>Re-raised as a typed business error with the original status.</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td><code>pricing_service</code> carried a module-level dict above its
+        docstring, and two notification emitters ignored the
+        <code>force_send</code> their callers pass.</td>
+      <td>Module failed to import; non-suppressible notices were
+        suppressible.</td>
+      <td>Order corrected; <code>force_send</code> honoured in both
+        emitters.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Three further failures in the first full run were defects in the test, not
+the platform, and were corrected there: a portfolio item was verified by its
+own owner (correctly refused), a group extension was requested by the mentor
+rather than the group's Unit Representative (correctly refused), and a
+moderation appeal was decided by the same administrator who made the original
+decision (correctly refused — the harness now uses a second administrator
+identity).</p>
+
+<!-- ============================ REMAINING ========================== -->
+<h2>11. What remains before production</h2>
+
+<table>
+  <thead><tr><th>Item</th><th>State</th><th>Required action</th></tr></thead>
+  <tbody>
+    <tr><td>Scheduled jobs</td><td><span class="badge b-amber">code complete</span></td>
+        <td>Wire a scheduler to the sweeps: project auto-archive; mentor
+          maintenance and evaluation scheduling; overdue goal and catch-up
+          notifications; reminder dispatch; AI pass expiry; external
+          re-verification, engagement and opportunity expiry; the 30-day
+          environment/rollout/fee review cycle; the 90-day key rotation;
+          idempotency cleanup; the scheduled report runner.</td></tr>
+    <tr><td>Email and SMS delivery</td>
+        <td><span class="badge b-amber">emitted, not delivered</span></td>
+        <td>Notifications are composed and emitted correctly; delivery depends
+          on the provider configured for <code>notification_service</code>.</td></tr>
+    <tr><td>AI provider</td><td><span class="badge b-amber">metered, unfunded</span></td>
+        <td>Metering, expiry and the failure path are complete; generation
+          needs a funded provider key.</td></tr>
+    <tr><td>KMS for envelope encryption</td>
+        <td><span class="badge b-amber">configured key</span></td>
+        <td>Encryption, key inventory, rotation job and reveal logging are
+          complete; the master key currently comes from configuration.</td></tr>
+    <tr><td>Kill-switch coverage</td>
+        <td><span class="badge b-amber">4 of 38 modules</span></td>
+        <td>The modules delivered in this pass are gated at router level; the
+          pre-existing modules are each a one-line change at their
+          <code>include_router</code> call.</td></tr>
+    <tr><td>Object storage and file scanning</td>
+        <td><span class="badge b-amber">callback only</span></td>
+        <td>Provide a real object store for project files and a real scanner
+          behind the scan-result callback.</td></tr>
+    <tr><td>Inbound webhook signing</td>
+        <td><span class="badge b-red">gap</span></td>
+        <td>HMAC verification with constant-time comparison exists;
+          provider-specific native signatures — notably M-Pesa — still need to
+          be added.</td></tr>
+    <tr><td>Secret hygiene</td><td><span class="badge b-red">action needed</span></td>
+        <td><code>GROQ_API_KEY</code> is present in plaintext in
+          <code>backend/.env</code> and should be rotated and moved to managed
+          configuration.</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================ APPENDIX =========================== -->
+<div class="page-break"></div>
+<h2>12. Appendix — inventory of files created in this pass</h2>
+
+<h3>Models</h3>
+<table>
+  <thead><tr><th>File</th><th class="num">Lines</th><th class="num">Tables</th></tr></thead>
+  <tbody>
+    <tr><td><code>app/models/project.py</code></td><td class="num">445</td><td class="num">19</td></tr>
+    <tr><td><code>app/models/project_innovation.py</code></td><td class="num">374</td><td class="num">19</td></tr>
+    <tr><td><code>app/models/mentorship.py</code></td><td class="num">497</td><td class="num">20</td></tr>
+    <tr><td><code>app/models/productivity.py</code></td><td class="num">247</td><td class="num">11</td></tr>
+    <tr><td><code>app/models/pwa_external.py</code></td><td class="num">379</td><td class="num">13</td></tr>
+    <tr><td><code>app/models/platform_admin.py</code></td><td class="num">385</td><td class="num">14</td></tr>
+    <tr><td><strong>Total</strong></td><td class="num"><strong>2,327</strong></td>
+        <td class="num"><strong>96</strong></td></tr>
+  </tbody>
+</table>
+
+<h3>Services</h3>
+<table>
+  <thead><tr><th>File</th><th class="num">Lines</th><th>Module</th></tr></thead>
+  <tbody>
+    <tr><td><code>project_innovation_service.py</code></td><td class="num">722</td><td>006</td></tr>
+    <tr><td><code>project_showcase_service.py</code></td><td class="num">687</td><td>006</td></tr>
+    <tr><td><code>project_service.py</code></td><td class="num">616</td><td>006</td></tr>
+    <tr><td><code>project_workspace_service.py</code></td><td class="num">556</td><td>006</td></tr>
+    <tr><td><code>project_team_service.py</code></td><td class="num">516</td><td>006</td></tr>
+    <tr><td><code>project_submission_service.py</code></td><td class="num">492</td><td>006</td></tr>
+    <tr><td><code>ai_allowance_service.py</code></td><td class="num">256</td><td>006 / 010</td></tr>
+    <tr><td><code>project_notification_service.py</code></td><td class="num">241</td><td>006</td></tr>
+    <tr><td><code>project_ai_service.py</code></td><td class="num">233</td><td>006</td></tr>
+    <tr><td><code>project_portfolio_service.py</code></td><td class="num">185</td><td>006</td></tr>
+    <tr><td><code>access_gate_service.py</code></td><td class="num">128</td><td>shared</td></tr>
+    <tr><td><code>mentorship_service.py</code></td><td class="num">1298</td><td>008</td></tr>
+    <tr><td><code>mentor_certification_service.py</code></td><td class="num">898</td><td>008</td></tr>
+    <tr><td><code>mentorship_feedback_service.py</code></td><td class="num">595</td><td>008</td></tr>
+    <tr><td><code>mentor_profile_service.py</code></td><td class="num">471</td><td>008</td></tr>
+    <tr><td><code>mentorship_notification_service.py</code></td><td class="num">100</td><td>008</td></tr>
+    <tr><td><code>productivity_service.py</code></td><td class="num">797</td><td>010</td></tr>
+    <tr><td><code>productivity_catchup_service.py</code></td><td class="num">399</td><td>010</td></tr>
+    <tr><td><code>productivity_notification_service.py</code></td><td class="num">58</td><td>010</td></tr>
+    <tr><td><code>external_engagement_service.py</code></td><td class="num">783</td><td>013</td></tr>
+    <tr><td><code>external_opportunity_service.py</code></td><td class="num">537</td><td>013</td></tr>
+    <tr><td><code>external_verification_service.py</code></td><td class="num">438</td><td>013</td></tr>
+    <tr><td><code>external_notification_service.py</code></td><td class="num">80</td><td>013</td></tr>
+    <tr><td><code>platform_reporting_service.py</code></td><td class="num">707</td><td>014</td></tr>
+    <tr><td><code>rollout_service.py</code></td><td class="num">444</td><td>014</td></tr>
+    <tr><td><code>pricing_service.py</code></td><td class="num">441</td><td>014</td></tr>
+    <tr><td><code>environment_config_service.py</code></td><td class="num">421</td><td>014</td></tr>
+    <tr><td><code>encryption_service.py</code></td><td class="num">388</td><td>014</td></tr>
+    <tr><td><code>idempotency_service.py</code></td><td class="num">374</td><td>014</td></tr>
+    <tr><td><code>platform_notification_service.py</code></td><td class="num">93</td><td>014</td></tr>
+    <tr><td><strong>Total</strong></td><td class="num"><strong>13,943</strong></td><td></td></tr>
+  </tbody>
+</table>
+
+<h3>Schemas, routers, migration and tests</h3>
+<table>
+  <thead><tr><th>File</th><th class="num">Lines</th><th>Role</th></tr></thead>
+  <tbody>
+    <tr><td><code>app/api/project.py</code></td><td class="num">1557</td><td>113 routes</td></tr>
+    <tr><td><code>app/api/mentorship.py</code></td><td class="num">998</td><td>77 routes</td></tr>
+    <tr><td><code>app/api/admin_platform.py</code></td><td class="num">691</td><td>55 routes</td></tr>
+    <tr><td><code>app/api/pwa_external.py</code></td><td class="num">518</td><td>38 routes</td></tr>
+    <tr><td><code>app/api/productivity.py</code></td><td class="num">437</td><td>37 routes</td></tr>
+    <tr><td><code>app/schemas/project.py</code></td><td class="num">435</td><td>schemas</td></tr>
+    <tr><td><code>app/schemas/mentorship.py</code></td><td class="num">280</td><td>schemas</td></tr>
+    <tr><td><code>app/schemas/platform_admin.py</code></td><td class="num">162</td><td>schemas</td></tr>
+    <tr><td><code>app/schemas/pwa_external.py</code></td><td class="num">160</td><td>schemas</td></tr>
+    <tr><td><code>app/schemas/productivity.py</code></td><td class="num">131</td><td>schemas</td></tr>
+    <tr><td><code>alembic/versions/modules006_014_projects_mentorship_productivity.py</code></td>
+        <td class="num">147</td><td>migration — 96 tables</td></tr>
+    <tr><td><code>scripts/modules_006_014_endpoint_test.py</code></td>
+        <td class="num">1,509</td><td>endpoint harness</td></tr>
+    <tr><td><code>scripts/dump_code_bundle.py</code></td>
+        <td class="num">—</td><td>bundle generator</td></tr>
+  </tbody>
+</table>
+
+<h3>Changed</h3>
+<p><code>app/main.py</code> (router mounts plus the kill-switch dependency),
+<code>app/models/__init__.py</code> (96 model registrations),
+<code>app/api/deps.py</code> (<code>require_module_active</code>),
+<code>app/core/config.py</code> (new-module settings),
+<code>app/services/fee_service.py</code> (prices from
+<code>pricing_service</code>), <code>backend/requirements.txt</code>,
+<code>backend/.env.example</code>, and the five source specifications, each of
+which now carries its own implementation report.</p>
+
+<div class="foot">
+  Smart Comrade — Full Project Implementation Report · 29 September 2026 ·
+  generated from the repository at head <code>modules006_014</code>.
+</div>
+
+</body>
+</html>

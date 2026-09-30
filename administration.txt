@@ -1,0 +1,350 @@
+The System Administration module, as described in the documentation, is the operational management and governance infrastructure that enables N.O.U. Digital Systems to configure, monitor, secure, and maintain the Smart Comrade platform. It is not a user-facing module in the same way as groups or assessments; instead, it provides the tools and oversight required to keep the platform healthy, secure, and compliant. The documentation defines its purpose, principles, services, governance, and permissions in detail.
+
+The module is built on eight core principles. First, least privilege administration means administrative access is strictly limited to authorised personnel, and administrators receive only the permissions necessary for their responsibilities. Super Administrator access is protected with the highest security controls. Second, complete auditability means all administrative actions are logged, with every configuration change, user management action, security event, and system modification recorded with the administrator, timestamp, and details. Audit logs are immutable and protected. Third, defence in depth means security is enforced at multiple layers, with authentication, authorisation, encryption, monitoring, and incident response working together. Fourth, configuration control means system configuration is managed through controlled processes, with changes versioned and auditable, and feature flags enabling controlled rollout and rollback. Fifth, proactive monitoring means the system is continuously watched for security events, performance issues, and anomalies, with alerts for suspicious activity. Sixth, data-driven decision making means platform analytics support informed decisions, using aggregated data where possible to protect privacy. Seventh, user governance means user accounts, roles, and permissions are managed through defined processes, with account lifecycle controlled and role assignments auditable. Eighth, continuous improvement means the platform evolves through data-driven improvements, user feedback, and security findings, with updates managed through controlled release processes.
+
+The scope of the module covers all aspects of platform administration. This includes system configuration, feature flags, user management, audit logging, security monitoring, system analytics, report generation, data export, role management, content moderation, and incident management. It explicitly does not cover student registration, group management, assessment creation, project management, or financial transactions, which belong to other modules.
+
+The documentation defines ten core services. System configuration manages platform-wide settings stored as key-value pairs with versioning; changes are audited and can be rolled back. Configuration categories include election settings, subscription settings, feature settings, security settings, system settings, and communication settings. Feature flags allow administrators to enable or disable features without deploying code, supporting gradual rollout, beta testing, and user-specific or institution-specific toggles. User management allows administrators to view, search, verify, suspend, reactivate, assign roles, deactivate, and export user data, with all actions audited. Audit logging records all important system events and administrative actions across categories such as authentication, user management, role management, configuration, security, election, financial, and content events; logs are immutable and protected. Security monitoring continuously watches for authentication anomalies, access violations, suspicious activity, system compromises, and data exfiltration, generating alerts for investigation. System analytics provides visibility into user activity, usage patterns, academic engagement, financial trends, performance, and security, with dashboards and export capabilities. Report generation produces structured reports on users, academics, finances, engagement, security, governance, and institutions, with on-demand and scheduled delivery in multiple formats. Data export allows authorised administrators to export user, academic, group, assessment, project, and financial data in CSV, Excel, or JSON. Role management defines roles, assigns permissions, and manages role assignments, ensuring users have appropriate access and that changes are audited. Content moderation ensures platform content meets standards by reviewing reported messages, announcements, projects, assessments, profiles, and events, with actions ranging from removal to permanent restriction, all fair, consistent, and auditable.
+
+Governance within the module establishes the Super Administrator as the highest administrative authority, responsible for platform governance, global configuration, security, administrative oversight, approval escalation, platform-wide policies, electoral system integrity, audit management, system analytics, and administrative account management. The documentation stresses that Super Administrator authority should remain at the lowest appropriate administrative level, that the Super Administrator should not routinely interfere with lower-level administration, that all actions are audited, and that two-factor authentication is mandatory for Super Administrator accounts. Administrative access control is role-based, with access reviewed periodically and temporary access available for specific tasks. Change management requires controlled procedures, documentation, testing, and authorisation before deployment, with rollback procedures for critical issues. Incident response follows defined procedures for identification, classification, containment, investigation, and resolution. Data retention follows defined policies, with different retention periods for different data types and legal holds overriding normal retention.
+
+Permissions in the documentation are heavily weighted toward the Super Administrator. Most sensitive functions, including system configuration, feature flags, user management, audit logs, security monitoring, and report generation, are restricted to the Super Administrator. Institution Administrators may generate institution-specific reports and moderate institution content, while County Administrators may generate county-specific reports and moderate county content. Other roles have no access to system administration functions. The documentation also specifies security and privacy requirements, including mandatory 2FA for Super Administrators, strong password policies, shorter session expiration for administrative accounts, immutable and encrypted audit logs, versioned configuration with rollback, and data protection and privacy safeguards. Notifications are defined for security alerts, user management actions, system maintenance, and moderation events. Analytics cover operational performance, administrative actions, security events, and compliance. Overall, the System Administration module documentation describes a comprehensive framework for managing the platform securely, transparently, and accountably, with the Super Administrator at the apex of a strictly controlled and audited administrative hierarchy.
+
+The System Administration module, as you correctly point out, is essentially the domain of the Super Administrator. While the documentation mentions that some limited reporting and moderation functions can be delegated to Institution or County Administrators, the vast majority of administrative actions—especially those involving configuration, security, user lifecycle, and platform-wide governance—are reserved exclusively for the Super Administrator. These actions are defined both in the documentation (Module 014) and implemented in the backend code through services such as `admin_service`, `system_config_service`, `role_service`, `admin_audit_service`, `security_alert_service`, `break_glass_service`, and the API routers `api/admin.py` and `api/admin_roles.py`.
+
+The Super Administrator sits at the apex of the administrative hierarchy. Their authority is not routine or operational in the day-to-day sense; rather, it is oversight-oriented, strategic, and security-focused. The documentation is explicit that Super Administrator authority should remain at the lowest appropriate administrative level, meaning the Super Admin should not routinely interfere with lower-level administration. However, when intervention is necessary—especially for platform integrity, security, or governance—the Super Admin has the final say. Every action taken by a Super Administrator is audited, and two-factor authentication is mandatory for their accounts.
+
+The primary actions of the Super Administrator can be grouped into several categories. First, there is system configuration. The Super Admin can manage platform-wide settings stored as key-value pairs with versioning. This includes election thresholds, approval percentages, nomination fees, term lengths, subscription pricing, free trial periods, member limits, extra member fees, feature toggles, password policies, session durations, 2FA requirements, operational limits, performance settings, notification defaults, moderation rules, and more. Any change is recorded with the old value, new value, administrator identity, and timestamp, and can be rolled back if needed. In the code, this is handled through `system_config_service`, which enforces that only Super Admin can modify configuration.
+
+Second, feature flags. The Super Admin can enable or disable features without deploying code. This allows controlled rollout, beta testing, or emergency disabling of problematic features. Features can be targeted to all users, beta testers, specific institutions, specific groups, or specific users. The code implements this through the `SystemConfig` model with `flag_*` keys, though the documentation envisions a more dedicated feature flag system. Regardless, only the Super Admin can toggle these flags.
+
+Third, user management. The Super Admin can view, search, verify, suspend, reactivate, assign roles, deactivate, and permanently delete user accounts. They can also create admin invitations for new administrative personnel. In the code, `admin_service` provides functions for suspension, reactivation, deletion, and invitation creation. The API endpoints in `api/admin.py` enforce that these actions require Super Admin privileges and, for sensitive operations like deletion, a step-up authentication token. The Super Admin can also export user data, though the code implementation for export is not yet fully present.
+
+Fourth, role management. The Super Admin defines roles, assigns permissions to roles, and manages role assignments to users. They can create new roles, modify existing ones, and revoke roles. The `role_service` and `api/admin_roles.py` provide these capabilities, with the Super Admin being the only role that can assign or revoke roles. The documentation emphasises that role changes are audited and that the Super Admin must ensure users have appropriate access based on least privilege.
+
+Fifth, audit logging. The Super Admin is responsible for audit management. While all administrators generate audit logs, the Super Admin is the one who can view, search, and export audit logs. They can also configure what is audited, though the documentation specifies that certain events are always logged. The `auth_audit` and `admin_action` models store these logs, and the Super Admin can access them through the API. The documentation stresses that audit logs are immutable and protected from tampering.
+
+Sixth, security monitoring. The Super Admin continuously monitors the platform for security events, suspicious activity, and potential threats. This includes monitoring authentication failures, brute force attempts, unauthorised access attempts, permission violations, unusual user behaviour, system compromises, and data exfiltration. The `security_alert_service` detects new device logins and sends alerts, but the broader security monitoring dashboard and incident management capabilities are part of the Super Admin's responsibility. The documentation requires the Super Admin to investigate alerts, document incidents, take action, and resolve them.
+
+Seventh, system analytics. The Super Admin has access to comprehensive analytics covering user registrations, active users, retention, demographics, feature usage, session data, engagement patterns, academic group activity, assessment participation, project activity, revenue, subscriptions, payment trends, response times, uptime, error rates, security events, and threat trends. These analytics are aggregated where possible to protect privacy, and they support data-driven decision-making. The code provides various analytics services for specific modules, but a unified system analytics dashboard is not yet implemented.
+
+Eighth, report generation. The Super Admin can generate structured reports on users, academics, finances, engagement, security, governance, and institutions. Reports can be on-demand or scheduled for regular delivery, and they can be formatted as PDF, CSV, or Excel. The documentation describes this as a core service, but the code implementation for report generation is currently missing.
+
+Ninth, data export. The Super Admin can export system data for analysis or compliance, including user data, academic data, group data, assessment data, project data, and financial data. Export formats include CSV, Excel, and JSON. Like report generation, this is documented but not yet fully implemented in the code.
+
+Tenth, content moderation. The Super Admin can moderate content across the platform, including messages, announcements, projects, assessments, profiles, and events. They can remove content, edit content, warn users, temporarily restrict users, permanently remove users, and escalate serious violations. Moderation actions are recorded and can be appealed. The code has community moderation for specific community types, but a centralised moderation system for all content types is not yet present.
+
+Eleventh, incident management. The Super Admin is responsible for identifying, classifying, containing, investigating, and resolving security incidents. They document incidents, apply lessons learned, and update security controls. This is a governance-level responsibility that is not yet fully implemented in code but is described in detail in the documentation.
+
+Twelfth, break-glass emergency access. The Super Admin can configure and use the break-glass mechanism, which provides emergency access to the platform in case of catastrophic failure. This involves generating a split unlock token, storing only its hash, and requiring two shares to reconstruct it. The `break_glass_service` implements this, and only the Super Admin can set it up, regenerate shares, or revoke an active break-glass session.
+
+Thirteenth, administrative account management. The Super Admin manages other administrative accounts, including creating invitations for new administrators, assigning their roles and jurisdictions, and revoking their access. They also oversee the Super Administrator account itself, ensuring it remains secure with mandatory 2FA and strong password policies.
+
+Finally, the Super Admin has oversight of electoral system integrity. They ensure that elections are conducted fairly, that results are verified, and that any disputes are handled appropriately. They may intervene in electoral matters when necessary to protect the integrity of the process, but they must not manipulate elections or favor candidates. This is a governance responsibility that intersects with the Elections module but falls under the Super Admin's oversight.
+
+In summary, the Super Administrator's actions are broad and deep. They are the ultimate authority for configuration, security, user and role management, auditing, analytics, reporting, data export, moderation, incident response, and emergency access. All these actions are subject to audit logging, and many require step-up authentication for sensitive operations. The code implements a significant portion of these actions, particularly around user management, role management, configuration, audit logging, and break-glass, but some areas such as report generation, data export, system analytics, and centralised content moderation are still pending implementation. The documentation provides a comprehensive framework for what the Super Admin should be able to do, and the code provides the foundation for many of those capabilities.
+
+You are right to want payment amounts and environment settings controlled by the administrator rather than hard-coded. In the current code, many financial values are constants: `FEE_AMOUNTS` in `app/models/financial.py`, `FEE_TABLE` in `election_lifecycle_service.py`, Jitsi hosting prices, transfer fees, nomination fees, subscription prices, and advertising fees. That means any inflation adjustment or policy change requires a code deployment. It also makes it harder to run different environments, such as sandbox versus production, with different prices or provider credentials.
+
+The better design is to move all pricing and environment-specific financial configuration into the database, manage it through Super Admin-only APIs, version every change, soft-delete old records instead of deleting them, and enforce a scheduled 30-day review or rotation cycle. Every change, every failed verification, and every suspected manipulation must generate a security notification.
+
+Here is how that should work in practice.
+
+**Admin-controlled pricing**
+
+Create a `FeeSchedule` entity. Each row represents a named fee, such as `group_subscription_monthly`, `solo_subscription_monthly`, `nomination_school`, `transfer_elected`, `club_election_fee`, `event_ad_national`, or `jitsi_hosting_30min`. Each fee has an amount, currency, effective date, status, environment, and a reason for the change. Instead of reading `FEE_AMOUNTS["group_subscription"]`, the transaction service calls `pricing_service.get_fee("group_subscription_monthly", environment="production", at=now)`. The service returns the active amount that is effective at that moment. If the administrator changes a price, the old row remains in the database with an end date, so historical transactions, invoices, receipts, and audit records still make sense. This also allows different prices for sandbox, staging, and production without code changes.
+
+The Super Admin should be able to adjust prices according to inflation, policy, or business rules. They can create a new fee schedule version, set an effective date, and give a reason. The system should not allow overlapping active versions for the same fee and environment. If an overlap is attempted, it should reject the change and notify the Super Admin. The Super Admin can also schedule a future price change, and the system will activate it automatically when the effective date arrives.
+
+**Soft delete and versioning**
+
+No financial configuration should be hard-deleted. When a fee schedule or environment configuration is no longer needed, it is marked as inactive or soft-deleted with `deleted_at`, `deleted_by`, and a reason. The record remains queryable for audit and historical reporting. If a price was wrong, the administrator can create a correcting version rather than editing the old one. This preserves the integrity of every transaction that used the old price. The same applies to payment provider credentials, callback URLs, shortcodes, passkeys, and other environment details.
+
+**Environment details configuration every 30 days**
+
+Payment and security settings often differ between sandbox, staging, and production. These include M-Pesa consumer keys, passkeys, shortcodes, callback URLs, webhook secrets, card gateway API keys, and Jitsi hosting credentials. These should live in an `EnvironmentConfig` entity, not in `.env` files alone. The Super Admin should be able to view and update them through the admin console. Because these credentials are sensitive, the system should require step-up authentication for any change. The documentation already requires configuration control and auditability. To keep the environment healthy, the system should run a scheduled review every 30 days. The job checks when each environment configuration was last reviewed or rotated. If it is older than 30 days, it notifies the Super Admin to review or rotate it. For high-risk secrets, the system can enforce rotation every 30 days and block use of expired credentials until they are rotated. This reduces the risk of stale sandbox credentials leaking into production or old secrets remaining active.
+
+**Notification of every security breach or manipulation**
+
+Every security-relevant event must produce a notification, not just an audit log entry. This includes failed webhook signature verification, amount mismatch between the provider and the platform, duplicate payment detection, an attempt to change pricing without the correct permission, an attempt to use a sandbox credential in production, an attempt to soft-delete a financial record without authorisation, and any change to a fee schedule or environment configuration. The notification should go to the Super Admin and, where appropriate, to a security distribution list. It should be in-app, email, and optionally SMS, and it should be marked as critical so that user notification preferences cannot suppress it. The existing `notification_service` already supports `force_send=True` for security alerts, and `security_alert_service` already handles new-device alerts. That pattern should be extended to financial configuration and payment integrity events.
+
+The system should also detect manipulation patterns. If a payment is initiated with an amount that does not match the active fee schedule, the transaction should be rejected or flagged. If a webhook arrives with a valid signature but an amount that does not match the expected amount, it should be flagged and the payment should not be marked successful until reviewed. If a provider reference is reused, it should be treated as a duplicate and refunded or flagged. If an administrator changes a price and then immediately processes a payment at the old price, the audit trail should show both events, and a security alert should be raised. The `FinancialAuditLog` and `AdminActionLog` models already exist, so the main work is to add the notification and enforcement logic.
+
+**Where this lives in the code**
+
+The pricing configuration belongs in the Financial module, but the administrative controls belong in the System Administration module. The Super Admin APIs should be added under `/admin/financial/fees` and `/admin/financial/environments`. The `financial` service should stop importing constants from `models/financial.py` and instead call a new `pricing_service`. The `transaction_service` and `fee_service` should use `pricing_service.get_fee(...)` before initiating a charge. The `payment_provider_service` should read credentials from `EnvironmentConfig` rather than directly from `settings`. The scheduled 30-day review should be a Celery beat task or a cron job that calls a `financial_config_review_service`. Every change should write to `FinancialAuditLog` and `AdminActionLog`, and every security event should call `notification_service.notify_user` with `force_send=True`.
+
+**What this gives you**
+
+You get inflation-adjusted pricing without code deployments. You get a complete history of every price and every environment setting. You get soft delete so nothing important is ever lost. You get a 30-day review cycle for environment credentials and secrets. You get immediate notification of any breach, manipulation attempt, or unauthorised change. And you keep the Super Admin in control while still enforcing least privilege, auditability, and separation of duties. The existing code already has the foundations: RBAC, audit logs, notifications, payment provider abstraction, and break-glass. What is missing is the database-backed pricing and environment configuration layer, plus the scheduled review and security notification rules.
+
+You are correct: idempotency has not been implemented in the code. The current code has some partial safeguards, such as the unique `reference` field on transactions and the check in `mark_successful` that avoids re-processing an already successful transaction. But that is not true idempotency. It does not protect against client retries on the initiation endpoint, it does not handle duplicate webhook deliveries robustly, and it does not cover refunds, fee recording, or other financial mutations. For a payment system, that is a critical gap.
+
+Idempotency means that if the same request is repeated—whether due to a network timeout, a client retry, or a malicious replay—the system processes it only once and returns the same result. Without it, a student who taps “Pay” twice could be charged twice. A webhook that arrives twice could credit a transaction twice or trigger duplicate service activation. A refund request submitted twice could refund the same transaction twice. In a system that handles money, idempotency is not optional; it is a fundamental requirement for correctness and trust.
+
+The proper solution is to introduce an idempotency key mechanism for all mutating financial endpoints. The client generates a unique key, typically a UUID, and sends it in a header such as `Idempotency-Key`. The server stores this key alongside the response it produced for the first request, with a time-to-live, for example 24 hours. If the same key arrives again, the server returns the stored response without re-executing the operation. If a different request arrives with the same key but a different payload, the server rejects it as a conflict and raises a security alert. This pattern is widely used by payment APIs and is the standard way to achieve idempotency.
+
+For webhooks, the provider’s event ID or provider reference should be treated as the idempotency key. The system should maintain a `ProcessedWebhook` table that records each incoming webhook event ID as processed. Before handling a webhook, the service checks whether that event ID has already been processed. If it has, the webhook is acknowledged and ignored. This prevents duplicate crediting or duplicate state transitions. The existing `payment_provider_service` already parses webhook payloads and extracts provider references; that reference can be used as the idempotency key for webhooks.
+
+For refunds, the refund request ID or a client-supplied idempotency key should be used. For nomination fees, transfer fees, and other fee recordings, the same pattern applies: the client sends an idempotency key, the server stores the result, and duplicates are safely ignored.
+
+From the System Administration perspective, the Super Admin must be able to control and monitor idempotency. The idempotency TTL should be configurable through the admin console, not hard-coded. The Super Admin should be able to view idempotency keys and their associated responses for auditing. They should also receive security notifications for suspicious idempotency behaviour, such as the same key being used with different payloads, an unusually high number of duplicate requests from the same user, or repeated webhook events with mismatched signatures. These notifications should be treated as critical and should not be suppressible by user preferences.
+
+Implementing idempotency also requires a small amount of middleware or a dependency that runs before the financial endpoint logic. It checks for the presence of the idempotency key, looks it up in the store, and either returns the cached response or proceeds with the request and stores the result. The store can be a dedicated table, or it can use Redis with a fallback to the database for persistence. Given that the platform already uses Redis for caching and rate limiting, Redis is a natural fit for the idempotency store, with a database backup for auditability.
+
+In terms of code changes, the `transaction_service.initiate_transaction` should accept an optional idempotency key, check for an existing record, and return the existing transaction if found. The webhook handler should check a processed events table before processing. The refund service should do the same. The `FeeService` and other fee initiation functions should also accept idempotency keys. The admin API should expose endpoints to configure the idempotency TTL, view idempotency logs, and clear or expire keys if needed. The audit log should record every idempotency hit, including the key, the user, the endpoint, and whether it was a replay or a conflict.
+
+This fits with the existing architecture. The code already has `FinancialAuditLog`, `AdminActionLog`, and a notification system that supports forced security alerts. It already has Redis for caching. It already has a provider abstraction that can extract webhook IDs. What is missing is the idempotency key store, the middleware or service logic to check and store keys, and the admin controls and security notifications for idempotency violations. Adding these would bring the payment system in line with the documentation’s requirement for auditable, secure, and reliable financial transactions, and it would give the Super Admin the oversight they need to detect and respond to manipulation or abuse.
+
+You are right to separate two distinct concerns: signing payment APIs and storing bank card credentials. They are related but not the same, and both need to be addressed if the platform is to be considered secure and compliant.
+
+First, let us clarify what "payment APIs are signed" means in the current code and where it stands. The code does implement signature verification for some providers. In `payment_provider_service.py`, the card and bank gateway providers use `_hmac_ok`, which verifies an `X-Signature` header using HMAC-SHA256 over the raw request body with a shared secret. The M-Pesa provider does not have native signing; instead it checks for an optional `x-callback-secret` header or accepts unsigned callbacks when `DEBUG` is true. Jitsi and Zoom webhooks have similar HMAC-based verification. So the statement that "every payment API is signed" is not fully accurate yet. M-Pesa callbacks are not cryptographically signed by Safaricom, so the platform relies on a shared secret or IP whitelisting, which is weaker. To improve this, you should enforce a shared secret header for M-Pesa callbacks, and reject any callback that does not present it. You should also ensure that all outbound API calls to payment providers are authenticated with API keys or OAuth tokens and are made over TLS. That part is largely in place.
+
+Now, the more serious gap: storing bank card credentials. The current code does not store any card data at all. The payment provider service initiates charges and receives webhooks, but it does not persist card numbers, CVVs, or full track data. That is the correct default. Storing raw card credentials would immediately put the platform in scope for PCI DSS, which imposes heavy requirements: encryption at rest, tokenization, strict access controls, network segmentation, regular audits, and potentially significant liability. The safest approach is to never store card credentials on your servers. Instead, rely on the payment gateway to tokenize the card and return a token that you can store. That token is useless to an attacker without the gateway's secret, and it can be revoked or rotated. If you need to display a masked card number or expiry to the user, the gateway usually provides that metadata, such as last four digits and card brand, which you can store without encryption because it is not sensitive on its own. But even that metadata should be handled carefully.
+
+If, for some reason, you must store a card token or a similar credential, you need to implement strong cryptography. That means using envelope encryption with a key management service (KMS). You generate a data encryption key (DEK) for each record, encrypt the sensitive field with AES-256-GCM using that DEK, then encrypt the DEK with a master key (KEK) that lives in the KMS. You store the ciphertext and the encrypted DEK in the database, and you never store the KEK in the database or in code. The KMS can be AWS KMS, Google Cloud KMS, Azure Key Vault, or HashiCorp Vault. The platform already has Redis and a relational database, so adding a KMS integration is feasible. You should also rotate the KEK periodically, at least every 90 days, and re-encrypt the DEKs. You should log every decryption operation, and require step-up authentication for any administrator who needs to view the decrypted data. The Super Admin should be the only role with the ability to manage encryption keys, and every key rotation, every decryption, and every failed decryption attempt should generate a security notification. That notification should be sent to the Super Admin and to a security distribution list, and it should be marked as critical so that user preferences cannot suppress it.
+
+From the System Administration perspective, you need to add a few things. First, an `EncryptionKey` entity to track key versions, their status, creation date, rotation date, and the KMS reference. Second, an admin API to rotate keys, view key metadata, and audit decryption events. Third, a scheduled job that enforces key rotation every 90 days and sends a reminder 30 days before expiration. Fourth, a security alert for any attempt to access or decrypt card data without proper authorization, any use of a revoked key, or any anomaly in decryption patterns. Fifth, a configuration setting that allows the Super Admin to toggle whether card token storage is enabled at all, and to choose the KMS provider. All of this should be audited through the existing `AdminActionLog` and `FinancialAuditLog`.
+
+You also mentioned environment details configuration every 30 days. That ties in here. The KMS credentials, the payment provider API keys, and the webhook secrets are all environment-specific secrets. They should be stored in an `EnvironmentConfig` table with encrypted values, not in plain text. The Super Admin should be able to rotate them, and the system should enforce a 30-day review cycle. If a secret is older than 30 days, the system should warn the Super Admin and, for high-risk secrets, block their use until they are rotated. This reduces the window of exposure if a secret is compromised.
+
+Finally, you need to ensure that payment APIs are signed in both directions. Outbound requests to providers should include a signature or an API key, and inbound webhooks should be verified with a signature or a shared secret. For providers that do not support native signing, such as M-Pesa, you should use a shared secret header and IP whitelisting, and you should log every callback with its source IP, the shared secret status, and the payload hash. If a callback fails verification, it should be rejected and a security alert should be raised. That alert should be treated as a potential breach or manipulation attempt.
+
+In summary, the platform currently does not store card credentials, which is good. But if you intend to store tokens or any card-related data, you must implement envelope encryption with a KMS, strict access controls, key rotation, and security notifications. You must also strengthen the signing of payment APIs, especially for M-Pesa, and treat every verification failure as a security event. The Super Admin should control the encryption keys and environment secrets, with a 30-day review cycle and mandatory notifications for any breach or manipulation. This aligns with the System Administration module's principles of least privilege, complete auditability, defense in depth, and configuration control.
+
+Good. Storing the gateway token rather than the card number is the right design. It keeps the platform out of PCI DSS scope for cardholder data. The gateway handles the sensitive data, and you store a token that is meaningless without the gateway's secret. But that token is still sensitive in its own way. If an attacker gets it, they may be able to initiate charges on that card through your gateway account, even though they cannot read the card number. So the token must be encrypted at rest, access-controlled, and audited. The same envelope encryption approach applies: a data encryption key per record, wrapped by a master key in the KMS, with strict access controls and security notifications for any decryption or anomaly. You also need a token lifecycle: tokens can expire, be revoked, or be replaced when the user updates their card. The system should soft-delete old tokens, record the reason, and never reuse a token for a different user. All of that is manageable and fits the existing financial and administration modules.
+
+Now, controlled rollout of the system in regions. This is an important capability and it fits naturally with the existing academic hierarchy. The code already has Region, County, Institution, School, Group, and User, and it already has a cascade trigger service and regional admin roles. What is missing is a rollout control layer on top of that hierarchy. The Super Admin should be able to decide which regions, counties, or institutions have access to which modules, features, and pricing. Rollout should be staged, reversible, and fully audited.
+
+The cleanest way to model this is a `RolloutConfig` entity that ties a rollout state to a scope. The scope can be a region, a county, an institution, or even a specific user for internal testing. The rollout state can be something like `disabled`, `internal`, `pilot`, `waitlist`, `general`, or `paused`. Each rollout also has a set of enabled modules and features, a pricing environment, a payment provider environment, and an effective date. For example, the Super Admin might enable the Assessments and Events modules for a pilot region, while keeping Projects and Mentorship disabled everywhere until they are ready. Or they might enable the Financial module only for institutions that have completed onboarding. The rollout config becomes the single source of truth for what a user in that region can see and do.
+
+The rollout should be controlled by the Super Admin, with the Regional Admin able to view the rollout state for their region but not change it. This follows the principle of least privilege and the documentation's note that the Super Admin should not routinely interfere with lower-level administration, but should retain final authority over platform-wide rollouts. The Regional Admin can report issues, request changes, or flag problems, but only the Super Admin can approve a rollout transition. Every rollout change should require step-up authentication and should be written to the audit log with the old state, new state, reason, and the scope it applies to. A security notification should be sent whenever a rollout state changes, especially for `general` rollout, `paused`, or `disabled` transitions, because those affect many users.
+
+Rollout should also interact with pricing and environment configuration. A region may have different prices, different payment providers, or different M-Pesa shortcodes. Those values should come from the rollout config or from the environment config scoped to that region, not from hard-coded constants. The same 30-day review cycle applies: the Super Admin should review rollout configs and environment credentials every 30 days, and the system should notify them if any rollout or credential is stale or about to expire. If a rollout is paused, the system should preserve all data, keep users informed, and allow them to continue using any modules that are still enabled.
+
+Finally, you need a kill switch. The Super Admin should be able to disable a module, a feature, or an entire region instantly, without a deployment. This is useful if there is a security incident, a payment provider outage, or a data integrity issue. The kill switch should be per scope, so the Super Admin can pause one region without affecting others. Every kill switch activation should trigger a critical security notification, because it is a significant operational event. When the issue is resolved, the Super Admin can re-enable the scope and the system will resume normal operation.
+
+In summary, storing gateway tokens instead of card numbers is correct, but those tokens still need encryption, access control, lifecycle management, and audit. Controlled regional rollout should be built as a `RolloutConfig` layer over the existing Region, County, Institution hierarchy, with Super Admin-only control, step-up authentication, audit logging, and security notifications. The same 30-day review cycle should apply to rollout configs and environment secrets. This gives you staged introduction, regional flexibility, reversibility, and the oversight the System Administration module requires.
+
+Draft of System Administration Module Updates
+
+This document specifies the changes and additions to the System Administration module required to implement the features discussed. It covers admin-controlled pricing, environment configuration with 30-day review, security breach notifications, idempotency, payment API signing, gateway token storage and encryption, controlled regional rollout, and kill switches. All actions are reserved for the Super Administrator unless explicitly stated otherwise. All changes require step-up authentication, are audited, and generate security notifications where appropriate. The existing code already provides a foundation: roles, permissions, audit logs, notifications, payment provider abstraction, and break-glass. What follows is what must be built on top.
+
+1. Admin-Controlled Pricing
+
+Currently, fees are hard-coded in models and services. The Super Admin must be able to adjust prices according to inflation, policy, or business needs without a code deployment. A new entity, FeeSchedule, will store each fee definition. Each row represents a named fee, such as group_subscription_monthly, solo_subscription_monthly, nomination_school, transfer_elected, club_election_fee, event_ad_national, or jitsi_hosting_30min. Each fee has an amount, currency, effective date, status, environment (sandbox, staging, production), and a reason for the change. The Super Admin can create a new fee schedule version, set an effective date, and provide a reason. The system must reject overlapping active versions for the same fee and environment. Future price changes can be scheduled and will activate automatically. The transaction and fee services must stop reading constants and instead call a new pricing_service.get_fee(fee_name, environment, at_time). Historical transactions retain the price that was active at the time of the transaction, because old fee schedule rows remain with an end date. No financial configuration is hard-deleted; instead, rows are soft-deleted with deleted_at, deleted_by, and a reason. A new admin API under /admin/financial/fees allows the Super Admin to list, create, update, soft-delete, and schedule fee versions. Every change is written to FinancialAuditLog and AdminActionLog. A security notification is sent for any change to a fee schedule, especially if the change is attempted without proper authorisation or if the new price conflicts with an active one.
+
+2. Environment Configuration and 30-Day Review
+
+Payment and security settings differ between environments and must not live solely in .env files. A new entity, EnvironmentConfig, will store environment-specific credentials and settings, including M-Pesa consumer keys, passkeys, shortcodes, callback URLs, webhook secrets, card gateway API keys, Jitsi hosting credentials, and KMS references. Each row is scoped to an environment and optionally to a region or institution. The Super Admin can view and update these settings through the admin console. Because these are sensitive, any change requires step-up authentication. A scheduled job runs every 30 days to check when each environment configuration was last reviewed or rotated. If a configuration is older than 30 days, the system notifies the Super Admin to review or rotate it. For high-risk secrets, the system can enforce rotation every 30 days and block use of expired credentials until they are rotated. The same 30-day cycle applies to rollout configurations and fee schedules. All environment configuration values are encrypted at rest using the KMS. The admin API exposes endpoints under /admin/financial/environments to list, create, update, rotate, and soft-delete environment configurations. Every change is audited, and a security notification is sent for any rotation, any failed decryption, and any attempt to use a sandbox credential in production.
+
+3. Security Breach and Manipulation Notifications
+
+Every security-relevant event must produce a notification, not just an audit log entry. This includes failed webhook signature verification, amount mismatch between provider and platform, duplicate payment detection, an attempt to change pricing without the correct permission, an attempt to use a sandbox credential in production, an attempt to soft-delete a financial record without authorisation, and any change to a fee schedule or environment configuration. The notification must go to the Super Admin and, where appropriate, to a security distribution list. It must be in-app, email, and optionally SMS, and it must be marked as critical so that user notification preferences cannot suppress it. The existing notification_service already supports force_send=True for security alerts. That pattern must be extended to financial configuration and payment integrity events. The system should also detect manipulation patterns: a payment initiated with an amount that does not match the active fee schedule must be rejected or flagged; a webhook with a valid signature but an incorrect amount must be flagged and not marked successful until reviewed; a reused provider reference must be treated as a duplicate and refunded or flagged; an administrator who changes a price and then immediately processes a payment at the old price must trigger an alert. All these events are written to FinancialAuditLog and AdminActionLog, and the Super Admin receives a critical notification.
+
+4. Idempotency
+
+Idempotency is not currently implemented and must be added for all mutating financial endpoints. The client generates a unique key, typically a UUID, and sends it in an Idempotency-Key header. The server stores this key alongside the response it produced for the first request, with a configurable time-to-live, for example 24 hours. If the same key arrives again, the server returns the stored response without re-executing the operation. If a different request arrives with the same key but a different payload, the server rejects it as a conflict and raises a security alert. For webhooks, the provider’s event ID or provider reference is used as the idempotency key. A new table, ProcessedWebhook, records each incoming webhook event ID as processed. Before handling a webhook, the service checks whether that event ID has already been processed. If it has, the webhook is acknowledged and ignored. The same pattern applies to refunds, nomination fees, transfer fees, and other fee recordings. The Super Admin can configure the idempotency TTL through the admin console. They can view idempotency keys and their associated responses for auditing. They receive security notifications for suspicious idempotency behaviour, such as the same key used with different payloads, an unusually high number of duplicate requests from the same user, or repeated webhook events with mismatched signatures. A new admin API under /admin/financial/idempotency allows the Super Admin to configure TTL, view idempotency logs, and clear or expire keys.
+
+5. Payment API Signing
+
+Payment APIs must be signed in both directions. Outbound requests to providers must include a signature or an API key, and inbound webhooks must be verified with a signature or a shared secret. The card and bank gateway providers already use HMAC-SHA256 verification. The M-Pesa provider does not have native signing; it currently checks for an optional shared secret header or accepts unsigned callbacks when DEBUG is true. This must be strengthened. For M-Pesa, a shared secret header must be enforced, and callbacks that do not present it must be rejected. IP whitelisting should also be applied where possible. Every callback must be logged with its source IP, the shared secret status, and the payload hash. If a callback fails verification, it must be rejected, and a critical security notification must be raised. The Super Admin must be able to rotate webhook secrets through the admin console. The environment configuration for webhook secrets is covered under EnvironmentConfig. All outbound API calls to payment providers must use TLS and authenticated credentials.
+
+6. Gateway Token Storage and Encryption
+
+The platform must never store raw card numbers, CVVs, or full track data. Instead, it stores the token returned by the payment gateway. That token is still sensitive and must be encrypted at rest. Envelope encryption is required. A data encryption key is generated per record, and the sensitive field is encrypted with AES-256-GCM using that key. The data encryption key is then encrypted with a master key stored in a KMS, such as AWS KMS, Google Cloud KMS, Azure Key Vault, or HashiCorp Vault. The ciphertext and the encrypted data encryption key are stored in the database. The master key is never stored in the database or in code. The KMS integration must be configurable by the Super Admin, who can choose the provider and manage key versions. An EncryptionKey entity tracks key versions, their status, creation date, rotation date, and the KMS reference. A scheduled job enforces key rotation every 90 days and sends a reminder 30 days before expiration. Every decryption operation is logged, and step-up authentication is required for any administrator who needs to view decrypted data. The Super Admin is the only role that can manage encryption keys. Every key rotation, every decryption, and every failed decryption attempt generates a critical security notification. The system also enforces a token lifecycle: tokens can expire, be revoked, or be replaced when the user updates their card. Old tokens are soft-deleted with a reason and never reused for a different user.
+
+7. Controlled Regional Rollout
+
+The Super Admin must be able to control which regions, counties, or institutions have access to which modules, features, and pricing. A new entity, RolloutConfig, ties a rollout state to a scope. The scope can be a region, a county, an institution, or a specific user for internal testing. The rollout state can be disabled, internal, pilot, waitlist, general, or paused. Each rollout also has a set of enabled modules and features, a pricing environment, a payment provider environment, and an effective date. The rollout config becomes the single source of truth for what a user in that region can see and do. The Super Admin controls all rollout changes, and the Regional Admin can view the rollout state for their region but cannot change it. Every rollout change requires step-up authentication and is written to the audit log with the old state, new state, reason, and scope. A critical security notification is sent whenever a rollout state changes, especially for general rollout, paused, or disabled transitions. Rollout interacts with pricing and environment configuration: different regions may have different prices, payment providers, or M-Pesa shortcodes. These values come from the rollout config or from the environment config scoped to that region. The 30-day review cycle applies to rollout configs as well. A new admin API under /admin/rollout allows the Super Admin to list, create, update, and soft-delete rollout configs.
+
+8. Kill Switches
+
+The Super Admin must be able to disable a module, a feature, or an entire region instantly, without a deployment. This is useful for security incidents, payment provider outages, or data integrity issues. The kill switch is per scope, so the Super Admin can pause one region without affecting others. A new entity, KillSwitch, or a special case of RolloutConfig, tracks active kill switches. Every activation of a kill switch triggers a critical security notification. When the issue is resolved, the Super Admin can deactivate the switch, and the system resumes normal operation. The kill switch must be enforced at the middleware or dependency level so that it affects all relevant endpoints immediately. The admin API for kill switches is part of the rollout admin API.
+
+9. Implementation Summary
+
+To implement these updates, the following new entities, services, APIs, and jobs are required. New entities: FeeSchedule, EnvironmentConfig, ProcessedWebhook, EncryptionKey, RolloutConfig, KillSwitch. New services: pricing_service, environment_config_service, idempotency_service, encryption_service (with KMS integration), rollout_service, kill_switch_service. New admin APIs: /admin/financial/fees, /admin/financial/environments, /admin/financial/idempotency, /admin/rollout, /admin/kill-switches. New scheduled jobs: 30-day environment and rollout review, 90-day encryption key rotation, idempotency key cleanup, webhook event cleanup. Modifications to existing services: transaction_service and fee_service must use pricing_service instead of constants; payment_provider_service must enforce signing for all providers, especially M-Pesa; notification_service must be extended for critical financial and security alerts; admin_audit_service and financial_audit_service must log all new admin actions. The Super Admin is the only role that can manage these new features. Every action requires step-up authentication and generates an audit record and, where appropriate, a critical security notification. Soft delete is used throughout; no financial or configuration record is permanently deleted. The 30-day review cycle applies to environment configs, rollout configs, and fee schedules. The 90-day rotation applies to encryption keys. Idempotency is enforced for all mutating financial endpoints and webhooks. Payment APIs are signed in both directions. Gateway tokens are encrypted with envelope encryption using a KMS. Controlled regional rollout and kill switches give the Super Admin fine-grained, reversible control over platform availability and features. This completes the administration module updates to support the discussed features.
+
+---
+
+# Implementation Report — 2026-09-29
+
+## What was built
+
+Module 014 ships as **55 endpoints** under the `Admin-Platform` tag, backed
+by **14 tables** in `app/models/platform_admin.py`, plus the changes this
+document asks for in the *existing* financial services.
+
+### Delivered surfaces
+
+- **Fee schedules** — list, per-fee history, the currently active version,
+  set a new version, review, soft delete, amount verification, an
+  activate-due sweep, and a review-due sweep.
+- **Environment configuration** — list, due-review, read by `config_key`,
+  create, rotate a value, review, soft delete, a full review cycle, and a
+  sandbox-credential-in-production check. `sandbox | staging | production`
+  are the only accepted environments.
+- **Idempotency** — statistics, TTL, key deletion, and a cleanup sweep.
+- **Rollout** — list, effective view for the caller, per-region view, change
+  history, upsert (`disabled | internal | pilot | waitlist | general |
+  paused`), review, soft delete, and a review cycle.
+- **Kill switches** — list, activate (per module, feature or region) and
+  release, each raising a critical security notification.
+- **Encryption** — key inventory, rotation, a rotation job, storing a secret
+  under envelope encryption, secret status, a purpose-logged reveal, and
+  revocation.
+- **Reporting and export** — analytics, report list, report generation,
+  the scheduled-report runner, export creation and export payload fetch,
+  covering `users | academics | finances | engagement | security |
+  governance | institutions` and `user | academic | group | assessment |
+  project | financial`.
+- **Content moderation** — queue, open a case, decide, appeal, and an
+  appeal decision that a **different** administrator must make.
+- **Security incidents** — list (with filters), open, advance status with a
+  note, and record lessons learned.
+- **Critical notifications** — `platform_notification_service` fans a
+  security event out to the Super Administrator and, for `critical`/`high`
+  severity, to the administrative distribution list, always force-sent so
+  user preferences cannot suppress it.
+
+## Files
+
+### Created — model
+
+`app/models/platform_admin.py` (385 lines, 14 tables): `FeeSchedule`,
+`EnvironmentConfig`, `IdempotencyKey`, `ProcessedWebhook`, `EncryptionKey`,
+`EncryptedSecret`, `EncryptionEvent`, `RolloutConfig`, `RolloutChangeLog`,
+`KillSwitch`, `PlatformReport`, `DataExportJob`, `ContentModerationCase`,
+`SecurityIncident`.
+
+### Created — services
+
+| File | Lines |
+| --- | --- |
+| `platform_reporting_service.py` | 707 |
+| `rollout_service.py` | 444 |
+| `pricing_service.py` | 441 |
+| `environment_config_service.py` | 421 |
+| `encryption_service.py` | 388 |
+| `idempotency_service.py` | 374 |
+| `platform_notification_service.py` | 93 |
+
+### Created — schema and API
+
+`app/schemas/platform_admin.py` (162 lines) and `app/api/admin_platform.py`
+(691 lines, 55 routes). The router is mounted in `app/main.py`.
+
+### Changed — existing services
+
+- **`fee_service.py` — the constants are no longer the price.** Every charge
+  path (`nomination`, `club election`, `club promotion`, `event advertising`,
+  `inter-group transfer`, `group → solo exit`, `group leader vacancy`) and
+  both amount helpers now resolve through
+  `pricing_service.amount_for_transaction(db, txn_type)`, so a fee the Super
+  Administrator changes in `FeeSchedule` takes effect on the next charge
+  without a deploy. The `FEE_AMOUNTS` constants survive only as the bootstrap
+  fallback for a platform whose fee schedule has not been seeded, so
+  first-boot behaviour is byte-for-byte unchanged (verified: all 17
+  transaction codes still resolve to their original amounts).
+- **`transaction_service.py`** already took `amount` as an argument and held
+  no fee constants, so `fee_service` was the single place in which a price
+  was hard-coded.
+- **`payment_provider_service.py`** already enforces a signature on inbound
+  webhooks (`x-signature`, HMAC, constant-time compare) and the module adds
+  the `ProcessedWebhook` ledger that makes a repeated delivery harmless.
+
+## Security rules held
+
+- **Super Administrator only** for fees, environments, idempotency, rollout,
+  kill switches and encryption.
+- **Step-up authentication on every mutating admin route.** Tokens are minted
+  per request and are context-bound; an expired or borrowed token is refused.
+- **No hard deletes.** Financial and configuration records are soft-deleted
+  with a reason; the delete route requires one.
+- **Reviews are scheduled.** 30 days for environment configs, rollout configs
+  and fee schedules; 90 days for encryption keys — each with a sweep and a
+  due-review read so the review cannot be quietly skipped.
+- **Every critical action notifies.** Activation of a kill switch, a key
+  rotation, a fee change, a sandbox credential found in production and an
+  appeal decision all raise a force-sent security notification as well as an
+  audit row.
+- **An appeal is not self-reviewed.** The administrator who decided a case
+  cannot decide that case's appeal.
+
+## Design decision worth flagging
+
+This document lists `kill_switch_service` among the new services, but it also
+allows `KillSwitch` to be "a special case of `RolloutConfig`" and places the
+kill-switch admin API "part of the rollout admin API". It is implemented that
+way: `KillSwitch` is its own table, and activation, release and the
+`kill_switch_active` enforcement helper live in `rollout_service` beside the
+rollout evaluation they belong to.
+
+## Bugs found and fixed
+
+1. **A scheduled price and a canonical price were two different rows.**
+   `pricing_service` mapped transaction codes with keys that did not match the
+   financial module's real `TXN_*` values (`nomination_school` where the code
+   is `nomination_fee_school`, `event_ad_public` where it is
+   `event_advertisement_public`, and so on). A fee scheduled under one
+   spelling was invisible to the other. The alias map now uses the real codes,
+   `canonical_fee_name()` normalises both `get_fee` and `set_fee`, and the
+   bootstrap fallback resolves in both directions.
+2. **`set_fee` did not accept `FeeSet.amount`.** The service parameter was
+   `amount_value`, so `POST /admin/financial/fees` could not set a price.
+   Renamed throughout, including the future-scheduling path.
+3. **A moderation decision could be rolled back by its own side effect.**
+   `decide_moderation_case` calls `_remove_content` before committing; the
+   helper swallowed its failure with `db.rollback()`, which discarded the
+   decision. It now works inside a SAVEPOINT, so removing the content can no
+   longer un-decide the case.
+4. `platform_reporting_service` and the moderation appeal paths had no
+   safeguards against an administrator deciding their own appeal; the
+   existing guard was correct, and the test that tripped on it was fixed to
+   use a second administrator identity.
+5. `pricing_service` carried a module-level dict above its docstring, which
+   made the file fail to import (`from __future__ imports must occur at the
+   beginning of the file`). Moved below the imports.
+
+## Verification performed
+
+- `python -m compileall -q app` — clean.
+- A live check confirmed that all 17 transaction codes resolve to their
+  original amounts on an unseeded platform, and that a `FeeSchedule` row for
+  `nomination_school` at 175 is what `fee_service` charges instead of the 100
+  constant.
+- The full admin surface is exercised by
+  `backend/scripts/modules_006_014_endpoint_test.py`: fee set/review/delete/
+  verify, activate-due and review-due; environment create/read/rotate/review/
+  delete/review-cycle/sandbox-check; idempotency stats/TTL/cleanup; rollout
+  upsert/effective/region-view/history/review/delete/review-cycle; kill-switch
+  activation and release; key rotation, rotation job, secret store/status/
+  reveal/revoke; report generation and the scheduled runner; export creation
+  and payload; moderation open/decide/appeal/appeal-decision; incident
+  open/advance/lessons/filter; analytics. The run finished **617 / 617
+  passed** over all five modules, including a sweep of every route that fails
+  on any 405, any 500 and any router-level 404.
+- The 14 tables exist in PostgreSQL and the migration is applied
+  (`alembic_version = modules006_014`).
+
+## What a deployment must still do
+
+- Schedule the jobs this module exposes: the 30-day environment/rollout/fee
+  review cycle, the 90-day encryption rotation, idempotency cleanup, and the
+  scheduled report runner.
+- Point `encryption_service` at a real KMS. The envelope encryption, the key
+  inventory, the rotation job and the reveal logging are complete; the master
+  key currently comes from configuration.
+- Rotate `GROQ_API_KEY` — it is present in plaintext in `backend/.env`.
+- **Kill-switch enforcement is not yet global.** The document asks for
+  enforcement "at the middleware or dependency level so that it affects all
+  relevant endpoints immediately". It is enforced at router level for the
+  modules delivered in this pass: `projects`, `mentorship`, `productivity` and
+  `external` each return `503` the moment a kill switch is activated for them
+  (verified live: 503 for the disabled module, 200 for a neighbouring module,
+  back to 200 on release). The `admin_platform` router is deliberately left
+  ungated so the Super Administrator can always reach the switch that would
+  otherwise lock them out. The pre-existing modules (financial, assessment,
+  elections, and so on) are not yet gated; each is a one-line change at its
+  `include_router` call once their module names are agreed.

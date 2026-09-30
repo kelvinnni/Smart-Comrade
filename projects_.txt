@@ -1,0 +1,2319 @@
+# MODULE 006 — PROJECTS & INNOVATION
+
+## Complete Final Documentation
+
+---
+
+# PART I — MODULE FOUNDATION
+
+## 1.0 Introduction
+
+Module 006 — Projects & Innovation is the practical development environment of Smart Comrade. It is where students demonstrate what they can create, not just what they can recall. It is the counterweight to Module 005 (Assessment), which measures understanding. This module measures output.
+
+The module comprises three interlocking parts:
+
+1. **Core Projects** — the day-to-day practical work environment.
+2. **Innovation** — the structured problem-solving and challenge pipeline.
+3. **Showcase Preparation** — the bridge from internal development to external visibility.
+
+These three parts share core entities (Project, Team, Milestone, Submission, Evaluation, Portfolio) but have distinct lifecycles, purposes, and privacy postures.
+
+The module delivers **79 services** across 17 functional groups.
+
+## 1.1 Purpose
+
+The purpose of Module 006 is to give students an organised environment in which they can:
+
+- Create, manage, and develop practical projects
+- Collaborate in teams with individual accountability
+- Document, submit, and have their work evaluated
+- Participate in innovation challenges
+- Identify and solve real-world problems
+- Build a verified portfolio of practical achievement
+- Connect their work to external audiences through a controlled showcase
+
+The module exists because academic success is not determined solely by examinations. Students also develop through practical creation, collaboration, problem-solving, and demonstrated competence.
+
+## 1.2 Scope
+
+**In scope:**
+
+- Project creation, lifecycle, and management
+- Team formation, roles, and collaboration
+- Project workspace (discussions, files, tasks, milestones)
+- Documentation (structured and free-form)
+- Submission and evaluation
+- Individual contribution evaluation in group projects
+- Portfolio curation and verification
+- Innovation challenges
+- Problem statements and the problem repository
+- Prototyping and testing
+- Expert evaluation
+- Awards and recognition
+- Incubation referral
+- Showcase preparation (pitch cards)
+- External engagement (contributor and sponsor requests)
+- Sponsorship governance with institutional witnessing
+- Intellectual property framework
+- Integration with Mentorship (Module 008)
+- AI assistance
+- Subscription gating
+
+**Out of scope:**
+
+- Grading (Assessment, Module 005)
+- Communication infrastructure (Communication, Module 007)
+- Mentorship relationships (Mentorship, Module 008)
+- External publication itself (PWA, Module 013)
+- Financial transactions (Financial, Module 012)
+- Subscription management (Financial, Module 012)
+
+## 1.3 Guiding Principles
+
+1. **Practical demonstration over theoretical recall.** The module measures what a student can build, create, or solve.
+
+2. **Collaboration with individual accountability.** Group work is expected, but individual contribution is tracked and evaluated.
+
+3. **Student ownership.** Students own their work. The platform does not claim ownership.
+
+4. **Controlled external visibility.** Nothing goes external without explicit student consent at every step.
+
+5. **Multi-dimensional discovery.** Projects are discovered along ten dimensions, not a single board.
+
+6. **Object-mediated external interaction.** External users interact with pitch cards, not with students directly.
+
+7. **Consent-driven engagement.** Every relationship is consent-based, bounded, and revocable.
+
+8. **Witness-based governance.** For sponsorships, Regional and Super Admin act as witnesses, not approvers.
+
+9. **Fairness in evaluation.** Individual contribution is fairly assessed. Peer evaluation is optional and lightly weighted.
+
+10. **Academic integrity.** The module enforces academic honesty and prohibits plagiarism, impersonation, and fabrication.
+
+## 1.4 Relationship with Other Modules
+
+| Module | Relationship |
+|---|---|
+| 001 — Identity & Auth | Provides user identity, verification, and session context |
+| 002 — Academic Structure | Provides institution, school, course, unit, semester context |
+| 003 — Student Groups | Provides group membership for group-visible projects |
+| 004 — Unit Representation | Provides unit-level coordination context |
+| 005 — Assessment | Academic projects can link to assessments for grading |
+| 007 — Communication | Provides discussions, files, and announcements via project scope |
+| 008 — Mentorship | Provides project supervisors and receives practical competence evidence |
+| 010 — Productivity & AI | Provides shared task model and AI allowance |
+| 012 — Financial | Handles sponsorship financial transactions and subscription state |
+| 013 — PWA & External | Receives pitch cards and engagement requests |
+| 014 — System Administration | Receives audit logs |
+
+## 1.5 Terminology
+
+| Term | Meaning |
+|---|---|
+| **Project** | The container for practical work |
+| **Team** | The set of members working on a project |
+| **Member** | A student or external contributor on a team |
+| **Owner** | The student who created the project |
+| **Project Leader** | A team member with coordination authority |
+| **Supervisor** | An assigned mentor, lecturer, or specialist providing oversight |
+| **Evaluator** | A person assigned to evaluate a project |
+| **Milestone** | A significant stage within a project |
+| **Submission** | A formal version of project work presented for evaluation |
+| **Evaluation** | The assessment of project quality against a rubric |
+| **Portfolio** | The student's curated collection of completed work |
+| **Problem Statement** | A registered real-world problem |
+| **Challenge** | An organised competition with rules and evaluation |
+| **Expert** | A verified specialist invited to evaluate a challenge |
+| **Pitch Card** | The public representation of a project on the PWA |
+| **Engagement Request** | A request from an external user to contribute or sponsor |
+| **Sponsorship** | An external relationship involving financial or resource support |
+| **Letter of Agreement** | The formal document recording sponsorship terms |
+| **Witness** | A Regional or Super Admin who records the agreement (does not approve) |
+
+---
+
+# PART II — CORE PROJECTS
+
+## 2.0 Project Environment
+
+The project environment is the authoritative working environment for all project creation and management. Publication to external audiences is a separate concern handled in Part XIII.
+
+Every project has:
+
+- An identity (title, description, type)
+- An owner (the student who created it)
+- An academic context (institution, school, course, optionally unit)
+- A visibility level (private, group, institution, cross-institution, public)
+- A lifecycle state (proposed, active, submitted, completed, archived)
+- A team (initially just the owner)
+- A workspace (discussions, files, tasks, milestones)
+
+## 2.1 Project Types
+
+Four project types exist. Type is set at creation and does not change.
+
+### 2.1.1 Academic Projects
+
+- Associated with an academic unit
+- Can be part of a formal assessment
+- Produce a submission that can feed Module 005 (Assessment)
+- Default evaluation rubric: academic criteria (objectives, methodology, analysis, documentation)
+- Can be submitted to challenges
+- Feed the mentorship pathway as practical evidence
+
+### 2.1.2 Innovation Projects
+
+- Standalone or tied to an Innovation Challenge
+- Evaluated via project evaluation rubric
+- Not graded within an assessment
+- Default evaluation rubric: innovation criteria (originality, feasibility, impact, implementation)
+- Can be submitted to challenges
+- Feed the mentorship pathway as practical evidence
+
+### 2.1.3 Research Projects
+
+- Structured investigations
+- Output is findings, not necessarily a working solution
+- May be supervised by a lecturer or specialist
+- Default evaluation rubric: research criteria (research question, methodology, findings, analysis)
+- Can be submitted to challenges
+- Feed the mentorship pathway as practical evidence
+
+### 2.1.4 Community Projects
+
+- Serve external beneficiaries
+- Evaluation includes impact criteria
+- Default evaluation rubric: community criteria (need assessment, intervention, impact, sustainability)
+- Can be submitted to challenges
+- Feed the mentorship pathway as practical evidence
+
+## 2.2 Project Lifecycle
+
+```
+proposed → active → submitted → completed → archived
+                ↓
+            cancelled
+```
+
+| State | Meaning |
+|---|---|
+| **proposed** | Project created; team forming |
+| **active** | Team working; development in progress |
+| **submitted** | Submission marked for evaluation |
+| **completed** | Evaluation recorded; completion confirmed |
+| **archived** | Project inactive; read-only |
+| **cancelled** | Project abandoned |
+
+### 2.2.1 Lifecycle Transitions
+
+| Transition | Trigger | Authority |
+|---|---|---|
+| proposed → active | Owner adds team member or begins work | Owner |
+| active → submitted | Submission marked for evaluation | Owner or Supervisor |
+| submitted → completed | Evaluation recorded and completion confirmed | Supervisor or System |
+| completed → archived | Inactivity threshold or manual archive | Owner, Supervisor, or System |
+| any → cancelled | Owner or Supervisor with reason | Owner or Supervisor |
+| completed/archived → active | Reopening with reason | Owner or Supervisor |
+
+## 2.3 Project Creation
+
+**A1. Project Creation Service**
+
+- **Invoked by:** Any student with active subscription or in trial
+- **Consumes:** User identity, institution/school/course context, optional unit link, title, description, type, visibility level
+- **Produces:** Project record with status `proposed`; owner set; project enters active development
+- **Gate:** Subscription required
+
+## 2.4 Project Visibility
+
+**A3. Project Visibility Service**
+
+- **Invoked by:** Owner or Supervisor. Admin can force-change with reason.
+- **Consumes:** New visibility level, reason
+- **Produces:** Updated visibility, audit log, notification to current viewers if visibility is lowered
+
+| Visibility | Who sees it |
+|---|---|
+| **Private** | Owner and invited members only |
+| **Group-visible** | Members of the owner's group(s) |
+| **Institution-visible** | Students of the institution |
+| **Cross-institution-visible** | Students of partner institutions |
+| **Public (PWA)** | External audiences via pitch card |
+
+## 2.5 Project Updates
+
+**A2. Project Update Service**
+
+- **Invoked by:** Owner, Project Leader, or assigned Supervisor
+- **Consumes:** Field changes and optional reason
+- **Produces:** Updated Project record with audit trail
+
+Fields that can be updated:
+
+- Title
+- Description
+- Visibility
+- Tags
+- Category (within type)
+
+Fields that cannot be updated:
+
+- Type
+- Owner
+- Creation date
+
+## 2.6 Project Completion and Archiving
+
+**A5. Project Completion Service**
+
+- **Invoked by:** Owner (marks ready-for-completion), Supervisor (confirms), or System (auto-completes after submission + evaluation if no supervisor)
+- **Consumes:** Completion criteria check, all required milestones completed, submission marked, evaluation recorded
+- **Produces:** Completed project record, portfolio eligibility flag set, completion notification
+
+**A6. Project Archive Service**
+
+- **Invoked by:** Owner, Supervisor, or System (after inactivity threshold)
+- **Consumes:** Archival reason
+- **Produces:** Archived Project record, read-only state, retention of all history
+
+**A7. Project Reopening Service**
+
+- **Invoked by:** Owner or Supervisor with reason
+- **Consumes:** Reopening request with reason
+- **Produces:** Project returned to active status, audit log, team notified
+
+---
+
+# PART III — TEAM FORMATION AND MANAGEMENT
+
+## 3.0 Team Concept
+
+A group project is a project with more than one member. The team is the set of people working on the project. Team membership is tracked, roles are assigned, and individual contribution is recorded.
+
+The team does not exist in one place. It exists simultaneously in multiple discovery contexts. A single project can be found through any of them, and the same project appears differently in each.
+
+## 3.1 The Ten Discovery Dimensions
+
+Every group project is tagged along ten independent dimensions. These are the axes of discovery.
+
+### Dimension 1 — Academic Context
+
+| Level | Discovery Surface |
+|---|---|
+| Institution | Institution project directory |
+| School / Faculty | School project board |
+| Course / Programme | Course project board |
+| Unit | Unit project board |
+| Semester | Semester project board |
+| Year Level | Year-level project board |
+
+### Dimension 2 — Project Type
+
+Academic, Innovation, Research, Community. Type is fixed at creation.
+
+### Dimension 3 — Origin
+
+| Origin | Meaning |
+|---|---|
+| Course-assigned | Institution or lecturer assigned |
+| Problem-linked | Solution attempt for a registered problem |
+| Challenge-linked | Submitted to an Innovation Challenge |
+| Student-initiated | Student created from own idea |
+| Institution-sponsored | Institution commissioned |
+| Mentor-initiated | A mentor proposed |
+| Community-requested | External community submitted a need |
+
+### Dimension 4 — Team Status
+
+| Status | Meaning |
+|---|---|
+| Forming | Team being assembled |
+| Open | Accepting additional members |
+| Complete | Full team; not accepting |
+| Under-staffed | Needs specific skills |
+| Closed | No longer accepting; execution |
+| Dissolved | Project ended; team disbanded |
+
+### Dimension 5 — Skill Needs
+
+Developer, Researcher, Designer, Analyst, Documentation Lead, Tester, Presenter, Other.
+
+### Dimension 6 — Visibility
+
+Private, Group-visible, Institution-visible, Cross-institution-visible, Public (PWA).
+
+### Dimension 7 — Engagement Mode
+
+Internal team only, External contributor allowed, Sponsor-supported, Mentor-supervised, Mixed.
+
+### Dimension 8 — Domain
+
+Software, Hardware, Business, Education, Agriculture, Healthcare, Environment, Finance, Transport, Communication, Public Services, Security, Accessibility, Other.
+
+### Dimension 9 — Recruitment Mode
+
+Open recruitment, Invitation-only, Application-based, Assignment-based, Challenge-bound, Problem-bound.
+
+### Dimension 10 — Supervision
+
+None, Peer, Mentor, Lecturer, External expert.
+
+## 3.2 The Four Primary Groupings
+
+### Grouping 1 — Course-Assigned Projects
+
+- **Origin:** Institution or lecturer assigns
+- **Recruitment mode:** Assignment-based
+- **Team formation:** Institution assigns students
+- **Supervision:** Lecturer (mandatory)
+- **Discovery:** Students see their assignment
+- **Assessment link:** Yes
+
+### Grouping 2 — Open-Recruitment Projects
+
+- **Origin:** Student-initiated or institution-sponsored
+- **Recruitment mode:** Open, application, or invitation
+- **Team formation:** Owner posts; students request; owner approves
+- **Supervision:** Optional
+- **Discovery:** All surfaces
+- **Assessment link:** Optional
+
+### Grouping 3 — Problem-Linked Projects
+
+- **Origin:** A registered problem statement
+- **Recruitment mode:** Problem-bound
+- **Team formation:** Students who claim the problem form/join a team
+- **Supervision:** Typically mentor or lecturer
+- **Discovery:** Problem repository, domain, type
+- **Assessment link:** Optional
+
+### Grouping 4 — Challenge-Linked Projects
+
+- **Origin:** An Innovation Challenge
+- **Recruitment mode:** Challenge-bound
+- **Team formation:** Registered participants form teams
+- **Supervision:** Challenge organizer + expert panel
+- **Discovery:** Challenge board, domain
+- **Assessment link:** No (challenge rubric)
+
+### Grouping 5 — Hybrid
+
+A project can start in one grouping and move to another. Examples:
+
+- Course-assigned project becomes open-recruitment
+- Problem-linked project becomes challenge-linked
+- Open-recruitment project becomes challenge-linked
+
+Projects are not locked into one grouping.
+
+## 3.3 Recruitment Modes
+
+| Mode | Meaning |
+|---|---|
+| Open recruitment | Anyone eligible can request to join |
+| Invitation-only | Owner invites specific students |
+| Application-based | Students apply; owner reviews and selects |
+| Assignment-based | Institution assigns students |
+| Challenge-bound | Only registered challenge participants |
+| Problem-bound | Only students who claimed the problem |
+
+A project can use multiple recruitment modes simultaneously.
+
+## 3.4 Team Formation Flows
+
+### Flow 1 — Assignment-Based
+
+```
+Institution/Lecturer creates project
+        │
+        ▼
+Institution/Lecturer assigns students
+        │
+        ▼
+Students notified
+        │
+        ▼
+Team formed; project active
+```
+
+### Flow 2 — Open Recruitment
+
+```
+Owner creates project
+        │
+        ▼
+Owner sets recruitment mode
+        │
+        ▼
+Project appears in discovery surfaces
+        │
+        ├── Open: students request
+        ├── Application: students apply
+        └── Invitation: owner invites
+        │
+        ▼
+Owner approves members
+        │
+        ▼
+Roles assigned
+        │
+        ▼
+Team active
+```
+
+### Flow 3 — Problem-Linked
+
+```
+Problem approved in Repository
+        │
+        ▼
+Students browse problems
+        │
+        ▼
+Student claims a problem
+        │
+        ▼
+Student creates project linked to problem
+        │
+        ▼
+Project inherits problem context
+        │
+        ▼
+Other students see the project
+        │
+        ▼
+They request to join
+        │
+        ▼
+Owner approves; team formed
+```
+
+### Flow 4 — Challenge-Linked
+
+```
+Challenge published
+        │
+        ▼
+Students register
+        │
+        ▼
+Registered students form teams
+        │
+        ▼
+Team registers as challenge team
+        │
+        ▼
+Team develops solution
+        │
+        ▼
+Team submits to challenge
+        │
+        ▼
+Expert panel evaluates
+```
+
+## 3.5 Roles
+
+Eight roles exist. Multiple roles per member are allowed.
+
+| Role | Responsibility |
+|---|---|
+| **Leader** | Coordination, task assignment, team representation |
+| **Developer** | Software/technical implementation |
+| **Researcher** | Investigation, literature, data |
+| **Designer** | UI, UX, visuals, architecture |
+| **Analyst** | Data analysis, business analysis |
+| **Documentation Lead** | Writing, structuring, editing |
+| **Tester** | QA, test execution, defect reporting |
+| **Presenter** | Demos, pitches, presentations |
+| **Other** | Free-text label |
+
+**B3. Role Assignment Service**
+
+- **Invoked by:** Owner or Project Leader
+- **Produces:** Role history entry, member notification, role-history record
+
+Role history is tracked and becomes evidence of contribution.
+
+## 3.6 Team Management
+
+**B1. Team Formation Service**
+
+- **Invoked by:** Project Owner
+- **Consumes:** List of invited students, role assignments
+- **Produces:** ProjectMember records with roles and join dates
+
+**B2. Team Invitation Service**
+
+- **Invoked by:** Owner or Project Leader
+- **Consumes:** Invitee identity, proposed role
+- **Produces:** Invitation record, notification to invitee, membership on acceptance
+
+**B4. Member Removal Service**
+
+- **Invoked by:** Owner or Supervisor with reason
+- **Consumes:** Member identity, reason
+- **Produces:** Membership status changed to `removed`, historical record retained, member notified, workspace access revoked
+
+This is a management action, not mutual.
+
+**B5. Team History Service**
+
+- **Invoked by:** Owner, Supervisor, Evaluator
+- **Produces:** Chronological team history including join/leave events, role changes, contribution summaries
+
+## 3.7 Individual Accountability
+
+Group projects must not give every member the same score. Individual contribution is tracked and evaluated.
+
+**Evidence of individual contribution:**
+
+- Role history
+- Task completion records
+- Files contributed
+- Discussion participation
+- Milestone contributions
+- Peer ratings (optional, lightly weighted)
+
+**G3. Individual Contribution Evaluation Service**
+
+- **Invoked by:** Assigned Evaluators
+- **Consumes:** Member identity, individual score, justification
+- **Produces:** Individual evaluation entries attached to project evaluation
+
+The evaluator assigns an individual score based on evidence. This is the fairest approach without over-engineering git-blame-style analysis.
+
+## 3.8 Team Formation State Machine
+
+```
+proposed
+    │
+    ▼
+forming
+    ├── open
+    ├── under-staffed
+    ├── invitation-only
+    ├── application-based
+    └── assignment-based
+         │
+         ▼
+    complete
+         │
+         ▼
+    active
+         │
+         ▼
+    dissolved (when project completes)
+```
+
+---
+
+# PART IV — PROJECT WORKSPACE
+
+## 4.0 Workspace Architecture (Hybrid)
+
+The workspace uses a **hybrid approach**:
+
+- **Discussions, files, and announcements** reuse Communication (007) with a `project` scope type.
+- **Tasks, milestones, submissions, and evaluations** live in Projects (006).
+
+This avoids duplication without making Communication responsible for things it was not designed for.
+
+## 4.1 Project Discussions
+
+**C1. Project Discussion Service**
+
+- **Invoked by:** Project members
+- **Consumes:** Discussion topic, content, optional parent thread
+- **Produces:** Discussion record, notifications to members, retention under project scope
+
+Delivered through Communication (007) with `scope_type = 'project'`.
+
+## 4.2 Project Files
+
+**C2. Project File Service**
+
+- **Invoked by:** Project members
+- **Consumes:** File, description, optional parent version
+- **Produces:** SharedFile record scoped to project, access inherited from project membership
+
+Delivered through Communication (007) with `scope_type = 'project'`. Includes version history and malware scanning.
+
+## 4.3 Project Tasks
+
+**C3. Project Task Service**
+
+- **Invoked by:** Project members
+- **Consumes:** Task title, description, optional assignee, due date, priority
+- **Produces:** Task record with scope `project`, notifications, task history
+
+Uses the shared task model across Productivity, Groups, and Projects.
+
+## 4.4 Project Announcements
+
+**C4. Project Announcement Service**
+
+- **Invoked by:** Owner, Supervisor
+- **Consumes:** Announcement title, content, priority
+- **Produces:** Announcement record scoped to project, notifications to all members
+
+Delivered through Communication (007) with `scope_type = 'project'`.
+
+## 4.5 Progress Updates
+
+**C5. Progress Update Service**
+
+- **Invoked by:** Project members
+- **Consumes:** Update content, optional attached evidence
+- **Produces:** Progress record, notification to team and supervisor, timeline entry
+
+---
+
+# PART V — MILESTONES AND DOCUMENTATION
+
+## 5.0 Milestones
+
+Milestones are **optional for V1**. The UI recommends milestones for projects exceeding a duration threshold (4 weeks) but does not enforce them. Milestones are flat (no sub-milestones).
+
+**D1. Milestone Creation Service**
+
+- **Invoked by:** Owner, Project Leader, or Supervisor
+- **Consumes:** Milestone metadata (title, description, responsible members, expected deliverables, deadline)
+- **Produces:** ProjectMilestone record, notification to responsible members
+
+**D2. Milestone Completion Service**
+
+- **Invoked by:** Responsible members
+- **Consumes:** Completion evidence (files, notes)
+- **Produces:** Milestone status `completed`, supervisor notified, milestone history entry
+
+**D3. Milestone Review Service**
+
+- **Invoked by:** Supervisor or Evaluator
+- **Consumes:** Milestone ID, acceptance decision, notes
+- **Produces:** Milestone status confirmed, feedback recorded, team notified
+
+**D4. Milestone Timeline Service**
+
+- **Invoked by:** Project members, Supervisor
+- **Produces:** Timeline view, overdue milestone flags, upcoming deadline notifications
+
+## 5.1 Documentation Structure
+
+Documentation is **partially structured**. Key sections have structured forms; a general repository allows flexibility.
+
+**E1. Documentation Structure Service**
+
+Structured sections:
+
+- Proposal
+- Objectives
+- Requirements
+- Design
+- Methodology
+- Testing
+- Results
+- Conclusions
+- Recommendations
+
+- **Invoked by:** Project members
+- **Consumes:** Section content (rich text)
+- **Produces:** Structured documentation record with per-section authorship and timestamps
+
+## 5.2 Technical Documentation
+
+**E4. Technical Documentation Service**
+
+Specialized sections for software and technical projects:
+
+- Architecture
+- Database design
+- API documentation
+- Installation instructions
+- User documentation
+
+- **Invoked by:** Project members on technical projects
+- **Produces:** Technical documentation record with version history
+
+## 5.3 Documentation Repository
+
+**E5. Documentation Repository Service**
+
+- **Invoked by:** Project members
+- **Consumes:** Files with description and category
+- **Produces:** File records, organized repository view
+
+## 5.4 Version History
+
+**E2. Documentation Version Service**
+
+- **Invoked by:** Project members
+- **Consumes:** Updated section content
+- **Produces:** Version entry, previous version preserved, diff visible
+
+**E3. Documentation Review Service**
+
+- **Invoked by:** Supervisor or Evaluator
+- **Consumes:** Documentation ID, review notes, acceptance decision
+- **Produces:** Review record, feedback to team, documentation status flag
+
+---
+
+# PART VI — SUBMISSION AND EVALUATION
+
+## 6.0 Submission Framework
+
+A project can have multiple submissions (drafts and formal). The student (or supervisor) marks one as "the submission for evaluation." Later submissions are drafts until marked. Once marked, the submission is locked unless resubmission is permitted.
+
+## 6.1 Draft Submissions
+
+**F1. Submission Draft Service**
+
+- **Invoked by:** Project members
+- **Consumes:** Submission files, documentation links, notes
+- **Produces:** Submission record with status `draft`, editable
+
+## 6.2 Marked Submissions
+
+**F2. Submission Mark Service**
+
+- **Invoked by:** Owner or Supervisor
+- **Consumes:** Submission ID, optional marking reason
+- **Produces:** Submission status `marked_for_evaluation`, notification to supervisor and evaluator, earlier marked submissions demoted to draft
+
+## 6.3 Submission Locking
+
+**F3. Submission Lock Service**
+
+- **Invoked by:** Owner or Supervisor
+- **Consumes:** Submission ID
+- **Produces:** Submission read-only, version preserved, notification to team
+
+## 6.4 Resubmission
+
+**F4. Resubmission Service**
+
+- **Invoked by:** Owner or Supervisor
+- **Consumes:** New submission, reason
+- **Produces:** New submission version, previous version preserved, evaluation status reset (if applicable), notification
+
+## 6.5 Submission History
+
+**F5. Submission History Service**
+
+- **Invoked by:** Owner, Supervisor, Evaluator
+- **Consumes:** Project ID
+- **Produces:** List of submissions with versions, dates, and status
+
+## 6.6 Evaluation
+
+Evaluation considers:
+
+- Achievement of objectives
+- Functionality
+- Technical implementation
+- Problem-solving
+- Innovation
+- Usability
+- Security
+- Documentation
+- Testing
+- Presentation
+- Individual contribution
+
+**Who evaluates:**
+
+- Supervisor — assigned by owner, mentor, or institution
+- Peer evaluator — **not in scope for V1**
+- External evaluator — via PWA, later
+
+**G1. Evaluator Assignment Service**
+
+- **Invoked by:** Platform Administration, Institution Administration, or Supervisor
+- **Consumes:** Evaluator identity, project ID, evaluation scope
+- **Produces:** Evaluation assignment record, notification to evaluator
+
+**G2. Evaluation Service**
+
+- **Invoked by:** Assigned Evaluators
+- **Consumes:** Evaluation scores per criterion, comments, overall judgment
+- **Produces:** ProjectEvaluation record, scores, feedback, notification to owner and supervisor
+
+## 6.7 Individual Contribution Evaluation
+
+**G3. Individual Contribution Evaluation Service**
+
+Already defined in Section 3.7. Individual contribution is scored separately for group projects.
+
+## 6.8 Evaluation Appeals
+
+**G4. Evaluation Appeal Service**
+
+- **Invoked by:** Project Owner or Team Member
+- **Consumes:** Appeal grounds, evidence
+- **Produces:** Appeal record, review assignment, outcome (confirmed / corrected / reassessment), notification
+
+## 6.9 Evaluation Records
+
+**G5. Evaluation Record Service**
+
+- **Invoked by:** Owner, Supervisor, Admin
+- **Consumes:** Project ID
+- **Produces:** Full evaluation history including revisions
+
+---
+
+# PART VII — PORTFOLIO
+
+## 7.0 Portfolio Concept
+
+The portfolio is the student's curated collection of completed projects, achievements, and evidence. It lives in Module 006. The PWA (013) reads from it. The portfolio is the student's record; publication is the PWA's concern.
+
+**What belongs in the portfolio:**
+
+- Completed projects
+- Project descriptions and technologies used
+- Student's individual contribution
+- Project documentation (selected)
+- Assessment results (if project was assessed)
+- Demonstrations
+- Certificates
+- Awards
+- Other approved evidence
+
+**What does not belong:**
+
+- In-progress projects
+- Evaluation rubrics
+- Peer feedback
+- Internal team disputes
+- Anything the student did not consent to include
+
+## 7.1 Portfolio Curation
+
+**H1. Portfolio Curation Service**
+
+- **Invoked by:** The student
+- **Consumes:** Portfolio items (completed projects, certificates, awards, verified skills)
+- **Produces:** Portfolio record, items with ordering, status
+
+## 7.2 Portfolio Items
+
+**H2. Portfolio Item Service**
+
+- **Invoked by:** The student
+- **Consumes:** Item reference, ordering, visibility flag
+- **Produces:** Updated portfolio, item visibility state
+
+## 7.3 Portfolio Visibility
+
+**H3. Portfolio Visibility Service**
+
+- **Invoked by:** The student
+- **Consumes:** Per-item visibility setting
+- **Produces:** Portfolio with mixed visibility, ready for PWA consumption
+
+## 7.4 Portfolio Sharing
+
+**H4. Portfolio Sharing Service**
+
+- **Invoked by:** The student
+- **Consumes:** Sharing scope, recipient set
+- **Produces:** Share record, access grant, notification if applicable
+
+## 7.5 Portfolio Verification
+
+**H5. Portfolio Verification Service**
+
+- **Invoked by:** System (automatic) or Institution (manual)
+- **Consumes:** Item reference
+- **Produces:** Verification flag with source
+
+Verified items are distinguished from self-declared items.
+
+---
+
+# PART VIII — INNOVATION
+
+## 8.0 Innovation Environment
+
+Innovation is the structured problem-solving pipeline. It connects identified problems to solution attempts, supports prototyping and testing, enables expert evaluation, and produces awards and recognition.
+
+Innovation activities may involve:
+
+- Individual students
+- Student groups
+- Mentors
+- Educators
+- Institutions
+- Industry professionals
+- Organizations
+
+## 8.1 Problem Identification
+
+**I1. Problem Identification Service**
+
+- **Invoked by:** Student
+- **Consumes:** Problem title, description, context, evidence
+- **Produces:** ProblemStatement record with status `draft`
+
+## 8.2 Problem Registration
+
+**I2. Problem Registration Service**
+
+- **Invoked by:** Student
+- **Consumes:** ProblemStatement record
+- **Produces:** Problem in `pending_review` status, reviewer assignment
+
+## 8.3 Problem Validation
+
+Problem statements are **curated submissions**. Problems are submitted; platform or authorized institution approves; only approved problems appear publicly.
+
+**I3. Problem Validation Service**
+
+- **Invoked by:** Platform Administration or Authorized Institution
+- **Consumes:** Problem ID, validation decision, notes
+- **Produces:** Problem status `approved` or `rejected`, notification to submitter, problem added to public repository if approved and public
+
+## 8.4 Problem Repository
+
+**I4. Problem Repository Service**
+
+- **Invoked by:** Students, Challenge Organizers
+- **Consumes:** Search filters
+- **Produces:** List of problems by category, difficulty, and source
+
+Students can also submit their own problems (self-identified), which can be private or public.
+
+## 8.5 Solution Development
+
+**I5. Solution Development Service**
+
+- **Invoked by:** Project Owner
+- **Consumes:** Project ID, problem ID
+- **Produces:** Project linked to problem, problem status updated to `under_solution`, notification to problem submitter if applicable
+
+## 8.6 Prototyping
+
+Prototypes are **project artifacts**, not separate entities.
+
+**I6. Prototype Registration Service**
+
+- **Invoked by:** Project members
+- **Consumes:** Prototype type (software / hardware / business / process / simulation), description, evidence
+- **Produces:** Prototype record attached to project
+
+**I7. Prototype Documentation Service**
+
+- **Invoked by:** Project members
+- **Consumes:** Prototype ID, documentation content
+- **Produces:** Prototype documentation record with versioning
+
+## 8.7 Testing
+
+**K1. Test Plan Service**
+
+- **Invoked by:** Project members
+- **Produces:** TestPlan record attached to project
+
+Test types: functional, user, performance, reliability, security, usability.
+
+**K2. Test Execution Service**
+
+- **Invoked by:** Project members
+- **Consumes:** Test case, expected result, actual result, status (pass/fail)
+- **Produces:** TestResult records
+
+**K3. Test Result Documentation Service**
+
+- **Invoked by:** Project members
+- **Consumes:** Test result entries, defect descriptions
+- **Produces:** Test result summary, defect list, evidence attached to project
+
+---
+
+# PART IX — INNOVATION CHALLENGES
+
+## 9.0 Challenge Framework
+
+Challenges are **organizer-managed** within the platform. The platform provides infrastructure; organizers configure their challenges.
+
+**Two modes:**
+
+- **Competitive** — single winner (or ranked winners)
+- **Collaborative** — all valid submissions get recognition
+
+**Challenge rules must include:**
+
+- Eligibility
+- Challenge requirements
+- Submission requirements
+- Deadlines
+- Evaluation criteria
+- Prizes
+- Disqualification conditions
+
+**Who can create a challenge:**
+
+- Institutions
+- Organizations (via PWA)
+- Smart Comrade platform
+- Lecturers
+- Mentors
+
+## 9.1 Challenge Creation
+
+**J1. Challenge Creation Service**
+
+- **Invoked by:** Authorized Organizers
+- **Consumes:** Challenge metadata, rules, dates, evaluation criteria, prizes
+- **Produces:** InnovationChallenge record with status `draft`
+
+## 9.2 Challenge Configuration
+
+**J2. Challenge Configuration Service**
+
+- **Invoked by:** Challenge Organizer
+- **Consumes:** Configuration fields (competitive/collaborative mode, eligibility, submission requirements, disqualification conditions)
+- **Produces:** Configured challenge, ready for publication
+
+## 9.3 Challenge Publication
+
+**J3. Challenge Publication Service**
+
+- **Invoked by:** Challenge Organizer
+- **Consumes:** Publication approval, audience scope
+- **Produces:** Published challenge, notifications to eligible students, challenge visible in platform
+
+## 9.4 Challenge Registration
+
+**J4. Challenge Registration Service**
+
+- **Invoked by:** Students
+- **Consumes:** Challenge ID, student ID
+- **Produces:** ChallengeRegistration record, notification to organizer
+
+## 9.5 Challenge Teams
+
+**J5. Challenge Team Service**
+
+- **Invoked by:** Registered students
+- **Consumes:** Team composition
+- **Produces:** Challenge-linked project team
+
+## 9.6 Challenge Submission
+
+**J6. Challenge Submission Service**
+
+- **Invoked by:** Project Owner (who is registered for challenge)
+- **Consumes:** Project ID, challenge ID
+- **Produces:** ChallengeSubmission record, project linked to challenge, notification to organizer
+
+A project can be submitted to at most one challenge at a time.
+
+## 9.7 Challenge Evaluation
+
+**J7. Challenge Evaluation Service**
+
+- **Invoked by:** Challenge Organizer (assembles panel), Experts (submit evaluations)
+- **Consumes:** Submission ID, evaluation scores, comments
+- **Produces:** Challenge evaluation records, aggregated ranking
+
+## 9.8 Challenge Awards
+
+**J8. Challenge Awards Service**
+
+- **Invoked by:** Challenge Organizer
+- **Consumes:** Final ranking, award configuration
+- **Produces:** Award records, notifications to winners, badges/certificates generated, portfolio entries updated
+
+---
+
+# PART X — EXPERT EVALUATION
+
+## 10.0 Expert Role
+
+Experts are a **distinct role**, not automatically mentors. They are invited by the challenge organizer and their role is scoped to the challenge.
+
+**Who can be an expert:**
+
+- Lecturers
+- Industry professionals
+- Specialists
+- Researchers
+- Certified mentors with relevant domain expertise
+
+## 10.1 Expert Panel Assembly
+
+**L1. Expert Panel Assembly Service**
+
+- **Invoked by:** Challenge Organizer or Platform Administration
+- **Consumes:** Expert identities, evaluation scope
+- **Produces:** Panel record, notifications to experts, evaluation assignments
+
+## 10.2 Expert Review
+
+**L2. Expert Review Service**
+
+- **Invoked by:** Assembled Experts
+- **Consumes:** Submission ID, scores per criterion, comments
+- **Produces:** ExpertEvaluation record, scores added to aggregation
+
+## 10.3 Score Aggregation
+
+**L3. Expert Score Aggregation Service**
+
+- **Invoked by:** System
+- **Consumes:** Expert evaluations for a submission
+- **Produces:** Aggregated score, ranking position, notification to organizer
+
+---
+
+# PART XI — AWARDS AND RECOGNITION
+
+## 11.0 Awards Framework
+
+Awards may include:
+
+- Badges
+- Certificates
+- Rankings
+- Incubation opportunities
+- Other approved forms
+
+## 11.1 Award Issuance
+
+**M1. Award Issuance Service**
+
+- **Invoked by:** Challenge Organizer or Platform Administration
+- **Consumes:** Award type, recipient, reason, evidence
+- **Produces:** Award record, notification to recipient, portfolio eligibility
+
+## 11.2 Award Verification
+
+**M2. Award Verification Service**
+
+- **Invoked by:** External party (via PWA or shared link)
+- **Consumes:** Award ID
+- **Produces:** Verification result (valid/invalid, details)
+
+## 11.3 Award History
+
+**M3. Award History Service**
+
+- **Invoked by:** The student
+- **Consumes:** Student ID
+- **Produces:** Chronological list of awards with context and verification
+
+---
+
+# PART XII — INCUBATION
+
+## 12.0 Incubation Support
+
+Some innovations may have potential beyond academic development and may benefit from further incubation or commercialization support.
+
+## 12.1 Incubation Referral
+
+**N1. Incubation Referral Service**
+
+- **Invoked by:** Platform Administration or Challenge Organizer
+- **Consumes:** Project ID, referral target, student consent
+- **Produces:** IncubationRecord, notification to student, external organization contacted via PWA
+
+Eligible projects may be referred to:
+
+- Incubators
+- Accelerators
+- Investors
+- Companies
+- Institutions
+- Other development organizations
+
+## 12.2 Incubation Milestones
+
+**N2. Incubation Milestone Service**
+
+- **Invoked by:** Student, Mentor, or Platform Administration
+- **Consumes:** Milestone updates
+- **Produces:** Incubation milestone history, project development record updated
+
+---
+
+# PART XIII — SHOWCASE PREPARATION
+
+## 13.0 Showcase Concept
+
+Showcase Preparation is the bridge from internal development to external visibility. It defines how student work becomes visible to external audiences through the PWA (Module 013).
+
+**The fundamental principle:**
+
+PWA users do not interact with projects. They interact with **pitch cards**. A pitch card is a controlled representation of a project that the student and institution have agreed to publish. It contains only what is deliberately exposed — never the full project.
+
+## 13.1 Pitch Card
+
+A pitch card contains only:
+
+| Field | Limit | Notes |
+|---|---|---|
+| Title | 255 chars | |
+| Category | Fixed | Academic / Innovation / Research / Community |
+| Short description | 1500 chars | |
+| Problem addressed | 200 chars | One line |
+| Preview image | Optional | |
+| Creator display | | "Team of N students" or names with consent |
+| Institution affiliation | | Which institution |
+| Status | | Completed, ongoing, awarded |
+| Engagement available | | "Request as contributor" and/or "Request as sponsor" |
+
+Nothing else crosses the boundary.
+
+## 13.2 Publication Request
+
+**O1. Publication Request Service**
+
+- **Invoked by:** Project Owner (with team consent)
+- **Consumes:** Project ID, pitch card content, consent from all team members
+- **Produces:** PublicationRequest record with status `pending_review`
+
+## 13.3 Publication Review
+
+**O2. Publication Review Service**
+
+- **Invoked by:** Institution Administrator or Platform Administration
+- **Consumes:** Request ID, review decision, notes
+- **Produces:** Request status `approved` or `rejected`, notification to student
+
+## 13.4 Pitch Card Service
+
+**O3. Pitch Card Service**
+
+- **Invoked by:** System (on approval)
+- **Consumes:** Approved request
+- **Produces:** ShowcaseProject record, visible to external audiences via PWA
+
+## 13.5 Preview Image
+
+**O4. Preview Image Service**
+
+- **Invoked by:** Project Owner
+- **Consumes:** Image file, description
+- **Produces:** Image stored, reviewed for appropriateness during publication review
+
+## 13.6 Unpublishing
+
+**O5. Unpublish Service**
+
+- **Invoked by:** Owner (with reason) or Platform Administration (with reason)
+- **Produces:** ShowcaseProject status `unpublished`, reason recorded, notification to team
+
+Force unpublish terminates all active external relationships immediately.
+
+---
+
+# PART XIV — EXTERNAL ENGAGEMENT (PROJECTS ↔ PWA)
+
+## 14.0 The Fundamental Principle
+
+PWA users do not interact with projects. They interact with pitch cards.
+
+The project is the object. The pitch card is the representation. The engagement request is the gate. The Relay is the channel.
+
+## 14.1 What PWA Users See
+
+The pitch card. That is the entirety of what an unauthenticated or non-consenting external user sees.
+
+## 14.2 What PWA Users Do Not See
+
+- Full documentation
+- Source code
+- Team member details beyond consented display
+- Individual contributions and their breakdown
+- Evaluation results
+- Detailed problem analysis
+- Solution details and architecture
+- Prototypes and demos
+- Testing results
+- Internal discussions
+- Milestones and their status
+- Workspace activity
+- Any file that has not been explicitly exposed
+
+Even after an engagement request is approved, the external user sees only what the team chooses to share with that specific relationship.
+
+## 14.3 Contributor Requests
+
+**Purpose:** A PWA user wants to join the project as a contributor.
+
+**Who sends it:**
+
+- Another student (possibly from a different institution)
+- An external expert who wants to help
+- A specialist who wants to contribute their time
+
+**What it contains:**
+
+- Requester identity (via PWA profile)
+- Requester expertise and background
+- Why they want to contribute
+- What they propose to add
+- Expected commitment level
+
+**On approval:**
+
+- Requester gains contributor status
+- Scoped workspace access
+- Contributor role assigned
+- Contribution tracked
+
+**On decline:**
+
+- Requester notified
+- Request archived
+- No further interaction
+
+## 14.4 Sponsor Requests
+
+**Purpose:** A PWA user wants to support the project — financially, with resources, or as an advisor.
+
+**Who sends it:**
+
+- Investors interested in funding
+- Organizations offering resources or mentorship
+- Companies offering sponsorship
+- Individuals offering financial support
+
+**What it contains:**
+
+- Requester identity and organization
+- Type of support (financial, resources, mentorship, other)
+- Proposed amount or resources (if financial)
+- Expected terms or conditions
+- Duration of support
+
+**On approval:**
+
+- Sponsor relationship established
+- Sponsor receives sponsor-specific view
+- Terms documented
+- **Institution notified** (see Part XV)
+- **Seating convened** (see Part XV)
+- **Letter of agreement forwarded** (see Part XV)
+- Financial transactions go through Financial module
+
+## 14.5 The Consent Chain
+
+Every engagement request passes through a chain of consents.
+
+**First Gate — Publication Consent:**
+
+1. Student owner consent
+2. Team member consent
+3. Institution review
+
+**Second Gate — Engagement Request Consent:**
+
+- Request delivered through Relay Service
+- Project owner (or team collectively) reviews
+- Decision: accept or decline
+
+**Third Gate — Relationship Consent:**
+
+- Accepting does not immediately open communication
+- Opens pending relationship with defined purpose, scope, duration
+- Consent record with timestamp
+- Relationship established only after both parties confirm terms
+
+**Consent Revocation:**
+
+- Project owner can terminate relationship
+- Team can revoke contributor status
+- Sponsor can withdraw support
+- Institution can force-unpublish project (with reason)
+- Revocation is immediate; access cut off; historical records remain
+
+## 14.6 Communication Within Relationships
+
+Communication is not open. It is scoped to the relationship.
+
+**Before Relationship Formation:**
+
+- One-directional: PWA user sends request; project owner decides
+- No bidirectional messaging
+
+**After Relationship Formation:**
+
+For contributor relationships:
+
+- Dedicated communication channel between contributor and project team
+- Contributor participates in project discussions
+- Contributor messages project owner and team members
+- Communication scoped to project context
+
+For sponsor relationships:
+
+- Dedicated communication channel between sponsor and project owner (not full team unless consented)
+- Sponsor requests updates and receives reports
+- Communication scoped to sponsorship context
+
+**Relay Service:**
+
+- Verifies external user identity
+- Ensures relationship exists before delivering messages
+- Logs communication for audit
+- Applies relationship scope rules
+- Blocks communication if relationship terminated
+
+## 14.7 What External Contributors Can Do
+
+**Contributor Access:**
+
+- View project discussions (if granted)
+- Participate in project discussions
+- Share files (subject to malware scan and team approval)
+- See assigned tasks
+- Update assigned task status
+- View project milestones
+- View selected documentation
+- Communicate with the team
+
+**Contributor Restrictions:**
+
+- Cannot modify project metadata
+- Cannot change visibility
+- Cannot submit the project
+- Cannot view or participate in evaluation
+- Cannot access internal workspace unless explicitly granted
+- Cannot message team outside project context
+- Cannot access other projects the team is working on
+- Cannot see evaluation results
+- Cannot see individual team contributions
+
+## 14.8 What External Sponsors Can Do
+
+**Sponsor Access:**
+
+- View pitch card (same as public)
+- View sponsor-specific dashboard showing:
+  - Project progress over time
+  - Milestone completion rates
+  - Selected documentation (as agreed)
+  - Acknowledgement of support
+- Receive periodic reports as agreed
+- Communicate with project owner (not full team)
+
+**Sponsor Restrictions:**
+
+- Cannot access internal workspace
+- Cannot participate in discussions
+- Cannot see source code
+- Cannot see team member details beyond consented display
+- Cannot influence project decisions
+- Cannot access evaluation results
+- Cannot see internal communication
+
+**Sponsor Recognition:**
+
+- Acknowledged on pitch card (if team consents)
+- In project reports
+- In project history
+- Sponsorship does not grant ownership, control, or evaluation rights
+
+## 14.9 The Data Boundary
+
+**What crosses from Projects to PWA:**
+
+- Only the pitch card data
+
+**What crosses from PWA to Projects:**
+
+- Engagement requests
+- Requester identity and background
+- Requester's proposed contribution or support
+- Communication within established relationships
+- Consent records
+
+**What never crosses:**
+
+- Internal project files
+- Source code
+- Internal discussions
+- Individual contribution data
+- Evaluation records
+- Milestone details
+- Test results
+- Any internal team communication
+- Any student data not explicitly consented
+
+## 14.10 Lifecycle of External Relationships
+
+```
+Student Project (internal)
+        │
+        │  Student requests publication
+        │  Team consents
+        │  Institution reviews
+        ▼
+Pitch Card (published)
+        │
+        │  Appears in PWA showcase
+        ▼
+PWA User discovers project
+        │
+        │  User decides to engage
+        ▼
+Engagement Request sent (via Relay)
+        │
+        │  Delivered to project owner
+        ▼
+Project owner reviews request
+        │
+        ├── Decline → request archived
+        │
+        └── Accept → pending relationship created
+                │
+                │  (For sponsors: institution notified,
+                │   seating convened, letter of agreement
+                │   forwarded, witnesses recorded)
+                │
+                │  Terms agreed
+                │  Consent recorded
+                ▼
+        Active Relationship
+                │
+                ├── Contributor → scoped workspace access
+                │
+                └── Sponsor → sponsor dashboard + reports
+                │
+                ▼
+        Completion or Termination
+                │
+                │  Communication becomes read-only
+                │  Access revoked
+                ▼
+        Archived Record
+```
+
+## 14.11 What PWA Users Cannot Do
+
+- Cannot search for students by name
+- Cannot message students directly without approved relationship
+- Cannot access student profiles beyond consented display
+- Cannot see evaluation results
+- Cannot see internal project data
+- Cannot influence project decisions
+- Cannot claim ownership of project
+- Cannot contact team members outside established relationship
+- Cannot request engagement without identifying themselves
+- Cannot bypass consent by creating multiple accounts
+- Cannot request engagement on behalf of another person without authorization
+
+## 14.12 What the Student Side Retains
+
+- Project owner decides what goes on pitch card
+- Team collectively decides who joins as contributor
+- Team collectively decides who sponsors and on what terms
+- Team can terminate any relationship at any time
+- Team can unpublish project at any time
+- Team can review engagement history at any time
+- Team can see who has accessed pitch card (aggregated analytics)
+
+---
+
+# PART XV — SPONSORSHIP GOVERNANCE
+
+## 15.0 Sponsorship Principle
+
+Any sponsorship that a person has entered into with an institution must be notified and there must be a seating to establish a cognitive relation where the project team, institution, and sponsor must meet up. A letter of agreement must be forwarded to the system through the project leader.
+
+Every project agreement copy must be sent to Regional and Super Admin. **We do not approve; we act as witnesses because we have log files.**
+
+## 15.1 Institution Notification
+
+When a sponsor request is accepted:
+
+1. Institution is formally notified of the sponsorship
+2. Notification includes: sponsor identity, project identity, proposed terms
+3. Institution acknowledges receipt
+
+## 15.2 Seating Convening
+
+A seating is scheduled between:
+
+- Project team
+- Institution representative
+- Sponsor
+
+**Purpose:** Establish a cognitive relation — shared understanding of:
+
+- Project objectives
+- Sponsor's role and expectations
+- Institution's oversight
+- Terms of engagement
+
+**Recorded:** Date, participants, agenda, outcomes.
+
+## 15.3 Letter of Agreement
+
+A formal letter of agreement is produced and:
+
+1. Forwarded to the system
+2. Submitted through the Project Leader
+
+**Contents:**
+
+- Sponsor identity
+- Project identity
+- Institution identity
+- Scope of support
+- Duration
+- Terms
+- Termination conditions
+- Signatures
+
+## 15.4 Witness Distribution
+
+The agreement copy is sent to:
+
+- Regional Admin
+- Super Admin
+
+**Note:** Regional and Super Admin do not approve; they act as witnesses because they have log files.
+
+**Rationale:**
+
+- Protects all parties
+- Creates an auditable record
+- Ensures institutional awareness
+- Provides legal-grade evidence via log files
+- Prevents disputes
+
+## 15.5 Record Requirements
+
+The sponsorship record must contain:
+
+- Sponsorship ID
+- Project ID
+- Sponsor ID
+- Institution ID
+- Seating date and participants
+- Letter of agreement (document)
+- Forwarded by (Project Leader)
+- Witnessed by (Regional Admin, Super Admin)
+- Timestamps and audit trail
+
+## 15.6 Sponsorship Workflow State Machine
+
+```
+requested → accepted → notified → seating_convened
+    → agreement_forwarded → witnessed → active
+    → completed | terminated
+```
+
+**Transitions:**
+
+| From | To | Trigger |
+|---|---|---|
+| requested | accepted | Owner accepts sponsor request |
+| accepted | notified | Institution notified |
+| notified | seating_convened | Seating scheduled and held |
+| seating_convened | agreement_forwarded | Letter of agreement forwarded |
+| agreement_forwarded | witnessed | Regional and Super Admin record as witnesses |
+| witnessed | active | Relationship active |
+| active | completed | Project completes |
+| active | terminated | Either party terminates |
+| any | terminated | Force-termination by institution |
+
+---
+
+# PART XVI — INTELLECTUAL PROPERTY
+
+## 16.0 Ownership
+
+**Student ownership is the default.** The platform does not claim ownership of student work uploaded to it.
+
+## 16.1 Types of IP
+
+| Type | Ownership |
+|---|---|
+| Student-created work | Student owns |
+| Institutional projects | Governed by institutional policies |
+| Sponsored projects | Governed by sponsorship agreements |
+| Collaborative ownership | Multiple contributors share |
+| Open-source material | Governed by applicable licenses |
+
+## 16.2 Third-Party Materials
+
+- Students must have right to use them
+- Copyright compliance required
+- Open-source licenses must be respected
+
+## 16.3 Disputes
+
+- Platform facilitates reporting and documentation
+- Platform does not determine legal ownership
+- Ownership disputes are handled according to applicable agreements and law
+
+## 16.4 Institutional Override
+
+- Agreement-based with institutional override
+- Institutions may establish ownership requirements for academic projects
+- Students informed of these requirements
+
+---
+
+# PART XVII — INTEGRATION WITH MENTORSHIP
+
+## 17.0 Integration Points
+
+Projects feed Mentorship in three ways:
+
+### 17.1 Practical Competence Evidence
+
+Completed projects are evidence of practical ability for the certification pathway.
+
+### 17.2 Matching Context
+
+Mentee's project history informs what kind of mentor they need (archetype matching).
+
+### 17.3 Project Supervisor Role
+
+A mentor can be assigned as project supervisor. This is distinct from general mentorship.
+
+**Supervisor Restrictions:**
+
+- Only lecturers, specialists, and research-category mentors can be supervisors
+- Supervision is a distinct assignment
+
+---
+
+# PART XVIII — AI IN PROJECTS
+
+## 18.0 AI Framework
+
+AI can assist with:
+
+- Project idea generation
+- Milestone planning
+- Documentation review and feedback
+- Code quality suggestions (for software projects)
+- Test plan generation
+- Presentation preparation
+- Progress summaries
+
+**AI never:**
+
+- Grades or evaluates
+- Makes decisions
+- Publishes on behalf of the student
+
+## 18.1 AI Services
+
+**P1. Project Idea Assistance Service** — idea suggestions (1 AI request)
+
+**P2. Milestone Planning Service** — milestone plan suggestions (1 AI request)
+
+**P3. Documentation Review Service** — review suggestions (1 AI request)
+
+**P4. Code Quality Assistance Service** — code review suggestions (1 AI request)
+
+**P5. Test Plan Assistance Service** — test case suggestions (1 AI request)
+
+**P6. Presentation Preparation Service** — presentation outline suggestions (1 AI request)
+
+**P7. Progress Summary Service** — narrative progress summary (1 AI request)
+
+## 18.2 AI Economy
+
+Shared daily AI pass: KSh 20 for 25 requests, shared with Productivity and Mentorship.
+
+**Q2. AI Allowance Check**
+
+- **Invoked by:** Every AI service
+- **Produces:** Permission or denial, allowance decrement, audit log
+
+---
+
+# PART XIX — SUBSCRIPTION AND GATING
+
+## 19.0 Subscription Framework
+
+Projects respects the platform's subscription model.
+
+| Action | Gated? | Fallback |
+|---|---|---|
+| Create new project | Yes | None |
+| Edit existing project | Yes | None |
+| View own existing projects | No | Always accessible |
+| Submit to challenge | Yes | None |
+| Request publication | Yes | None |
+| Be evaluated | No | Evaluation proceeds even if subscription lapses mid-project |
+
+## 19.1 Read-Only Fallback
+
+Existing projects survive subscription lapse. Student can view but not edit.
+
+**Q3. Subscription Gate**
+
+- **Invoked by:** Lifecycle services
+- **Produces:** Permission or denial. Read-only fallback on lapse.
+
+---
+
+# PART XX — CROSS-CUTTING SERVICES
+
+## 20.0 Notification Emitter
+
+**Q1. Notification Emitter**
+
+Emits all project-related notification events to Communication (007) for delivery.
+
+Events emitted:
+
+- `project.created`, `project.updated`, `project.completed`, `project.archived`, `project.reopened`
+- `team.member_added`, `team.member_removed`, `team.role_changed`
+- `milestone.created`, `milestone.completed`, `milestone.overdue`, `milestone.reviewed`
+- `submission.drafted`, `submission.marked`, `submission.locked`, `submission.resubmitted`
+- `evaluation.assigned`, `evaluation.completed`, `evaluation.appealed`, `evaluation.corrected`
+- `problem.submitted`, `problem.approved`, `problem.rejected`
+- `challenge.published`, `challenge.submission_received`, `challenge.award_issued`
+- `portfolio.item_added`, `portfolio.shared`
+- `publication.requested`, `publication.approved`, `publication.rejected`, `publication.unpublished`
+- `incubation.referred`, `incubation.milestone_updated`
+- `sponsorship.accepted`, `sponsorship.seating_convened`, `sponsorship.agreement_forwarded`, `sponsorship.witnessed`
+
+## 20.1 AI Allowance Check
+
+Already defined in Section 18.2.
+
+## 20.2 Subscription Gate
+
+Already defined in Section 19.1.
+
+## 20.3 Audit Logger
+
+**Q4. Audit Logger**
+
+- **Invoked by:** Every lifecycle, evaluation, and showcase service
+- **Produces:** Audit log entries to System Administration (014)
+
+## 20.4 Consent Service
+
+**Q5. Consent Service**
+
+- **Invoked by:** Publication request service
+- **Consumes:** Project ID, team member list
+- **Produces:** Consent records, publication blocked until all consents received
+
+---
+
+# PART XXI — COMPLETE SERVICE CATALOGUE
+
+| Group | Services | Delivery |
+|---|---|---|
+| A — Project Lifecycle | 7 | Full project state management |
+| B — Team | 5 | Team formation, roles, history |
+| C — Workspace | 5 | Discussions, files, tasks, announcements, progress |
+| D — Milestones | 4 | Milestone lifecycle and timeline |
+| E — Documentation | 5 | Structured and free-form documentation with versioning |
+| F — Submission | 5 | Draft → marked → locked → resubmission |
+| G — Evaluation | 5 | Evaluator assignment, scoring, appeals, records |
+| H — Portfolio | 5 | Curation, visibility, sharing, verification |
+| I — Innovation | 7 | Problem identification through solution linking |
+| J — Challenge | 8 | Creation through awards |
+| K — Testing | 3 | Plan, execute, document |
+| L — Expert Evaluation | 3 | Panel, review, aggregation |
+| M — Awards | 3 | Issuance, verification, history |
+| N — Incubation | 2 | Referral and milestones |
+| O — Showcase Prep | 5 | Publication request through unpublish |
+| P — AI | 7 | Idea, planning, review, code, tests, presentation, summary |
+| Q — Cross-Cutting | 5 | Notifications, AI gate, subscription gate, audit, consent |
+| **Total** | **79 services** | |
+
+---
+
+# PART XXII — STATE MACHINES
+
+## 22.1 Project
+
+```
+proposed → active → submitted → completed → archived
+                ↓
+            cancelled
+```
+
+## 22.2 Team Member
+
+```
+invited → active → removed | left
+```
+
+## 22.3 Team Formation
+
+```
+proposed → forming → complete → active → dissolved
+```
+
+## 22.4 Milestone
+
+```
+created → in_progress → completed → reviewed
+```
+
+## 22.5 Submission
+
+```
+draft → marked_for_evaluation → locked → resubmitted (optional)
+```
+
+## 22.6 Evaluation
+
+```
+assigned → in_progress → completed → appealed → corrected | confirmed
+```
+
+## 22.7 Problem
+
+```
+draft → pending_review → approved | rejected → under_solution → addressed
+```
+
+## 22.8 Challenge
+
+```
+draft → configured → published → active → evaluating → completed
+```
+
+## 22.9 Award
+
+```
+issued → verified | revoked
+```
+
+## 22.10 Portfolio Item
+
+```
+added → visible | private → shared
+```
+
+## 22.11 Publication Request
+
+```
+pending_review → approved | rejected → published → unpublished
+```
+
+## 22.12 Sponsorship
+
+```
+requested → accepted → notified → seating_convened
+    → agreement_forwarded → witnessed → active
+    → completed | terminated
+```
+
+---
+
+# PART XXIII — PERMISSIONS MATRIX
+
+| Action | Student | Team Member | Project Leader | Supervisor | Evaluator | Institution Admin | Platform Admin |
+|---|---|---|---|---|---|---|---|
+| Create project | ✅ | — | — | — | — | — | — |
+| Edit project metadata | ✅ (owner) | — | ✅ | ✅ | — | ✅ | ✅ |
+| Change visibility | ✅ (owner) | — | ✅ | ✅ | — | ✅ | ✅ |
+| Add team member | ✅ (owner) | — | ✅ | — | — | — | — |
+| Remove team member | ✅ (owner) | — | ✅ | ✅ | — | — | — |
+| Assign roles | ✅ (owner) | — | ✅ | — | — | — | — |
+| Create milestone | ✅ | ✅ | ✅ | ✅ | — | — | — |
+| Complete milestone | ✅ | ✅ | ✅ | — | — | — | — |
+| Review milestone | — | — | — | ✅ | ✅ | — | — |
+| Create submission | ✅ | ✅ | ✅ | — | — | — | — |
+| Mark submission | ✅ (owner) | — | ✅ | ✅ | — | — | — |
+| Lock submission | ✅ (owner) | — | ✅ | ✅ | — | — | — |
+| Assign evaluator | — | — | — | ✅ | — | ✅ | ✅ |
+| Submit evaluation | — | — | — | ✅ | ✅ | — | — |
+| Appeal evaluation | ✅ (owner) | ✅ | ✅ | — | — | — | — |
+| Curate portfolio | ✅ | — | — | — | — | — | — |
+| Request publication | ✅ (owner) | — | ✅ | — | — | — | — |
+| Approve publication | — | — | — | — | — | ✅ | ✅ |
+| Unpublish | ✅ (owner) | — | ✅ | — | — | ✅ | ✅ |
+| Create challenge | — | — | — | ✅ | — | ✅ | ✅ |
+| Submit to challenge | ✅ (owner) | — | ✅ | — | — | — | — |
+| Issue award | — | — | — | — | — | ✅ | ✅ |
+| Witness sponsorship | — | — | — | — | — | — | ✅ (Regional, Super) |
+
+---
+
+# PART XXIV — NOTIFICATION CATALOGUE
+
+| Event Key | Trigger | Recipients |
+|---|---|---|
+| `project.created` | Project created | Owner |
+| `project.updated` | Project metadata changed | Team |
+| `project.completed` | Project completed | Team, Supervisor |
+| `project.archived` | Project archived | Team |
+| `project.reopened` | Project reopened | Team |
+| `team.member_added` | Member joins | Team |
+| `team.member_removed` | Member removed | Team, removed member |
+| `team.role_changed` | Role assigned/changed | Team |
+| `milestone.created` | Milestone created | Responsible members |
+| `milestone.completed` | Milestone completed | Supervisor, Team |
+| `milestone.overdue` | Milestone past deadline | Responsible members, Supervisor |
+| `milestone.reviewed` | Milestone reviewed | Team |
+| `submission.drafted` | Draft submission created | Owner, Supervisor |
+| `submission.marked` | Submission marked for evaluation | Evaluator, Supervisor |
+| `submission.locked` | Submission locked | Team |
+| `submission.resubmitted` | Resubmission created | Evaluator, Supervisor |
+| `evaluation.assigned` | Evaluator assigned | Evaluator |
+| `evaluation.completed` | Evaluation submitted | Owner, Supervisor |
+| `evaluation.appealed` | Appeal submitted | Evaluator, Supervisor |
+| `evaluation.corrected` | Evaluation corrected | Owner, Team |
+| `problem.submitted` | Problem submitted | Reviewer |
+| `problem.approved` | Problem approved | Submitter |
+| `problem.rejected` | Problem rejected | Submitter |
+| `challenge.published` | Challenge published | Eligible students |
+| `challenge.submission_received` | Submission received | Organizer |
+| `challenge.award_issued` | Award issued | Winner, Team |
+| `portfolio.item_added` | Portfolio item added | Student |
+| `portfolio.shared` | Portfolio shared | Student, recipient |
+| `publication.requested` | Publication requested | Institution Admin |
+| `publication.approved` | Publication approved | Owner, Team |
+| `publication.rejected` | Publication rejected | Owner, Team |
+| `publication.unpublished` | Project unpublished | Team, external relationships |
+| `incubation.referred` | Project referred to incubator | Student |
+| `incubation.milestone_updated` | Incubation milestone updated | Student, Mentor |
+| `sponsorship.accepted` | Sponsorship accepted | Institution, Team |
+| `sponsorship.seating_convened` | Seating scheduled | Team, Institution, Sponsor |
+| `sponsorship.agreement_forwarded` | Letter of agreement forwarded | Regional Admin, Super Admin |
+| `sponsorship.witnessed` | Agreement witnessed | Team, Institution, Sponsor |
+
+---
+
+# PART XXV — DELIVERY BOUNDARIES
+
+## 25.1 What Projects & Innovation Delivers
+
+- Complete practical development environment
+- Team collaboration with accountability
+- Structured evaluation with individual contribution tracking
+- Portfolio and awards
+- Innovation challenge infrastructure
+- Showcase preparation for external audiences
+- Sponsorship governance with institutional witnessing
+
+## 25.2 What Projects & Innovation Does Not Deliver
+
+- Grading (Assessment's role)
+- Communication infrastructure (Communication's role)
+- Mentorship relationships (Mentorship's role)
+- External publication itself (PWA's role)
+- Financial transactions (Financial's role)
+- Subscription management (Financial's role)
+
+## 25.3 What Projects & Innovation Reads From
+
+- User identity (001)
+- Academic structure (002)
+- Group membership (003)
+- Unit membership (002, 004)
+- Assessment results for evaluation context (005)
+- Mentor relationships for supervisors (008)
+- Communication channels (007)
+- AI allowance service (010, 008)
+- Subscription state (012)
+
+## 25.4 What Projects & Innovation Writes To
+
+- Its own entities
+- Notification events (007)
+- AI allowance consumption (010, 008)
+- Audit records (014)
+- Showcase records for PWA consumption (013)
+
+---
+
+# PART XXVI — SUMMARY
+
+Module 006 — Projects & Innovation is the practical development environment of Smart Comrade. It comprises three interlocking parts:
+
+1. **Core Projects** — the day-to-day practical work environment
+2. **Innovation** — the structured problem-solving and challenge pipeline
+3. **Showcase Preparation** — the bridge from internal development to external visibility
+
+The module delivers **79 services** across 17 functional groups.
+
+Group projects are discovered along **ten dimensions**, appear in **fifteen discovery surfaces**, belong to **four primary groupings** (plus hybrid), and use **eight recruitment modes**.
+
+External engagement is **object-mediated, consent-driven, and relationship-scoped**. External users interact with pitch cards, not students. Every relationship is bounded, documented, and revocable.
+
+Sponsorship governance includes **institution notification, seating convening, letter of agreement forwarding, and witnessing** by Regional and Super Admin. The platform acts as a witness, not an approver, because it holds log files.
+
+Student ownership is the default. The platform does not claim ownership of student work.
+
+Individual accountability is built into group projects. Individual contribution is tracked through role history, task completion, and (optionally) peer ratings.
+
+AI assists but never grades, decides, or publishes. AI economy is shared with Productivity and Mentorship.
+
+Subscription gating applies to creation, updates, challenge participation, and publication requests. Existing projects survive subscription lapse with read-only fallback.
+
+The module is documented. It is ready for implementation.
+
+---
+
+**END OF MODULE 006 — PROJECTS & INNOVATION**
+
+**Document status:** Final
+**Document version:** 1.0
+**Generated:** 2026-09-27
+
+---
+
+# Implementation Report — 2026-09-29
+
+## What was built
+
+Module 006 is implemented end to end: the project lifecycle, teams and
+roles, the workspace, documentation and submissions, evaluation and
+portfolio, problem statements and innovation challenges, awards and
+verification, incubation, the showcase, sponsorships, and the AI layer.
+It ships as **113 endpoints** under the `Projects` tag, backed by **38
+tables** across two model modules.
+
+### Delivered surfaces
+
+- **Project lifecycle** — create, list, read, update, visibility, activate,
+  submit, complete, archive, reopen, cancel, and an auto-archive sweep, plus
+  a per-project context payload for the workspace header.
+- **Teams** — member listing, role assignment with history, invitations and
+  responses, join requests and decisions, member removal, team-status
+  updates, peer ratings, and a `forming | open | complete | under_staffed |
+  closed | dissolved` state machine that is recomputed from membership.
+- **Workspace** — discussions, project files with a scan-result callback,
+  tasks (create, read, update, list), announcements, progress updates, and
+  milestones with complete/review decisions.
+- **Documentation** — structured sections (`proposal | objectives |
+  requirements | design | methodology | testing | results | conclusions |
+  recommendations`) and technical sections (`architecture |
+  database_design | api_documentation | installation_instructions |
+  user_documentation`), version history, and per-version review.
+- **Submissions** — create, update, mark, lock, resubmit, and list, with a
+  lock that prevents late edits after marking.
+- **Evaluation** — evaluator assignment, submission of scores, contribution
+  scores per member, evaluation listing, appeals, and appeal decisions.
+- **Portfolio** — curation of completed work only, visibility, sharing and
+  unsharing, verification by a supervisor or administrator, public
+  verification by code, and deletion.
+- **Problems and challenges** — problem statements with validation,
+  claiming, linking to a project, and marking as addressed; innovation
+  challenges with publish, registration, teams, submissions, expert
+  solicitation and responses, review submission, and aggregation.
+- **Testing evidence** — test plans and test runs per project.
+- **Awards** — awards, public verification by code, listing, and revocation.
+- **Incubation** — referrals with milestone progression.
+- **Showcase and publication** — a pitch card, the public showcase feed,
+  publication requests with student consent, institution review and
+  publishing, and unpublishing.
+- **Sponsorships** — sponsorship records, acknowledgement, seating with a
+  seating outcome, the letter of agreement with forwarding and witnessing, a
+  sponsorship dashboard, and termination.
+- **AI layer** — idea generation, project plan, documentation review, code
+  guidance, test suggestions, presentation outline, and project summary — all
+  metered through the shared daily AI allowance with the allowance service
+  charging and expiring passes.
+
+## Files
+
+### Created — models
+
+- `app/models/project.py` (445 lines, 19 tables): `Project`, `ProjectMember`,
+  `ProjectRoleHistory`, `ProjectInvitation`, `ProjectJoinRequest`,
+  `ProjectMilestone`, `ProjectTask`, `ProjectProgressUpdate`,
+  `ProjectDocumentation`, `ProjectDocumentationVersion`, `ProjectFile`,
+  `ProjectSubmission`, `ProjectEvaluation`, `ProjectContributionScore`,
+  `ProjectPeerRating`, `PortfolioItem`, `ProjectDiscussion`,
+  `ProjectAnnouncement`, `ProjectConsent`.
+- `app/models/project_innovation.py` (374 lines, 19 tables):
+  `ProblemStatement`, `InnovationChallenge`, `ChallengeRegistration`,
+  `ChallengeTeam`, `ChallengeTeamMember`, `ChallengeSubmission`,
+  `ChallengeExpert`, `ChallengeExpertReview`, `ProjectTestPlan`,
+  `ProjectTestRun`, `ProjectAward`, `AwardVerificationRecord`,
+  `IncubationReferral`, `PitchCard`, `PublicationRequest`, `Sponsorship`,
+  `SponsorshipSeating`, `LetterOfAgreement`, `SponsorshipWitness`.
+
+### Created — services
+
+| File | Lines |
+| --- | --- |
+| `project_innovation_service.py` | 722 |
+| `project_showcase_service.py` | 687 |
+| `project_service.py` | 616 |
+| `project_workspace_service.py` | 556 |
+| `project_team_service.py` | 516 |
+| `project_submission_service.py` | 492 |
+| `ai_allowance_service.py` | 256 |
+| `project_notification_service.py` | 241 |
+| `project_ai_service.py` | 233 |
+| `project_portfolio_service.py` | 185 |
+| `access_gate_service.py` | 128 |
+
+### Created — schema and API
+
+`app/schemas/project.py` (435 lines) and `app/api/project.py` (1557 lines,
+113 routes). The router is mounted in `app/main.py`.
+
+## Enum vocabularies enforced
+
+Project roles (`leader | developer | researcher | designer | analyst |
+_documentation_lead | tester | presenter | other`), team statuses, structured
+and technical documentation sections, submission statuses, evaluation areas
+and outcomes, `portfolio_eligible`, and the visibility ladder
+(`private | shared | institution | public`).
+
+## Rules held
+
+- **A portfolio entry may only reference work that is finished.** Adding an
+  item for a project that is neither `completed` nor `portfolio_eligible` is
+  refused, and a stand-alone item can never be verified.
+- **Verification is a supervisor or administrator act.** The owner of the
+  item cannot verify their own work.
+- **Every write goes through the access gate.** `access_gate_service`
+  resolves the student's state (`full_access | read_only | blocked | none`)
+  from a live subscription; if a subscription lapses, reads survive and
+  writes stop with a clear reason.
+- **AI is metered, never free.** Each call consumes from the daily allowance
+  and the allowance is charged per tier; when no provider key is configured
+  the call fails with a business error (402/502/503), never a 500.
+- **No publication without consent.** A `PublicationRequest` cannot reach
+  publishing without student consent and institution review.
+
+## Bugs found and fixed during testing
+
+1. **`POST /portfolio/items/{item_id}/verify` returned 500.**
+   `project_portfolio_service.verify_item` imported the non-existent name
+   `ProjectAward` from `app.models.project` (the class lives in
+   `app.models.project_innovation`). The line was dead code and has been
+   removed; the endpoint now returns 200 for a supervisor or administrator
+   and 400/403 otherwise.
+2. `project_ai_service._guard` let `AIAllowanceError` escape the router's
+   error handler and surface as a 500. It is now re-raised as `ProjectError`
+   with the original status code, so an exhausted allowance is a clean 402.
+
+## Verification performed
+
+- `python -m compileall -q app` — clean.
+- The whole module is exercised by
+  `backend/scripts/modules_006_014_endpoint_test.py`, which drove this module
+  through create → team → workspace → documentation → submission →
+  evaluation → completion → portfolio → challenges → awards → incubation →
+  showcase → publication → sponsorship → every AI endpoint. The run finished
+  **617 / 617 passed** over all five modules, including a sweep of **every**
+  route in the five routers that fails on any 405, any 500 and any
+  router-level 404.
+- The 38 tables exist in PostgreSQL and the migration is applied
+  (`alembic_version = modules006_014`).
+
+## What a deployment must still do
+
+- Schedule `/projects/system/auto-archive`.
+- Provide a real object store for `ProjectFile` and a real scanner behind
+  `POST /project-files/{file_id}/scan-result`.
+- Configure an AI provider key with a funded quota; the metering is complete
+  and the failure path is clean, but generation needs a funded key.

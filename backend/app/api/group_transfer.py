@@ -122,7 +122,7 @@ def post_transfer_fee(
                 provider_name=provider,
                 reference=payload.payment_reference,
                 amount=transfer_fee_amount(
-                    getattr(transfer, "transfer_type", "ordinary"),
+                    getattr(transfer, "transfer_type", "ordinary"), db,
                 ),
             )
         result = record_fee(

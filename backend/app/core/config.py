@@ -190,6 +190,61 @@ class Settings(BaseSettings):
     # when a Super Admin initiates a period without specifying an end.
     REGISTRATION_VERIFICATION_DEFAULT_DAYS: int = 30
 
+    # ────────────────────────────────────────────────────────────
+    # Module 009 — Events: meeting provider integration
+    # ────────────────────────────────────────────────────────────
+    # Smart Comrade never hosts video. These credentials let the
+    # platform create meetings through Zoom / Google Meet and dispatch
+    # Jitsi rooms. Per-owner credentials live in
+    # meeting_provider_credentials and take precedence over these.
+    ZOOM_ACCOUNT_ID: str | None = None
+    ZOOM_CLIENT_ID: str | None = None
+    ZOOM_CLIENT_SECRET: str | None = None
+    ZOOM_WEBHOOK_SECRET: str | None = None
+
+    GOOGLE_MEET_CLIENT_EMAIL: str | None = None
+    GOOGLE_MEET_PRIVATE_KEY: str | None = None
+    GOOGLE_MEET_CALENDAR_ID: str = "primary"
+    GOOGLE_MEET_WEBHOOK_AUDIENCE: str | None = None
+
+    # Jitsi hosting must run on a cheap-egress provider (not AWS) for
+    # the KSh 25/30min pricing to be profitable.
+    JITSI_BASE_URL: str = "https://meet.jit.si"
+    JITSI_APP_ID: str | None = None
+    JITSI_APP_SECRET: str | None = None
+    JITSI_WEBHOOK_SECRET: str | None = None
+
+    # Events — scheduling defaults (informational; enforced in code)
+    EVENT_CLASS_LEAD_TIME_HOURS: int = 4
+    EVENT_CLASS_MIN_DURATION_MINUTES: int = 60
+    EVENT_CLASS_MAX_DURATION_MINUTES: int = 180
+    EVENT_FREE_LISTING_EXPIRY_DAYS: int = 30
+    EVENT_PAID_GRACE_PERIOD_DAYS: int = 14
+    EVENT_REMINDER_OFFSETS_HOURS: str = "24,1,0.25"
+
+    # ========================================================================
+    # Module 014 — System Administration extensions
+    # ========================================================================
+
+    # Envelope encryption. In production the master key comes from the KMS
+    # named here; the "local" provider derives a key from
+    # ENCRYPTION_MASTER_KEY so development works without an external KMS.
+    KMS_PROVIDER: str = "local"            # local | aws_kms | gcp_kms | azure_kv | vault
+    ENCRYPTION_MASTER_KEY: str | None = None
+    ENCRYPTION_ROTATION_DAYS: int = 90
+    ENCRYPTION_ROTATION_WARNING_DAYS: int = 30
+
+    # Idempotency
+    IDEMPOTENCY_TTL_HOURS: int = 24
+    IDEMPOTENCY_HEADER: str = "Idempotency-Key"
+
+    # Configuration review cadence
+    ADMIN_CONFIG_REVIEW_DAYS: int = 30
+    ADMIN_ENFORCE_KILL_SWITCHES: bool = True
+
+    # Rollout
+    ROLLOUT_DEFAULT_STATE: str = "general"
+
 
     class Config:
         env_file = ".env"
