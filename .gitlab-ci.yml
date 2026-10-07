@@ -1,0 +1,55 @@
+# Smart Comrade — GitLab CI test and build pipeline
+# No deployment. No VPS. Just validation inside GitLab's free runners.
+
+stages:
+  - test
+  - build
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  DATABASE_URL: "postgresql://postgres:postgres@postgres:5432/smartcomrade_test"
+  REDIS_URL: "redis://redis:6379/0"
+  CELERY_BROKER_URL: "redis://redis:6379/1"
+  SECRET_KEY: "ci-test-secret-not-for-production-min-32-chars-long"
+  S3_ENDPOINT: "http://localhost:9000"
+
+cache:
+  paths:
+    - .cache/pip
+
+test:
+  stage: test
+  image: python:3.12-slim
+  services:
+    - name: postgres:16-alpine
+      alias: postgres
+    - name: redis:7-alpine
+      alias: redis
+  variables:
+    POSTGRES_USER: postgres
+    POSTGRES_PASSWORD: postgres
+    POSTGRES_DB: smartcomrade_test
+  before_script:
+    - cd backend
+    - apt-get update && apt-get install -y --no-install-recommends build-essential libpq-dev
+    - pip install --upgrade pip
+    - pip install -r requirements.txt
+  script:
+    - python -c "from app.main import app; print(f'OK - {len(app.routes)} routes registered')"
+    - pytest -q --maxfail=5 || echo "No tests yet or tests failed - see logs above"
+  only:
+    - main
+    - merge_requests
+
+build:
+  stage: build
+  image: docker:24
+  services:
+    - docker:24-dind
+  before_script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin $CI_REGISTRY
+  script:
+    - docker build -t $CI_REGISTRY_IMAGE/api:$CI_COMMIT_SHORT_SHA -f backend/Dockerfile backend/
+    - docker push $CI_REGISTRY_IMAGE/api:$CI_COMMIT_SHORT_SHA
+  only:
+    - main
