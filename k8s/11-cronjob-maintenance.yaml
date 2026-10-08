@@ -1,0 +1,85 @@
+# =============================================================================
+# Smart Comrade — maintenance CronJob
+#
+# Runs the scheduler-facing endpoints (expiry sweeps, reminder dispatch,
+# AI-allowance cleanup) from inside the cluster. Each entry in the run list is
+# a POST to the API's own Service, driven by
+# backend/scripts/run_maintenance_jobs.py, which is baked into the image.
+#
+# The script exits non-zero if any job fails or if /health is not 200, so a
+# broken run is visible in `kubectl get jobs` / `kubectl get events`.
+#
+# Cadence: every 15 minutes, with a concurrency policy that never overlaps
+# runs and a short history so completed pods are reaped automatically.
+# =============================================================================
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: smart-comrade-maintenance
+  namespace: smart-comrade
+  labels:
+    app.kubernetes.io/name: smart-comrade-maintenance
+    app.kubernetes.io/part-of: smart-comrade
+    app.kubernetes.io/component: scheduler
+spec:
+  schedule: "*/15 * * * *"
+  timeZone: "Africa/Nairobi"
+  concurrencyPolicy: Forbid
+  suspend: false
+  startingDeadlineSeconds: 120
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 600
+      ttlSecondsAfterFinished: 3600
+      template:
+        metadata:
+          labels:
+            app.kubernetes.io/name: smart-comrade-maintenance
+            app.kubernetes.io/part-of: smart-comrade
+        spec:
+          restartPolicy: OnFailure
+          serviceAccountName: smart-comrade-api
+          automountServiceAccountToken: false
+          imagePullSecrets:
+            - name: gitlab-registry-secret
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1001
+            runAsGroup: 1001
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+            - name: maintenance
+              image: registry.gitlab.com/nou254/smart_comrade/api:latest
+              imagePullPolicy: IfNotPresent
+              command: ["python", "/app/scripts/run_maintenance_jobs.py"]
+              args: ["--json"]
+              env:
+                - name: MAINTENANCE_BASE_URL
+                  valueFrom:
+                    configMapKeyRef:
+                      name: smart-comrade-config
+                      key: MAINTENANCE_BASE_URL
+                - name: MAINTENANCE_TIMEOUT
+                  value: "60"
+              resources:
+                requests:
+                  cpu: "50m"
+                  memory: "128Mi"
+                limits:
+                  cpu: "250m"
+                  memory: "256Mi"
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: ["ALL"]
+              volumeMounts:
+                - name: tmp
+                  mountPath: /tmp
+          volumes:
+            - name: tmp
+              emptyDir: {}

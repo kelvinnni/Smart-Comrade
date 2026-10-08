@@ -1,0 +1,55 @@
+# =============================================================================
+# Smart Comrade — HorizontalPodAutoscaler
+#
+# Requires metrics-server in the cluster (`kubectl top pods` must work).
+# The API is CPU-light and latency-sensitive during registration windows and
+# election/nomination deadlines, so CPU is the primary signal and memory acts
+# as a guard against slow leaks in a long-lived pod.
+# =============================================================================
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: smart-comrade-api
+  namespace: smart-comrade
+  labels:
+    app.kubernetes.io/name: smart-comrade-api
+    app.kubernetes.io/part-of: smart-comrade
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: smart-comrade-api
+  minReplicas: 3
+  maxReplicas: 12
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70
+    - type: Resource
+      resource:
+        name: memory
+        target:
+          type: Utilization
+          averageUtilization: 80
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 0
+      policies:
+        - type: Percent
+          value: 100
+          periodSeconds: 60
+        - type: Pods
+          value: 4
+          periodSeconds: 60
+      selectPolicy: Max
+    scaleDown:
+      # Scale in slowly: a burst of registrations should not be followed by a
+      # rapid scale-in that leaves the cluster cold for the next burst.
+      stabilizationWindowSeconds: 300
+      policies:
+        - type: Percent
+          value: 50
+          periodSeconds: 60

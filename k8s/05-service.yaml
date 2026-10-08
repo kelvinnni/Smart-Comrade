@@ -1,0 +1,44 @@
+# =============================================================================
+# Smart Comrade — Services
+# =============================================================================
+apiVersion: v1
+kind: Service
+metadata:
+  name: smart-comrade-api-service
+  namespace: smart-comrade
+  labels:
+    app: smart-comrade-api
+    app.kubernetes.io/name: smart-comrade-api
+    app.kubernetes.io/part-of: smart-comrade
+spec:
+  type: ClusterIP
+  selector:
+    app: smart-comrade-api
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      protocol: TCP
+---
+# Headless service used by cluster-internal callers (migration Job, CronJobs,
+# observability probes). Nothing external routes to it; NetworkPolicy permits
+# ingress on :8000 only from this namespace and from the ingress namespace.
+apiVersion: v1
+kind: Service
+metadata:
+  name: smart-comrade-api-internal
+  namespace: smart-comrade
+  labels:
+    app: smart-comrade-api
+    app.kubernetes.io/name: smart-comrade-api
+    app.kubernetes.io/part-of: smart-comrade
+spec:
+  type: ClusterIP
+  clusterIP: None
+  selector:
+    app: smart-comrade-api
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http
+      protocol: TCP

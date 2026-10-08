@@ -1,0 +1,17 @@
+# =============================================================================
+# Smart Comrade — namespace
+# =============================================================================
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: smart-comrade
+  labels:
+    app.kubernetes.io/name: smart-comrade
+    app.kubernetes.io/part-of: smart-comrade
+    # Pod Security Admission: the workloads here run as a non-root user with a
+    # read-only root filesystem, dropped capabilities and the RuntimeDefault
+    # seccomp profile, which satisfies the "restricted" profile.
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/enforce-version: latest
+    pod-security.kubernetes.io/audit: restricted
+    pod-security.kubernetes.io/warn: restricted

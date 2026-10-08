@@ -220,3 +220,5 @@ build/
 # ─────────────────────────────────────────────────────────────
 ocr_temp/
 *.tesseract_output
+# Local evidence artefacts captured for the infrastructure report
+.evidence/

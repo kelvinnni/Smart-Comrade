@@ -1,0 +1,34 @@
+# =============================================================================
+# Smart Comrade — kustomize entrypoint (optional)
+#
+#   kubectl apply -k k8s/            # or: kustomize build k8s/ | kubectl apply -f -
+#
+# Deliberately excluded:
+#   03-secret.example.yaml   — placeholder credentials; create the real Secret
+#                              with `kubectl create secret` from CI variables.
+#   10-migrate-job.yaml      — a Job is immutable; the deploy pipeline deletes
+#                              and re-applies it once per release.
+# =============================================================================
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: smart-comrade
+
+resources:
+  - 00-namespace.yaml
+  - 01-serviceaccount.yaml
+  - 02-configmap.yaml
+  - 04-deployment.yaml
+  - 05-service.yaml
+  - 06-ingress.yaml
+  - 07-hpa.yaml
+  - 08-pdb.yaml
+  - 09-networkpolicy.yaml
+  - 11-cronjob-maintenance.yaml
+
+images:
+  - name: registry.gitlab.com/nou254/smart_comrade/api
+    newTag: latest
+
+commonLabels:
+  app.kubernetes.io/managed-by: kustomize

@@ -1,0 +1,19 @@
+# =============================================================================
+# Smart Comrade — PodDisruptionBudget
+#
+# Guarantees that voluntary disruptions (node drains, cluster upgrades) never
+# take the API below two healthy replicas.
+# =============================================================================
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: smart-comrade-api
+  namespace: smart-comrade
+  labels:
+    app.kubernetes.io/name: smart-comrade-api
+    app.kubernetes.io/part-of: smart-comrade
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels:
+      app: smart-comrade-api
