@@ -1155,13 +1155,22 @@ def create_student_enrollment(db: Session, data, user_id: str | None = None) -> 
                 raise AcademicError(f"{label} not found.", 404)
 
     course = db.query(Course).filter(Course.id == data.course_id).first()
+    if not course:
+        raise AcademicError("Course not found.", 404)
+
     school = db.query(School).filter(School.id == course.school_id).first()
+    if not school:
+        raise AcademicError("School not found.", 404)
+
     if school.institution_id != data.institution_id:
         raise AcademicError(
             "Course does not belong to the specified institution.", 409
         )
 
     semester = db.query(Semester).filter(Semester.id == data.semester_id).first()
+    if not semester:
+        raise AcademicError("Semester not found.", 404)
+
     if semester.academic_year_id != data.academic_year_id:
         raise AcademicError(
             "Semester does not belong to the specified academic year.", 409
@@ -1198,7 +1207,7 @@ def create_student_enrollment(db: Session, data, user_id: str | None = None) -> 
             db,
             user_id=enroll.user_id,
             institution_id=enroll.institution_id,
-            school_id=db.query(Course).filter(Course.id == enroll.course_id).first().school_id,
+            school_id=course.school_id,
             course_id=enroll.course_id,
             year_level=1,  # will refine later when we have the student's year
             academic_year_id=enroll.academic_year_id,

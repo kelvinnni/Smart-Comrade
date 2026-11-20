@@ -10,6 +10,7 @@ from datetime import datetime, timedelta, timezone
 
 from sqlalchemy.orm import Session
 
+from app.core.config import settings
 from app.core.notifications import send_sms, send_email
 from app.core.security import (
     generate_totp_secret, build_totp_uri, qr_code_data_uri,
@@ -110,7 +111,8 @@ def enable_sms_2fa(db: Session, user: User) -> dict:
 # ============================================================================
 
 def _issue_challenge(db: Session, user: User, method: str,
-                     ip: str | None = None, ua: str | None = None) -> None:
+                     ip: str | None = None, ua: str | None = None) -> str:
+    """Create a challenge, deliver it, and return the plaintext code."""
     destination = user.email if method == "email" else (user.phone or "")
     if not destination:
         raise TwoFactorError(f"No {method} destination on file.", 400)
@@ -167,18 +169,29 @@ def _issue_challenge(db: Session, user: User, method: str,
     else:
         send_sms(destination,
                  f"Your Smart Comrade login code is {otp}. Expires in {CHALLENGE_EXPIRY_MINUTES} min.")
+    return otp
 
 
 def issue_login_challenge(db: Session, user: User,
-                          ip: str | None = None, ua: str | None = None) -> None:
+                          ip: str | None = None, ua: str | None = None) -> str | None:
+    """
+    Deliver a fresh login challenge.
+
+    Returns the plaintext code so the caller can echo it back to the client
+    in development. Returns None when nothing was issued — either 2FA is off,
+    the method is TOTP, or the resend window is still open (in which case the
+    previously delivered code remains valid).
+    """
     if not user.two_factor_enabled:
-        return
+        return None
     method = user.two_factor_method or "totp"
-    if method in ("email", "sms"):
-        try:
-            _issue_challenge(db, user, method, ip=ip, ua=ua)
-        except TwoFactorError as e:
-            logger.warning(f"Could not issue 2FA challenge: {e.message}")
+    if method not in ("email", "sms"):
+        return None
+    try:
+        return _issue_challenge(db, user, method, ip=ip, ua=ua)
+    except TwoFactorError as e:
+        logger.warning(f"Could not issue 2FA challenge: {e.message}")
+        return None
 
 
 def resend_login_challenge(db: Session, user: User,
@@ -188,8 +201,11 @@ def resend_login_challenge(db: Session, user: User,
     method = user.two_factor_method or "totp"
     if method not in ("email", "sms"):
         raise TwoFactorError("This 2FA method does not support resend.", 400)
-    _issue_challenge(db, user, method, ip=ip, ua=ua)
-    return {"message": f"New {method} code sent.", "method": method}
+    otp = _issue_challenge(db, user, method, ip=ip, ua=ua)
+    result = {"message": f"New {method} code sent.", "method": method}
+    if settings.expose_dev_otp:
+        result["dev_otp"] = otp
+    return result
 
 
 def _verify_challenge(db: Session, user: User, code: str, method: str) -> bool:

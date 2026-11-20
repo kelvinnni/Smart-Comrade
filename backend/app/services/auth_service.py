@@ -10,6 +10,7 @@ Phone requirements:
   - elevated students (alumni, pre-assessed mentors): phone optional (inherited)
 """
 from datetime import datetime, timezone, timedelta
+from typing import Any
 from sqlalchemy.orm import Session
 
 from app.core.security import (
@@ -35,7 +36,7 @@ from app.services.system_config_service import is_admin_2fa_required
 from app.services.hub_router import resolve_hub
 from app.services.environment_service import analyze as analyze_env
 from app.services import security_alert_service
-from app.models.role import Role, UserRole
+from app.models.role import UserRole
 
 
 class AuthError(Exception):
@@ -46,8 +47,11 @@ class AuthError(Exception):
 
 
 class TwoFactorRequired(Exception):
-    def __init__(self, temp_token: str):
+    def __init__(self, temp_token: str, dev_otp: str | None = None):
         self.temp_token = temp_token
+        # Only populated in non-production environments so the login screen
+        # can show the code without an inbox round-trip.
+        self.dev_otp = dev_otp
         self.message = "2FA required"
         super().__init__(self.message)
 
@@ -134,18 +138,22 @@ def _check_uniqueness(db: Session, email: str, phone: str | None) -> None:
 
 def _stage_registration(
     db: Session, *,
-    first_name, last_name, email, phone, password,
-    user_type,
-    external_subtype=None,
-    institution_id=None,
-    institutional_email=None,
-    department=None,
-    title=None,
-    domain_verified=False,
-    tos_version=None,
-    privacy_version=None,
-    extra: dict | None = None,
-) -> dict:
+    first_name: str,
+    last_name: str,
+    email: str,
+    phone: str | None,
+    password: str,
+    user_type: str,
+    external_subtype: str | None = None,
+    institution_id: str | None = None,
+    institutional_email: str | None = None,
+    department: str | None = None,
+    title: str | None = None,
+    domain_verified: bool = False,
+    tos_version: str | None = None,
+    privacy_version: str | None = None,
+    extra: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     """
     Stage a pending registration in cache.
     Returns a dict suitable for LoginResponse.user.
@@ -197,11 +205,17 @@ def _stage_registration(
 
 
 def _stage_external(
-    db: Session, *, subtype: str,
-    first_name, last_name, email, phone, password,
-    tos_version, privacy_version,
-    extra: dict | None = None,
-) -> dict:
+    db: Session, *, 
+    subtype: str,
+    first_name: str,
+    last_name: str,
+    email: str,
+    phone: str | None,
+    password: str,
+    tos_version: str | None,
+    privacy_version: str | None,
+    extra: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     return _stage_registration(
         db,
         first_name=first_name, last_name=last_name,
@@ -216,7 +230,7 @@ def _stage_external(
 # REGISTRATION — Core types (all return pending dict)
 # ============================================================================
 
-def register_student(db: Session, data: StudentRegister) -> dict:
+def register_student(db: Session, data: StudentRegister) -> dict[str, Any]:
     _require_tos_privacy(data.tos_accepted, data.privacy_accepted)
     inst = db.query(Institution).filter(Institution.id == data.institution_id).first()
     if not inst:
@@ -231,7 +245,7 @@ def register_student(db: Session, data: StudentRegister) -> dict:
     )
 
 
-def register_lecturer(db: Session, data: LecturerRegister) -> dict:
+def register_lecturer(db: Session, data: LecturerRegister) -> dict[str, Any]:
     """Lecturer registration — first affiliation + referee stored in cache."""
     _require_tos_privacy(data.tos_accepted, data.privacy_accepted)
 
@@ -265,7 +279,7 @@ def register_lecturer(db: Session, data: LecturerRegister) -> dict:
     )
 
 
-def register_external(db: Session, data: ExternalRegister) -> dict:
+def register_external(db: Session, data: ExternalRegister) -> dict[str, Any]:
     _require_tos_privacy(data.tos_accepted, data.privacy_accepted)
     valid_subtypes = {"investor", "mentor", "organization", "alumni", "specialist"}
     if data.external_subtype not in valid_subtypes:
@@ -288,7 +302,7 @@ def register_external(db: Session, data: ExternalRegister) -> dict:
 # REGISTRATION — External subtypes
 # ============================================================================
 
-def register_investor(db: Session, data: InvestorRegister) -> dict:
+def register_investor(db: Session, data: InvestorRegister) -> dict[str, Any]:
     _require_tos_privacy(data.tos_accepted, data.privacy_accepted)
     return _stage_external(
         db, subtype="investor",
@@ -303,7 +317,7 @@ def register_investor(db: Session, data: InvestorRegister) -> dict:
     )
 
 
-def register_organization(db: Session, data: OrganizationRegister) -> dict:
+def register_organization(db: Session, data: OrganizationRegister) -> dict[str, Any]:
     _require_tos_privacy(data.tos_accepted, data.privacy_accepted)
 
     org_name = data.organization_name.strip()
@@ -329,7 +343,7 @@ def register_organization(db: Session, data: OrganizationRegister) -> dict:
     )
 
 
-def register_alumni(db: Session, data: AlumniRegister) -> dict:
+def register_alumni(db: Session, data: AlumniRegister) -> dict[str, Any]:
     """Alumni registration — phone optional (elevated-student exception)."""
     _require_tos_privacy(data.tos_accepted, data.privacy_accepted)
     return _stage_external(
@@ -346,7 +360,7 @@ def register_alumni(db: Session, data: AlumniRegister) -> dict:
     )
 
 
-def register_mentor(db: Session, data: MentorRegister) -> dict:
+def register_mentor(db: Session, data: MentorRegister) -> dict[str, Any]:
     _require_tos_privacy(data.tos_accepted, data.privacy_accepted)
     if len(data.areas_of_expertise) < 1:
         raise AuthError("At least one area of expertise is required.", 400)
@@ -371,7 +385,7 @@ def register_mentor(db: Session, data: MentorRegister) -> dict:
     )
 
 
-def register_specialist(db: Session, data: SpecialistRegister) -> dict:
+def register_specialist(db: Session, data: SpecialistRegister) -> dict[str, Any]:
     _require_tos_privacy(data.tos_accepted, data.privacy_accepted)
     return _stage_external(
         db, subtype="specialist",
@@ -394,8 +408,8 @@ def login_user(
     *,
     ip: str | None = None,
     user_agent: str | None = None,
-    request=None,
-) -> tuple[User, str, dict]:
+    request: Any = None,
+) -> tuple[User, str, dict[str, Any]]:
     user = db.query(User).filter(User.email == data.email.lower().strip()).first()
     if not user:
         pending = registration_cache.get_pending(str(data.email))
@@ -494,7 +508,7 @@ def login_user(
 
     if user.two_factor_enabled:
         from app.services.two_factor_service import issue_login_challenge
-        issue_login_challenge(db, user, ip=ip, ua=user_agent)
+        dev_otp = issue_login_challenge(db, user, ip=ip, ua=user_agent)
         temp = create_2fa_pending_token(user.id)
         log_auth_event(
             db, "login_password_ok_2fa_pending",
@@ -502,7 +516,7 @@ def login_user(
             ip_address=ip, user_agent=user_agent,
             event_data={"method": user.two_factor_method or "totp"},
         )
-        raise TwoFactorRequired(temp)
+        raise TwoFactorRequired(temp, dev_otp=dev_otp)
 
     expiry = ADMIN_SESSION_MINUTES if admin else USER_SESSION_MINUTES
     token, _ = create_session(
@@ -522,7 +536,7 @@ def login_user(
     security_alert_service.remember_device(db, user, user_agent)
 
     hub_target = resolve_hub(db, user.id, user.user_type)
-    extras = {
+    extras: dict[str, Any] = {
         "redirect_to": hub_target.redirect_to,
         "hub": hub_target.hub,
     }
@@ -571,9 +585,15 @@ def approve_user(
         user.approved_by = approver_id
         user.approved_at = now
         user.rejection_reason = None
+        
+        # Update pending roles to active and record who granted them
         db.query(UserRole).filter(
             UserRole.user_id == user.id, UserRole.status == "pending",
-        ).update({"status": "active"})
+        ).update({
+            "status": "active", 
+            "granted_by": approver_id, 
+            "granted_at": now
+        })
 
         profile = db.query(ExternalProfile).filter(
             ExternalProfile.user_id == user.id,
@@ -606,6 +626,15 @@ def approve_user(
         user.rejected_by = approver_id
         user.rejected_at = now
         user.rejection_reason = reason or "Rejected by administrator"
+
+        # Revoke pending roles and record who revoked them
+        db.query(UserRole).filter(
+            UserRole.user_id == user.id, UserRole.status == "pending",
+        ).update({
+            "status": "revoked", 
+            "revoked_by": approver_id, 
+            "revoked_at": now
+        })
 
         profile = db.query(ExternalProfile).filter(
             ExternalProfile.user_id == user.id,

@@ -72,6 +72,11 @@ class Settings(BaseSettings):
     TRUST_PROXY_HEADERS: bool = False
 
     # ─────────────────────────────────────────────────────────────────
+    # CORS (the admin + external PWAs live on their own subdomains)
+    # ─────────────────────────────────────────────────────────────────
+    CORS_ORIGINS: str = "http://localhost:5173,http://localhost:5174"
+
+    # ─────────────────────────────────────────────────────────────────
     # CAPTCHA
     # ─────────────────────────────────────────────────────────────────
     CAPTCHA_PROVIDER: str = "none"        # none | hcaptcha | recaptcha | turnstile
@@ -154,6 +159,16 @@ class Settings(BaseSettings):
     # automatically elevates them to Super Admin, provided they have
     # not been elevated before. Once elevated, the flag is sticky.
     BOOTSTRAP_ADMIN_EMAILS: str = ""
+
+    @property
+    def expose_dev_otp(self) -> bool:
+        """True when OTP codes may be echoed back in API responses.
+
+        Strictly a development affordance: the code is also emailed, but
+        surfacing it keeps local login flows testable without an inbox.
+        Never true in production.
+        """
+        return self.DEBUG and self.ENVIRONMENT != "production"
 
     @property
     def bootstrap_admin_email_list(self) -> list[str]:

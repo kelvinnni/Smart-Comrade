@@ -76,6 +76,15 @@ echo "chrome : $CHROME"
 echo "source : $URL"
 echo "target : $DST"
 
+# Remove any previous output first. Without this the poll loop below sees the
+# stale PDF already sitting at the target path, reads it as stable and >10 KB,
+# kills Chrome and reports success — silently shipping the old document.
+rm -f "$DST" || exit 1
+if [ -e "$DST" ]; then
+    echo "could not remove the previous output: $DST" >&2
+    exit 1
+fi
+
 # --print-to-pdf with headless=new prints as soon as the (static) page is
 # loaded; --virtual-time-budget is intentionally NOT used — on this page it
 # makes the network service crash-loop and the PDF never appears.

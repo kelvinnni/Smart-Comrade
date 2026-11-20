@@ -17,7 +17,7 @@ from datetime import datetime, timezone
 
 from sqlalchemy.orm import Session
 
-from app.models.role import UserRole, Role
+from app.models.role import UserRole
 from app.models.academic import (
     Institution, School, Course, Unit, County,
     AcademicYear, Semester, StudentEnrollment, UnitMembership,

@@ -17,7 +17,8 @@ class AuthAuditLog(Base, UUIDMixin, TimestampMixin):
     # Nullable because failed logins may not resolve to a user
     user_id: Mapped[str | None] = mapped_column(
         String(36), ForeignKey("users.id", ondelete="SET NULL"),
-        nullable=True, index=True,
+        nullable=True, index=True
+        ,
     )
     email: Mapped[str | None] = mapped_column(String(255), nullable=True, index=True)
 

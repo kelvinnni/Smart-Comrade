@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 from app.api.deps import (
     get_current_user, require_permission, bearer_scheme,
 )
+from app.core.config import settings
 from app.core.rate_limit import rate_limit
 from app.db.session import get_db
 from app.models.user import User
@@ -274,9 +275,12 @@ def login(payload: UserLogin, request: Request, db: Session = Depends(get_db)):
             content={"requires_admin_2fa_setup": True, "setup_token": e.setup_token},
         )
     except TwoFactorRequired as e:
+        content: dict = {"requires_2fa": True, "temp_token": e.temp_token}
+        if settings.expose_dev_otp and e.dev_otp:
+            content["dev_otp"] = e.dev_otp
         return JSONResponse(
             status_code=status.HTTP_202_ACCEPTED,
-            content={"requires_2fa": True, "temp_token": e.temp_token},
+            content=content,
         )
     except AuthError as e:
         raise HTTPException(status_code=e.status_code, detail=e.message)
