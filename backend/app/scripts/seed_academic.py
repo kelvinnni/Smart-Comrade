@@ -136,6 +136,7 @@ def seed_demo(db) -> None:
             school_id=school.id,
             name="Bachelor of Science in Information Communication Technology",
             code="BSC-ICT",
+            study_level="bachelors",
             duration_years=4,
         )
         db.add(course); db.flush()

@@ -15,7 +15,8 @@ from datetime import datetime, timedelta, timezone
 
 from sqlalchemy.orm import Session
 
-from app.models.academic import Institution, School, Course, Unit
+from app.models.academic import Institution, School, Course, Unit, County, Region
+from app.models.role import Role, UserRole
 from app.models.platform_admin import (
     CONFIG_REVIEW_DAYS, KILL_SWITCH_SCOPES, ROLLOUT_SCOPES, ROLLOUT_STATES,
     KillSwitch, RolloutChangeLog, RolloutConfig,
@@ -380,14 +381,83 @@ def active_switches(db: Session) -> list[dict]:
 
 
 def region_rollout_view(db: Session, *, user_id: str) -> dict:
-    """Regional Admins may read the rollout state for their region only."""
-    if not (_roles(db, user_id) & {"regional_admin", "county_admin",
-                                   "institution_admin", "super_admin"}):
+    """Return rollout status and active controls within the actor's jurisdiction."""
+    role_codes = _roles(db, user_id)
+    if "super_admin" in role_codes:
+        return {
+            "effective": resolve_for_user(db, user_id),
+            "kill_switches": active_switches(db),
+            "can_change": True,
+            "jurisdiction": {"scope_type": "global", "scope_id": None},
+        }
+
+    permitted = role_codes & {"regional_admin", "county_admin", "institution_admin"}
+    if not permitted:
         raise RolloutError("Administrative access required.", 403)
+    now = _now()
+    assignments = (
+        db.query(UserRole)
+        .join(Role, UserRole.role_id == Role.id)
+        .filter(UserRole.user_id == user_id, UserRole.status == "active",
+                Role.code.in_(permitted))
+        .all()
+    )
+    assignments = [a for a in assignments if a.end_date is None or a.end_date > now]
+    assignment = next((a for code in ("regional_admin", "county_admin", "institution_admin")
+                       for a in assignments if a.role and a.role.code == code
+                       and a.jurisdiction_id), None)
+    if not assignment:
+        raise RolloutError("An assigned administrative jurisdiction is required.", 403)
+
+    scope_type = assignment.jurisdiction_type
+    scope_id = assignment.jurisdiction_id
+    scope_ids = {scope_type: {scope_id}}
+    user_scope = {f"{scope_type}_id": scope_id}
+    label = None
+    if scope_type == "region":
+        region = db.query(Region).filter(Region.id == scope_id).first()
+        if not region:
+            raise RolloutError("Assigned region was not found.", 403)
+        label = region.name
+        county_ids = [c.id for c in db.query(County.id).filter(County.region_id == scope_id).all()]
+        scope_ids["county"] = set(county_ids)
+    elif scope_type == "county":
+        county = db.query(County).filter(County.id == scope_id).first()
+        if not county:
+            raise RolloutError("Assigned county was not found.", 403)
+        label = county.name
+        user_scope["county_id"] = scope_id
+        if county.region_id:
+            user_scope["region_id"] = county.region_id
+    elif scope_type == "institution":
+        institution = db.query(Institution).filter(Institution.id == scope_id).first()
+        if not institution:
+            raise RolloutError("Assigned institution was not found.", 403)
+        label = institution.name
+        user_scope["institution_id"] = scope_id
+        if institution.county_id:
+            user_scope["county_id"] = institution.county_id
+            county = db.query(County).filter(County.id == institution.county_id).first()
+            if county and county.region_id:
+                user_scope["region_id"] = county.region_id
+    else:
+        raise RolloutError("Unsupported administrative jurisdiction.", 403)
+
+    rows = db.query(KillSwitch).filter(KillSwitch.is_active.is_(True)).all()
+    visible_switches = [
+        {"id": r.id, "target_type": r.target_type, "target_id": r.target_id,
+         "scope_type": r.scope_type, "scope_id": r.scope_id, "severity": r.severity,
+         "reason": r.reason, "activated_at": r.activated_at,
+         "activated_by": r.activated_by}
+        for r in rows
+        if r.scope_type in (None, "global")
+        or (r.scope_type in scope_ids and r.scope_id in scope_ids[r.scope_type])
+    ]
     return {
-        "effective": resolve_for_user(db, user_id),
-        "kill_switches": active_switches(db),
-        "can_change": "super_admin" in _roles(db, user_id),
+        "effective": resolve_effective(db, user_scope=user_scope),
+        "kill_switches": visible_switches,
+        "can_change": False,
+        "jurisdiction": {"scope_type": scope_type, "scope_id": scope_id, "name": label},
     }
 
 

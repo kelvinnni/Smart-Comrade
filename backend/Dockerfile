@@ -22,7 +22,7 @@
 FROM python:3.12-slim AS builder
 
 ENV PIP_DISABLE_PIP_VERSION_CHECK=1 \
-    PIP_NO_CACHE_DIR=1 \
+    PIP_CACHE_DIR=/root/.cache/pip \
     PYTHONDONTWRITEBYTECODE=1
 
 WORKDIR /build
@@ -36,7 +36,8 @@ RUN apt-get update \
 COPY requirements.txt ./
 
 # A virtualenv keeps the dependency tree in one predictable, copyable path.
-RUN python -m venv /opt/venv \
+RUN --mount=type=cache,target=/root/.cache/pip \
+    python -m venv /opt/venv \
  && /opt/venv/bin/python -m pip install --upgrade pip setuptools wheel \
  && /opt/venv/bin/pip install -r requirements.txt
 

@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  /* Smart Comrade PWA stays teal in every environment. */
+  --color-brand-teal: #0F766E;
+  --color-brand-teal-dark: #115E59;
+  --color-brand-accent: #2DD4BF;
+
+  /* UI colors */
+  --color-background: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #475569;
+  --color-border: #CBD5E1;
+
+  /* Status colors */
+  --color-success: #059669;
+  --color-warning: #D97706;
+  --color-error: #DC2626;
+  --chart-grid: #E2E8F0;
+  --chart-axis: #64748B;
+  --chart-primary: #0F766E;
+  --chart-secondary: #2563EB;
+  --chart-tertiary: #DC2626;
+  --chart-surface: #FFFFFF;
+
+  /* Typography */
+  --font-serif: 'Times New Roman', Times, serif;
+  --font-heading: 'Bell MT', 'Times New Roman', serif;
+}
+
+@layer base {
+  [data-theme="dark"] {
+    --color-brand-teal: #2DD4BF;
+    --color-brand-teal-dark: #0B3B38;
+    --color-brand-accent: #5EEAD4;
+    --color-background: #071312;
+    --color-surface: #0F1F1D;
+    --color-text-primary: #ECFDF5;
+    --color-text-secondary: #94A3B8;
+    --color-border: #1F3B37;
+    --chart-grid: #1F3B37;
+    --chart-axis: #94A3B8;
+    --chart-primary: #2DD4BF;
+    --chart-secondary: #60A5FA;
+    --chart-tertiary: #F87171;
+    --chart-surface: #0F1F1D;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-text-primary font-serif antialiased;
+    margin: 0;
+    letter-spacing: 0.012em;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer base {
+  /*
+   * Smart Comrade is list-first. There is no grid layout in the markup; these
+   * rules only flatten the remaining bordered panels into editorial sections.
+   */
+  main .rounded-xl.border,
+  main .rounded-2xl.border {
+    border-radius: 0;
+    border-left-width: 0;
+    border-right-width: 0;
+    border-bottom-width: 0;
+    box-shadow: none;
+  }
+
+  main .rounded-xl.border > *:first-child,
+  main .rounded-2xl.border > *:first-child {
+    padding-top: 0.25rem;
+  }
+}
+
+@layer utilities {
+  .sc-no-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .sc-no-grid > * + * {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .sc-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .sc-bottom-nav {
+    display: flex;
+    border-top: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .sc-list-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.95rem 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .sc-list-row:last-child {
+    border-bottom: 0;
+  }
+
+  .sc-section-rule {
+    border-top: 1px solid var(--color-border);
+    padding-top: 1.25rem;
+  }
+
+  .sc-eyebrow {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+  }
+}

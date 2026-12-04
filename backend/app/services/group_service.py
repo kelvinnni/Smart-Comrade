@@ -535,3 +535,32 @@ def list_timetables(db: Session, group_id: str) -> list[GroupTimetable]:
         .order_by(GroupTimetable.created_at.desc())
         .all()
     )
+
+
+def list_timetable_entries(
+    db: Session, timetable_id: str, viewer_id: str,
+) -> list[GroupTimetableEntry]:
+    """Entries of one timetable, readable by active group members."""
+    t = db.query(GroupTimetable).filter(GroupTimetable.id == timetable_id).first()
+    if not t:
+        raise GroupError("Timetable not found.", 404)
+    member = (
+        db.query(GroupMembership)
+        .filter(
+            GroupMembership.group_id == t.group_id,
+            GroupMembership.user_id == viewer_id,
+            GroupMembership.status == "active",
+        )
+        .first()
+    )
+    if not member:
+        raise GroupError("You are not an active member of this group.", 403)
+    return (
+        db.query(GroupTimetableEntry)
+        .filter(GroupTimetableEntry.timetable_id == timetable_id)
+        .order_by(
+            GroupTimetableEntry.day_of_week,
+            GroupTimetableEntry.start_time,
+        )
+        .all()
+    )

@@ -1,0 +1,954 @@
+<mxfile host="app.diagrams.net" agent="ChatGPT" pages="10">
+  <diagram name="01 - Full ERD" id="0">
+    <mxGraphModel dx="717" dy="403" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="e_users" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;USERS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK user_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;email VARCHAR(255) UNIQUE&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;phone VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;password_hash TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;first_name VARCHAR(100)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;last_name VARCHAR(100)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;email_verified_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;created_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;updated_at TIMESTAMP&lt;/div&gt;" vertex="1">
+          <mxGeometry height="214" width="250" x="30" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e_counties" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;COUNTIES&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK county_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;name VARCHAR(120) UNIQUE&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;code VARCHAR(20) UNIQUE&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="106" width="250" x="330" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e_regions" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;REGIONS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK region_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;name VARCHAR(120) UNIQUE&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="88" width="250" x="630" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e_institutions" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;INSTITUTIONS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK institution_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK county_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK region_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK parent_institution_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;name VARCHAR(255)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;institution_type VARCHAR(50)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;campus_type VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;location TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;verified_at TIMESTAMP&lt;/div&gt;" vertex="1">
+          <mxGeometry height="214" width="250" x="930" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e_schools" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;SCHOOLS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK school_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK institution_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;name VARCHAR(255)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;description TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="124" width="250" x="1230" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e_courses" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;COURSES&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK course_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK school_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;code VARCHAR(50)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;name VARCHAR(255)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;level VARCHAR(50)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;duration_years SMALLINT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;UNIQUE(school_id,code)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="178" width="250" x="30" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="e_academic_years" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;ACADEMIC_YEARS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK academic_year_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK institution_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;label VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;start_date DATE&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;end_date DATE&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="142" width="250" x="330" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="e_semesters" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;SEMESTERS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK semester_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK academic_year_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;number SMALLINT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;start_date DATE&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;end_date DATE&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;UNIQUE(academic_year_id,number)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="250" x="630" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="e_units" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;UNITS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK unit_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK course_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;code VARCHAR(50)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;name VARCHAR(255)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;credit_units DECIMAL(5,2)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;UNIQUE(course_id,code)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="250" x="930" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="e_unit_offerings" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;UNIT_OFFERINGS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK offering_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK unit_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK semester_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;year_of_study SMALLINT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;lecturer_name VARCHAR(255)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;UNIQUE(unit_id,semester_id,year_of_study)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="250" x="1230" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="e_student_profiles" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;STUDENT_PROFILES&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK user_id UUID/FK&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK institution_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK school_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK course_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;admission_no VARCHAR(100)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;year_of_study SMALLINT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;current_status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;joined_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;last_active_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;UNIQUE(institution_id,admission_no)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="214" width="250" x="30" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="e_student_enrollments" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;STUDENT_ENROLLMENTS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK enrollment_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK course_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK academic_year_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK semester_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;year_of_study SMALLINT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;started_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;ended_at TIMESTAMP&lt;/div&gt;" vertex="1">
+          <mxGeometry height="196" width="250" x="330" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="e_groups" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;GROUPS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK group_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK creator_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK institution_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK school_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK course_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK semester_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK unit_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;name VARCHAR(255)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;description TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;group_type VARCHAR(40)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;trial_ends_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;created_at TIMESTAMP&lt;/div&gt;" vertex="1">
+          <mxGeometry height="268" width="250" x="630" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="e_group_members" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;GROUP_MEMBERS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK group_member_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK group_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;membership_status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;joined_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;left_at TIMESTAMP NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;last_active_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;UNIQUE(group_id,user_id)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="178" width="250" x="930" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="e_group_unit_reps" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;GROUP_UNIT_REPS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK group_unit_rep_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK group_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK unit_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;term_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;UNIQUE(group_id,unit_id,term_id)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="250" x="1230" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="e_roles" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;ROLES&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK role_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;name VARCHAR(80) UNIQUE&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;scope_level VARCHAR(40)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;description TEXT&lt;/div&gt;" vertex="1">
+          <mxGeometry height="106" width="250" x="30" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="e_permissions" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;PERMISSIONS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK permission_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;code VARCHAR(150) UNIQUE&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;description TEXT&lt;/div&gt;" vertex="1">
+          <mxGeometry height="88" width="250" x="330" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="e_role_permissions" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;ROLE_PERMISSIONS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK role_permission_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK role_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK permission_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;UNIQUE(role_id,permission_id)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="106" width="250" x="630" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="e_administrative_assignments" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;ADMINISTRATIVE_ASSIGNMENTS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK assignment_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK role_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK institution_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK school_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK county_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK region_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK group_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK term_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;appointed_or_elected_at TIMESTAMP&lt;/div&gt;" vertex="1">
+          <mxGeometry height="232" width="250" x="930" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="e_leadership_terms" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;LEADERSHIP_TERMS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK term_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK position_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;start_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;end_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;vacancy_reason VARCHAR(100) NULL&lt;/div&gt;" vertex="1">
+          <mxGeometry height="142" width="250" x="1230" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="e_leadership_positions" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;LEADERSHIP_POSITIONS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK position_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;name VARCHAR(100)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;level VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;requires_assistant BOOLEAN&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;election_required BOOLEAN&lt;/div&gt;" vertex="1">
+          <mxGeometry height="124" width="250" x="30" y="950" as="geometry" />
+        </mxCell>
+        <mxCell id="e_elections" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;ELECTIONS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK election_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK position_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;scope_type VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK group_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK school_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK institution_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK county_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;nomination_open_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;nomination_close_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;manifesto_close_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;voting_open_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;voting_close_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;rules_snapshot JSONB&lt;/div&gt;" vertex="1">
+          <mxGeometry height="286" width="250" x="330" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="e_election_candidates" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;ELECTION_CANDIDATES&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK candidate_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK election_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;manifesto TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;nomination_payment_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;verified_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;UNIQUE(election_id,user_id)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="178" width="250" x="630" y="950" as="geometry" />
+        </mxCell>
+        <mxCell id="e_election_eligible_voters" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;ELECTION_ELIGIBLE_VOTERS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK eligibility_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK election_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;eligibility_snapshot JSONB&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;eligible BOOLEAN&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;snapshot_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;ballot_cast_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;UNIQUE(election_id,user_id)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="178" width="250" x="930" y="950" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ballots" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;BALLOTS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK ballot_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK election_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;blind_ballot_token_hash CHAR(64) UNIQUE&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;cast_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;locked_at TIMESTAMP&lt;/div&gt;" vertex="1">
+          <mxGeometry height="124" width="250" x="1230" y="950" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ballot_choices" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;BALLOT_CHOICES&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK choice_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK ballot_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK position_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK candidate_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;UNIQUE(ballot_id,position_id)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="124" width="250" x="30" y="1180" as="geometry" />
+        </mxCell>
+        <mxCell id="e_election_results" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;ELECTION_RESULTS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK result_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK election_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK candidate_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;vote_count BIGINT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;rank INT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;is_winner BOOLEAN&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;calculated_at TIMESTAMP&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="250" x="330" y="1180" as="geometry" />
+        </mxCell>
+        <mxCell id="e_impeachment_cases" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;IMPEACHMENT_CASES&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK case_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK position_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK accused_user_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK complainant_user_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;scope_type VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;opened_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;verdict_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;voting_open_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;voting_close_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;allegations TEXT&lt;/div&gt;" vertex="1">
+          <mxGeometry height="232" width="250" x="630" y="1180" as="geometry" />
+        </mxCell>
+        <mxCell id="e_impeachment_committees" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;IMPEACHMENT_COMMITTEES&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK committee_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK case_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;formed_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;finding TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;recommendation VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;submitted_at TIMESTAMP&lt;/div&gt;" vertex="1">
+          <mxGeometry height="142" width="250" x="930" y="1180" as="geometry" />
+        </mxCell>
+        <mxCell id="e_committee_members" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;COMMITTEE_MEMBERS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK committee_member_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK committee_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;role VARCHAR(50)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;joined_at TIMESTAMP&lt;/div&gt;" vertex="1">
+          <mxGeometry height="124" width="250" x="1230" y="1180" as="geometry" />
+        </mxCell>
+        <mxCell id="e_impeachment_votes" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;IMPEACHMENT_VOTES&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK vote_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK case_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK voter_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;vote VARCHAR(20)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;cast_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;UNIQUE(case_id,voter_id)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="142" width="250" x="30" y="1410" as="geometry" />
+        </mxCell>
+        <mxCell id="e_resignations" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;RESIGNATIONS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK resignation_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK assignment_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;reason TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;submitted_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;effective_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="250" x="330" y="1410" as="geometry" />
+        </mxCell>
+        <mxCell id="e_vacancies" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;VACANCIES&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK vacancy_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK position_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK term_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK previous_assignment_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;acting_user_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;reason VARCHAR(100)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;opened_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;closed_at TIMESTAMP NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="196" width="250" x="630" y="1410" as="geometry" />
+        </mxCell>
+        <mxCell id="jIqnAM5uJGGaFk-A5ZGh-1" edge="1" parent="1" source="e_subscriptions" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=0;exitDx=0;exitDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1117.1666666666667" y="1400" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_subscriptions" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;SUBSCRIPTIONS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK subscription_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK group_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;plan_code VARCHAR(50)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;starts_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;ends_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;auto_renew BOOLEAN&lt;/div&gt;" vertex="1">
+          <mxGeometry height="178" width="250" x="930" y="1410" as="geometry" />
+        </mxCell>
+        <mxCell id="e_payments" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;PAYMENTS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK payment_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK subscription_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;amount DECIMAL(12,2)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;currency CHAR(3)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;purpose VARCHAR(50)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;provider VARCHAR(50)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;provider_reference VARCHAR(150) UNIQUE&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;paid_at TIMESTAMP&lt;/div&gt;" vertex="1">
+          <mxGeometry height="214" width="250" x="1230" y="1410" as="geometry" />
+        </mxCell>
+        <mxCell id="e_refunds" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;REFUNDS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK refund_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK payment_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;amount DECIMAL(12,2)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;reason TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;provider_reference VARCHAR(150)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;created_at TIMESTAMP&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="250" x="30" y="1640" as="geometry" />
+        </mxCell>
+        <mxCell id="e_events" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;EVENTS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK event_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK creator_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;scope_type VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK group_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK school_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK institution_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK county_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK region_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;title VARCHAR(255)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;description TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;starts_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;ends_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;visibility VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="286" width="250" x="330" y="1640" as="geometry" />
+        </mxCell>
+        <mxCell id="e_event_approvals" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;EVENT_APPROVALS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK approval_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK event_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK reviewer_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;decision VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;reason TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;decided_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;UNIQUE(event_id,reviewer_id)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="250" x="630" y="1640" as="geometry" />
+        </mxCell>
+        <mxCell id="e_event_publications" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;EVENT_PUBLICATIONS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK publication_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK event_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;publication_scope VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;fee_payment_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;published_at TIMESTAMP&lt;/div&gt;" vertex="1">
+          <mxGeometry height="142" width="250" x="930" y="1640" as="geometry" />
+        </mxCell>
+        <mxCell id="e_messages" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;MESSAGES&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK message_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK sender_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;conversation_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;body TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;message_type VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;created_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;deleted_at TIMESTAMP NULL&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="250" x="1230" y="1640" as="geometry" />
+        </mxCell>
+        <mxCell id="e_conversations" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;CONVERSATIONS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK conversation_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;conversation_type VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK group_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK event_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;created_at TIMESTAMP&lt;/div&gt;" vertex="1">
+          <mxGeometry height="124" width="250" x="30" y="1870" as="geometry" />
+        </mxCell>
+        <mxCell id="e_conversation_members" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;CONVERSATION_MEMBERS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK conversation_member_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK conversation_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;joined_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;left_at TIMESTAMP NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;UNIQUE(conversation_id,user_id)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="142" width="250" x="330" y="1870" as="geometry" />
+        </mxCell>
+        <mxCell id="e_notifications" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;NOTIFICATIONS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK notification_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;type VARCHAR(50)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;priority VARCHAR(20)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;title VARCHAR(255)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;body TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;read_at TIMESTAMP NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;created_at TIMESTAMP&lt;/div&gt;" vertex="1">
+          <mxGeometry height="178" width="250" x="630" y="1870" as="geometry" />
+        </mxCell>
+        <mxCell id="e_learning_materials" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;LEARNING_MATERIALS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK material_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK unit_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK group_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK uploader_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;title VARCHAR(255)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;description TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;storage_key TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;visibility VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;created_at TIMESTAMP&lt;/div&gt;" vertex="1">
+          <mxGeometry height="214" width="250" x="930" y="1870" as="geometry" />
+        </mxCell>
+        <mxCell id="e_timetables" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;TIMETABLES&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK timetable_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK institution_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK course_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK unit_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK semester_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;source_type VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;published_at TIMESTAMP&lt;/div&gt;" vertex="1">
+          <mxGeometry height="178" width="250" x="1230" y="1870" as="geometry" />
+        </mxCell>
+        <mxCell id="e_timetable_entries" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;TIMETABLE_ENTRIES&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK entry_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK timetable_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK unit_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;day_of_week SMALLINT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;start_time TIME&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;end_time TIME&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;location TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;online_url TEXT NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;responsible_rep_id UUID NULL&lt;/div&gt;" vertex="1">
+          <mxGeometry height="196" width="250" x="30" y="2100" as="geometry" />
+        </mxCell>
+        <mxCell id="e_assessments" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;ASSESSMENTS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK assessment_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK unit_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK creator_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;assessment_type VARCHAR(40)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;title VARCHAR(255)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;instructions TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;duration_minutes INT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;max_score DECIMAL(8,2)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;starts_at TIMESTAMP NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;ends_at TIMESTAMP NULL&lt;/div&gt;" vertex="1">
+          <mxGeometry height="232" width="250" x="330" y="2100" as="geometry" />
+        </mxCell>
+        <mxCell id="e_assessment_questions" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;ASSESSMENT_QUESTIONS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK question_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK assessment_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;question_no INT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;prompt TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;max_score DECIMAL(8,2)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;character_limit INT NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;question_type VARCHAR(40)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;UNIQUE(assessment_id,question_no)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="178" width="250" x="630" y="2100" as="geometry" />
+        </mxCell>
+        <mxCell id="e_assessment_attempts" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;ASSESSMENT_ATTEMPTS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK attempt_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK assessment_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;started_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;submitted_at TIMESTAMP NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;score DECIMAL(8,2) NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;UNIQUE(assessment_id,user_id)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="178" width="250" x="930" y="2100" as="geometry" />
+        </mxCell>
+        <mxCell id="e_assessment_answers" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;ASSESSMENT_ANSWERS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK answer_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK attempt_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK question_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;answer_text TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;submitted_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;score DECIMAL(8,2) NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;feedback TEXT NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;UNIQUE(attempt_id,question_id)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="178" width="250" x="1230" y="2100" as="geometry" />
+        </mxCell>
+        <mxCell id="e_projects" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;PROJECTS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK project_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK creator_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK group_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK institution_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;title VARCHAR(255)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;description TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;project_type VARCHAR(50)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;visibility VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;created_at TIMESTAMP&lt;/div&gt;" vertex="1">
+          <mxGeometry height="214" width="250" x="30" y="2330" as="geometry" />
+        </mxCell>
+        <mxCell id="e_project_members" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;PROJECT_MEMBERS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK project_member_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK project_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;contribution_role VARCHAR(100)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;joined_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;UNIQUE(project_id,user_id)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="142" width="250" x="330" y="2330" as="geometry" />
+        </mxCell>
+        <mxCell id="e_project_submissions" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;PROJECT_SUBMISSIONS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK submission_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK project_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;version_no INT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;storage_key TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;documentation_key TEXT NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;submitted_by UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;submitted_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;UNIQUE(project_id,version_no)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="196" width="250" x="630" y="2330" as="geometry" />
+        </mxCell>
+        <mxCell id="e_project_reviews" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;PROJECT_REVIEWS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK review_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK submission_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK reviewer_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;score DECIMAL(8,2) NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;feedback TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;decision VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;reviewed_at TIMESTAMP&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="250" x="930" y="2330" as="geometry" />
+        </mxCell>
+        <mxCell id="e_portfolios" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;PORTFOLIOS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK portfolio_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID UNIQUE&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;headline VARCHAR(255)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;bio TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;visibility VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;updated_at TIMESTAMP&lt;/div&gt;" vertex="1">
+          <mxGeometry height="142" width="250" x="1230" y="2330" as="geometry" />
+        </mxCell>
+        <mxCell id="e_portfolio_items" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;PORTFOLIO_ITEMS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK item_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK portfolio_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK project_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;title VARCHAR(255)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;description TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;verified BOOLEAN&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;visibility VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;created_at TIMESTAMP&lt;/div&gt;" vertex="1">
+          <mxGeometry height="178" width="250" x="30" y="2560" as="geometry" />
+        </mxCell>
+        <mxCell id="e_organizations" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;ORGANIZATIONS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK organization_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;name VARCHAR(255)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;organization_type VARCHAR(50)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;email VARCHAR(255)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;phone VARCHAR(50)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;verification_status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;created_at TIMESTAMP&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="250" x="330" y="2560" as="geometry" />
+        </mxCell>
+        <mxCell id="e_organization_users" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;ORGANIZATION_USERS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK organization_user_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK organization_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;role VARCHAR(80)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;UNIQUE(organization_id,user_id)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="142" width="250" x="630" y="2560" as="geometry" />
+        </mxCell>
+        <mxCell id="e_opportunities" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;OPPORTUNITIES&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK opportunity_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK organization_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;title VARCHAR(255)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;description TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;opportunity_type VARCHAR(50)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;deadline TIMESTAMP NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;created_at TIMESTAMP&lt;/div&gt;" vertex="1">
+          <mxGeometry height="178" width="250" x="930" y="2560" as="geometry" />
+        </mxCell>
+        <mxCell id="e_opportunity_applications" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;OPPORTUNITY_APPLICATIONS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK application_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK opportunity_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;portfolio_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;applied_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;UNIQUE(opportunity_id,user_id)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="250" x="1230" y="2560" as="geometry" />
+        </mxCell>
+        <mxCell id="e_audit_logs" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;AUDIT_LOGS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK audit_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK actor_user_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;action VARCHAR(100)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;entity_type VARCHAR(80)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;entity_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;jurisdiction JSONB NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;previous_state JSONB NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;new_state JSONB NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;reason TEXT NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;ip_hash CHAR(64) NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;request_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;created_at TIMESTAMP&lt;/div&gt;" vertex="1">
+          <mxGeometry height="250" width="250" x="30" y="2763" as="geometry" />
+        </mxCell>
+        <mxCell id="e_security_events" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;SECURITY_EVENTS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK security_event_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;event_type VARCHAR(80)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;severity VARCHAR(20)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;ip_hash CHAR(64) NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;device_fingerprint_hash CHAR(64) NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;metadata JSONB&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;occurred_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;resolved_at TIMESTAMP NULL&lt;/div&gt;" vertex="1">
+          <mxGeometry height="196" width="250" x="330" y="2790" as="geometry" />
+        </mxCell>
+        <mxCell id="e_login_sessions" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;LOGIN_SESSIONS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK session_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;refresh_token_hash CHAR(64)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;device_hash CHAR(64)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;ip_hash CHAR(64)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;created_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;expires_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;revoked_at TIMESTAMP NULL&lt;/div&gt;" vertex="1">
+          <mxGeometry height="178" width="250" x="630" y="2790" as="geometry" />
+        </mxCell>
+        <mxCell id="e_mfa_methods" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;MFA_METHODS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK mfa_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;method_type VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;secret_ciphertext TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;enabled BOOLEAN&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;verified_at TIMESTAMP&lt;/div&gt;" vertex="1">
+          <mxGeometry height="142" width="250" x="930" y="2790" as="geometry" />
+        </mxCell>
+        <mxCell id="e_api_keys" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;API_KEYS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK api_key_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK organization_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;key_hash CHAR(64) UNIQUE&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;scope JSONB&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;expires_at TIMESTAMP NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;revoked_at TIMESTAMP NULL&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="250" x="1230" y="2790" as="geometry" />
+        </mxCell>
+        <mxCell id="e_consents" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;CONSENTS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK consent_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;policy_version VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;consent_type VARCHAR(50)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;consented_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;withdrawn_at TIMESTAMP NULL&lt;/div&gt;" vertex="1">
+          <mxGeometry height="142" width="250" x="30" y="3020" as="geometry" />
+        </mxCell>
+        <mxCell id="e_admin_approvals" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;ADMIN_APPROVALS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK approval_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK requester_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK reviewer_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;entity_type VARCHAR(80)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;entity_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;decision VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;reason TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;created_at TIMESTAMP&lt;/div&gt;" vertex="1">
+          <mxGeometry height="178" width="250" x="330" y="3020" as="geometry" />
+        </mxCell>
+        <mxCell id="e_data_access_grants" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;DATA_ACCESS_GRANTS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK grant_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;resource_type VARCHAR(80)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;resource_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;permission_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;expires_at TIMESTAMP NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;created_at TIMESTAMP&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="250" x="630" y="3020" as="geometry" />
+        </mxCell>
+        <mxCell id="r0" edge="1" parent="1" source="e_regions" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_counties" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r1" edge="1" parent="1" source="e_counties" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_institutions" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r2" edge="1" parent="1" source="e_institutions" style="edgeStyle=loopEdgeStyle;html=1;strokeColor=#555555;endArrow=ERmany;" target="e_institutions" value="parent/branch 1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r3" edge="1" parent="1" source="e_institutions" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_schools" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r4" edge="1" parent="1" source="e_schools" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_courses" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r5" edge="1" parent="1" source="e_institutions" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_academic_years" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r6" edge="1" parent="1" source="e_academic_years" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_semesters" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r7" edge="1" parent="1" source="e_courses" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_units" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r8" edge="1" parent="1" source="e_units" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_unit_offerings" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r9" edge="1" parent="1" source="e_semesters" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_unit_offerings" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r10" edge="1" parent="1" source="e_users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_student_profiles" value="1:0..1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r11" edge="1" parent="1" source="e_institutions" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_student_profiles" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r12" edge="1" parent="1" source="e_schools" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_student_profiles" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r13" edge="1" parent="1" source="e_courses" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_student_profiles" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r14" edge="1" parent="1" source="e_users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_student_enrollments" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r15" edge="1" parent="1" source="e_courses" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_student_enrollments" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r16" edge="1" parent="1" source="e_semesters" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_student_enrollments" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r17" edge="1" parent="1" source="e_users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_groups" value="creator 1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r18" edge="1" parent="1" source="e_groups" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_group_members" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r19" edge="1" parent="1" source="e_users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_group_members" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r20" edge="1" parent="1" source="e_groups" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_group_unit_reps" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r21" edge="1" parent="1" source="e_units" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_group_unit_reps" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r22" edge="1" parent="1" source="e_users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_group_unit_reps" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r23" edge="1" parent="1" source="e_roles" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_role_permissions" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r24" edge="1" parent="1" source="e_permissions" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_role_permissions" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r25" edge="1" parent="1" source="e_users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_administrative_assignments" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r26" edge="1" parent="1" source="e_roles" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_administrative_assignments" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r27" edge="1" parent="1" source="e_leadership_positions" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_leadership_terms" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r28" edge="1" parent="1" source="e_leadership_terms" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_administrative_assignments" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r29" edge="1" parent="1" source="e_leadership_positions" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_elections" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r30" edge="1" parent="1" source="e_elections" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_election_candidates" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r31" edge="1" parent="1" source="e_users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_election_candidates" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r32" edge="1" parent="1" source="e_elections" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_election_eligible_voters" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r33" edge="1" parent="1" source="e_users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_election_eligible_voters" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r34" edge="1" parent="1" source="e_elections" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_ballots" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r35" edge="1" parent="1" source="e_ballots" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_ballot_choices" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r36" edge="1" parent="1" source="e_election_results" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_election_candidates" value="N:1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r37" edge="1" parent="1" source="e_elections" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_election_results" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r38" edge="1" parent="1" source="e_leadership_positions" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_impeachment_cases" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r39" edge="1" parent="1" source="e_users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_impeachment_cases" value="accused 1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r40" edge="1" parent="1" source="e_impeachment_cases" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_impeachment_committees" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r41" edge="1" parent="1" source="e_impeachment_committees" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_committee_members" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r42" edge="1" parent="1" source="e_users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_committee_members" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r43" edge="1" parent="1" source="e_impeachment_cases" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_impeachment_votes" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r44" edge="1" parent="1" source="e_users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_impeachment_votes" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r45" edge="1" parent="1" source="e_administrative_assignments" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_resignations" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r46" edge="1" parent="1" source="e_leadership_positions" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_vacancies" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r47" edge="1" parent="1" source="e_leadership_terms" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_vacancies" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r48" edge="1" parent="1" source="e_users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_vacancies" value="acting 1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r49" edge="1" parent="1" source="e_users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_subscriptions" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r50" edge="1" parent="1" source="e_groups" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_subscriptions" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r51" edge="1" parent="1" source="e_subscriptions" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_payments" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r52" edge="1" parent="1" source="e_users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_payments" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r53" edge="1" parent="1" source="e_payments" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_refunds" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r54" edge="1" parent="1" source="e_users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_events" value="creator 1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r55" edge="1" parent="1" source="e_events" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_event_approvals" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r56" edge="1" parent="1" source="e_events" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_event_publications" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r57" edge="1" parent="1" source="e_conversations" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_messages" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r58" edge="1" parent="1" source="e_conversations" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_conversation_members" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r59" edge="1" parent="1" source="e_users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_conversation_members" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r60" edge="1" parent="1" source="e_users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_messages" value="sender 1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r61" edge="1" parent="1" source="e_users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_notifications" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r62" edge="1" parent="1" source="e_units" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_learning_materials" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r63" edge="1" parent="1" source="e_groups" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_learning_materials" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r64" edge="1" parent="1" source="e_users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_learning_materials" value="uploader 1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r65" edge="1" parent="1" source="e_timetables" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_timetable_entries" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r66" edge="1" parent="1" source="e_units" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_timetable_entries" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r67" edge="1" parent="1" source="e_units" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_assessments" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r68" edge="1" parent="1" source="e_assessments" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_assessment_questions" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r69" edge="1" parent="1" source="e_assessments" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_assessment_attempts" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r70" edge="1" parent="1" source="e_users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_assessment_attempts" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r71" edge="1" parent="1" source="e_assessment_attempts" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_assessment_answers" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r72" edge="1" parent="1" source="e_assessment_questions" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_assessment_answers" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r73" edge="1" parent="1" source="e_users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_projects" value="creator 1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r74" edge="1" parent="1" source="e_groups" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_projects" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r75" edge="1" parent="1" source="e_projects" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_project_members" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r76" edge="1" parent="1" source="e_users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_project_members" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r77" edge="1" parent="1" source="e_projects" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_project_submissions" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r78" edge="1" parent="1" source="e_project_submissions" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_project_reviews" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r79" edge="1" parent="1" source="e_users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_project_reviews" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r80" edge="1" parent="1" source="e_users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_portfolios" value="1:1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r81" edge="1" parent="1" source="e_portfolios" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_portfolio_items" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r82" edge="1" parent="1" source="e_projects" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_portfolio_items" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r83" edge="1" parent="1" source="e_organizations" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_organization_users" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r84" edge="1" parent="1" source="e_users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_organization_users" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r85" edge="1" parent="1" source="e_organizations" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_opportunities" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r86" edge="1" parent="1" source="e_opportunities" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_opportunity_applications" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r87" edge="1" parent="1" source="e_users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_opportunity_applications" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r88" edge="1" parent="1" source="e_users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_audit_logs" value="actor 1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r89" edge="1" parent="1" source="e_users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_security_events" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r90" edge="1" parent="1" source="e_users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_login_sessions" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r91" edge="1" parent="1" source="e_users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_mfa_methods" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r92" edge="1" parent="1" source="e_users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_api_keys" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r93" edge="1" parent="1" source="e_users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_consents" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r94" edge="1" parent="1" source="e_users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_admin_approvals" value="requester/reviewer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r95" edge="1" parent="1" source="e_permissions" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_data_access_grants" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r96" edge="1" parent="1" source="e_users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" target="e_data_access_grants" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="CORE IDENTITY &amp;amp; ACADEMICS" id="1">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="e_users" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;USERS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK user_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;email VARCHAR(255) UNIQUE&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;phone VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;password_hash TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;first_name VARCHAR(100)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;last_name VARCHAR(100)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;email_verified_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;created_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;updated_at TIMESTAMP&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="30" width="250" height="214" as="geometry" />
+        </mxCell>
+        <mxCell id="e_regions" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;REGIONS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK region_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;name VARCHAR(120) UNIQUE&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="330" y="30" width="250" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="e_counties" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;COUNTIES&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK county_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;name VARCHAR(120) UNIQUE&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;code VARCHAR(20) UNIQUE&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="630" y="30" width="250" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="e_institutions" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;INSTITUTIONS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK institution_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK county_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK region_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK parent_institution_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;name VARCHAR(255)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;institution_type VARCHAR(50)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;campus_type VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;location TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;verified_at TIMESTAMP&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="930" y="30" width="250" height="214" as="geometry" />
+        </mxCell>
+        <mxCell id="e_schools" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;SCHOOLS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK school_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK institution_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;name VARCHAR(255)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;description TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="30" width="250" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="e_courses" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;COURSES&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK course_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK school_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;code VARCHAR(50)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;name VARCHAR(255)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;level VARCHAR(50)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;duration_years SMALLINT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;UNIQUE(school_id,code)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="260" width="250" height="178" as="geometry" />
+        </mxCell>
+        <mxCell id="e_academic_years" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;ACADEMIC_YEARS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK academic_year_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK institution_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;label VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;start_date DATE&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;end_date DATE&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="330" y="260" width="250" height="142" as="geometry" />
+        </mxCell>
+        <mxCell id="e_semesters" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;SEMESTERS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK semester_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK academic_year_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;number SMALLINT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;start_date DATE&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;end_date DATE&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;UNIQUE(academic_year_id,number)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="630" y="260" width="250" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="e_units" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;UNITS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK unit_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK course_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;code VARCHAR(50)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;name VARCHAR(255)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;credit_units DECIMAL(5,2)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;UNIQUE(course_id,code)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="930" y="260" width="250" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="e_unit_offerings" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;UNIT_OFFERINGS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK offering_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK unit_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK semester_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;year_of_study SMALLINT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;lecturer_name VARCHAR(255)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;UNIQUE(unit_id,semester_id,year_of_study)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="260" width="250" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="e_student_profiles" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;STUDENT_PROFILES&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK user_id UUID/FK&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK institution_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK school_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK course_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;admission_no VARCHAR(100)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;year_of_study SMALLINT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;current_status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;joined_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;last_active_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;UNIQUE(institution_id,admission_no)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="490" width="250" height="214" as="geometry" />
+        </mxCell>
+        <mxCell id="e_student_enrollments" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;STUDENT_ENROLLMENTS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK enrollment_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK course_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK academic_year_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK semester_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;year_of_study SMALLINT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;started_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;ended_at TIMESTAMP&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="330" y="490" width="250" height="196" as="geometry" />
+        </mxCell>
+        <mxCell id="r0" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_regions" target="e_counties">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r1" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_counties" target="e_institutions">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r2" value="parent/branch 1:N" style="edgeStyle=loopEdgeStyle;html=1;strokeColor=#555555;endArrow=ERmany;" edge="1" parent="1" source="e_institutions" target="e_institutions">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r3" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_institutions" target="e_schools">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r4" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_schools" target="e_courses">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r5" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_institutions" target="e_academic_years">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r6" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_academic_years" target="e_semesters">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r7" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_courses" target="e_units">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r8" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_units" target="e_unit_offerings">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r9" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_semesters" target="e_unit_offerings">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r10" value="1:0..1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_users" target="e_student_profiles">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r11" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_institutions" target="e_student_profiles">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r12" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_schools" target="e_student_profiles">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r13" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_courses" target="e_student_profiles">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r14" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_users" target="e_student_enrollments">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r15" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_courses" target="e_student_enrollments">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r16" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_semesters" target="e_student_enrollments">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="GROUPS &amp;amp; GOVERNANCE" id="2">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="e_groups" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;GROUPS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK group_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK creator_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK institution_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK school_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK course_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK semester_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK unit_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;name VARCHAR(255)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;description TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;group_type VARCHAR(40)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;trial_ends_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;created_at TIMESTAMP&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="30" width="250" height="268" as="geometry" />
+        </mxCell>
+        <mxCell id="e_group_members" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;GROUP_MEMBERS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK group_member_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK group_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;membership_status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;joined_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;left_at TIMESTAMP NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;last_active_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;UNIQUE(group_id,user_id)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="330" y="30" width="250" height="178" as="geometry" />
+        </mxCell>
+        <mxCell id="e_group_unit_reps" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;GROUP_UNIT_REPS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK group_unit_rep_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK group_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK unit_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;term_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;UNIQUE(group_id,unit_id,term_id)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="630" y="30" width="250" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="e_roles" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;ROLES&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK role_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;name VARCHAR(80) UNIQUE&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;scope_level VARCHAR(40)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;description TEXT&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="930" y="30" width="250" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="e_permissions" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;PERMISSIONS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK permission_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;code VARCHAR(150) UNIQUE&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;description TEXT&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="30" width="250" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="e_role_permissions" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;ROLE_PERMISSIONS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK role_permission_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK role_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK permission_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;UNIQUE(role_id,permission_id)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="260" width="250" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="e_leadership_positions" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;LEADERSHIP_POSITIONS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK position_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;name VARCHAR(100)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;level VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;requires_assistant BOOLEAN&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;election_required BOOLEAN&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="330" y="260" width="250" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="e_leadership_terms" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;LEADERSHIP_TERMS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK term_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK position_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;start_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;end_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;vacancy_reason VARCHAR(100) NULL&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="630" y="260" width="250" height="142" as="geometry" />
+        </mxCell>
+        <mxCell id="e_administrative_assignments" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;ADMINISTRATIVE_ASSIGNMENTS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK assignment_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK role_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK institution_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK school_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK county_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK region_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK group_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK term_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;appointed_or_elected_at TIMESTAMP&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="930" y="260" width="250" height="232" as="geometry" />
+        </mxCell>
+        <mxCell id="e_vacancies" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;VACANCIES&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK vacancy_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK position_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK term_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK previous_assignment_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;acting_user_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;reason VARCHAR(100)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;opened_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;closed_at TIMESTAMP NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="260" width="250" height="196" as="geometry" />
+        </mxCell>
+        <mxCell id="e_resignations" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;RESIGNATIONS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK resignation_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK assignment_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;reason TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;submitted_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;effective_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="490" width="250" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="r18" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_groups" target="e_group_members">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r20" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_groups" target="e_group_unit_reps">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r23" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_roles" target="e_role_permissions">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r24" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_permissions" target="e_role_permissions">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r26" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_roles" target="e_administrative_assignments">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r27" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_leadership_positions" target="e_leadership_terms">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r28" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_leadership_terms" target="e_administrative_assignments">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r45" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_administrative_assignments" target="e_resignations">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r46" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_leadership_positions" target="e_vacancies">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r47" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_leadership_terms" target="e_vacancies">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="ELECTIONS &amp;amp; IMPEACHMENT" id="3">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="e_elections" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;ELECTIONS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK election_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK position_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;scope_type VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK group_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK school_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK institution_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK county_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;nomination_open_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;nomination_close_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;manifesto_close_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;voting_open_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;voting_close_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;rules_snapshot JSONB&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="30" width="250" height="286" as="geometry" />
+        </mxCell>
+        <mxCell id="e_election_candidates" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;ELECTION_CANDIDATES&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK candidate_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK election_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;manifesto TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;nomination_payment_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;verified_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;UNIQUE(election_id,user_id)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="330" y="30" width="250" height="178" as="geometry" />
+        </mxCell>
+        <mxCell id="e_election_eligible_voters" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;ELECTION_ELIGIBLE_VOTERS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK eligibility_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK election_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;eligibility_snapshot JSONB&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;eligible BOOLEAN&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;snapshot_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;ballot_cast_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;UNIQUE(election_id,user_id)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="630" y="30" width="250" height="178" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ballots" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;BALLOTS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK ballot_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK election_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;blind_ballot_token_hash CHAR(64) UNIQUE&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;cast_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;locked_at TIMESTAMP&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="930" y="30" width="250" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ballot_choices" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;BALLOT_CHOICES&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK choice_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK ballot_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK position_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK candidate_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;UNIQUE(ballot_id,position_id)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="30" width="250" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="e_election_results" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;ELECTION_RESULTS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK result_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK election_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK candidate_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;vote_count BIGINT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;rank INT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;is_winner BOOLEAN&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;calculated_at TIMESTAMP&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="260" width="250" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="e_impeachment_cases" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;IMPEACHMENT_CASES&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK case_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK position_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK accused_user_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK complainant_user_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;scope_type VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;opened_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;verdict_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;voting_open_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;voting_close_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;allegations TEXT&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="330" y="260" width="250" height="232" as="geometry" />
+        </mxCell>
+        <mxCell id="e_impeachment_committees" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;IMPEACHMENT_COMMITTEES&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK committee_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK case_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;formed_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;finding TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;recommendation VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;submitted_at TIMESTAMP&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="630" y="260" width="250" height="142" as="geometry" />
+        </mxCell>
+        <mxCell id="e_committee_members" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;COMMITTEE_MEMBERS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK committee_member_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK committee_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;role VARCHAR(50)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;joined_at TIMESTAMP&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="930" y="260" width="250" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="e_impeachment_votes" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;IMPEACHMENT_VOTES&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK vote_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK case_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK voter_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;vote VARCHAR(20)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;cast_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;UNIQUE(case_id,voter_id)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="260" width="250" height="142" as="geometry" />
+        </mxCell>
+        <mxCell id="r30" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_elections" target="e_election_candidates">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r32" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_elections" target="e_election_eligible_voters">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r34" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_elections" target="e_ballots">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r35" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_ballots" target="e_ballot_choices">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r36" value="N:1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_election_results" target="e_election_candidates">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r37" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_elections" target="e_election_results">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r40" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_impeachment_cases" target="e_impeachment_committees">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r41" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_impeachment_committees" target="e_committee_members">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r43" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_impeachment_cases" target="e_impeachment_votes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="PAYMENTS &amp;amp; EVENTS" id="4">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="e_subscriptions" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;SUBSCRIPTIONS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK subscription_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK group_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;plan_code VARCHAR(50)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;starts_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;ends_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;auto_renew BOOLEAN&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="30" width="250" height="178" as="geometry" />
+        </mxCell>
+        <mxCell id="e_payments" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;PAYMENTS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK payment_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK subscription_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;amount DECIMAL(12,2)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;currency CHAR(3)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;purpose VARCHAR(50)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;provider VARCHAR(50)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;provider_reference VARCHAR(150) UNIQUE&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;paid_at TIMESTAMP&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="330" y="30" width="250" height="214" as="geometry" />
+        </mxCell>
+        <mxCell id="e_refunds" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;REFUNDS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK refund_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK payment_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;amount DECIMAL(12,2)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;reason TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;provider_reference VARCHAR(150)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;created_at TIMESTAMP&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="630" y="30" width="250" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="e_events" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;EVENTS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK event_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK creator_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;scope_type VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK group_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK school_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK institution_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK county_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK region_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;title VARCHAR(255)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;description TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;starts_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;ends_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;visibility VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="930" y="30" width="250" height="286" as="geometry" />
+        </mxCell>
+        <mxCell id="e_event_approvals" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;EVENT_APPROVALS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK approval_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK event_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK reviewer_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;decision VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;reason TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;decided_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;UNIQUE(event_id,reviewer_id)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="30" width="250" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="e_event_publications" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;EVENT_PUBLICATIONS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK publication_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK event_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;publication_scope VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;fee_payment_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;published_at TIMESTAMP&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="260" width="250" height="142" as="geometry" />
+        </mxCell>
+        <mxCell id="r51" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_subscriptions" target="e_payments">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r53" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_payments" target="e_refunds">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r55" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_events" target="e_event_approvals">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r56" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_events" target="e_event_publications">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="COMMUNICATION &amp;amp; LEARNING" id="5">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="e_conversations" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;CONVERSATIONS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK conversation_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;conversation_type VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK group_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK event_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;created_at TIMESTAMP&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="30" width="250" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="e_conversation_members" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;CONVERSATION_MEMBERS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK conversation_member_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK conversation_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;joined_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;left_at TIMESTAMP NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;UNIQUE(conversation_id,user_id)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="330" y="30" width="250" height="142" as="geometry" />
+        </mxCell>
+        <mxCell id="e_messages" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;MESSAGES&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK message_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK sender_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;conversation_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;body TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;message_type VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;created_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;deleted_at TIMESTAMP NULL&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="630" y="30" width="250" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="e_notifications" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;NOTIFICATIONS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK notification_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;type VARCHAR(50)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;priority VARCHAR(20)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;title VARCHAR(255)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;body TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;read_at TIMESTAMP NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;created_at TIMESTAMP&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="930" y="30" width="250" height="178" as="geometry" />
+        </mxCell>
+        <mxCell id="e_learning_materials" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;LEARNING_MATERIALS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK material_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK unit_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK group_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK uploader_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;title VARCHAR(255)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;description TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;storage_key TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;visibility VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;created_at TIMESTAMP&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="30" width="250" height="214" as="geometry" />
+        </mxCell>
+        <mxCell id="e_timetables" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;TIMETABLES&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK timetable_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK institution_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK course_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK unit_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK semester_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;source_type VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;published_at TIMESTAMP&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="260" width="250" height="178" as="geometry" />
+        </mxCell>
+        <mxCell id="e_timetable_entries" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;TIMETABLE_ENTRIES&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK entry_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK timetable_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK unit_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;day_of_week SMALLINT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;start_time TIME&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;end_time TIME&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;location TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;online_url TEXT NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;responsible_rep_id UUID NULL&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="330" y="260" width="250" height="196" as="geometry" />
+        </mxCell>
+        <mxCell id="r57" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_conversations" target="e_messages">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r58" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_conversations" target="e_conversation_members">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r65" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_timetables" target="e_timetable_entries">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="ASSESSMENT &amp;amp; PROJECTS" id="6">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="e_assessments" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;ASSESSMENTS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK assessment_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK unit_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK creator_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;assessment_type VARCHAR(40)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;title VARCHAR(255)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;instructions TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;duration_minutes INT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;max_score DECIMAL(8,2)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;starts_at TIMESTAMP NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;ends_at TIMESTAMP NULL&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="30" width="250" height="232" as="geometry" />
+        </mxCell>
+        <mxCell id="e_assessment_questions" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;ASSESSMENT_QUESTIONS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK question_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK assessment_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;question_no INT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;prompt TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;max_score DECIMAL(8,2)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;character_limit INT NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;question_type VARCHAR(40)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;UNIQUE(assessment_id,question_no)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="330" y="30" width="250" height="178" as="geometry" />
+        </mxCell>
+        <mxCell id="e_assessment_attempts" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;ASSESSMENT_ATTEMPTS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK attempt_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK assessment_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;started_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;submitted_at TIMESTAMP NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;score DECIMAL(8,2) NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;UNIQUE(assessment_id,user_id)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="630" y="30" width="250" height="178" as="geometry" />
+        </mxCell>
+        <mxCell id="e_assessment_answers" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;ASSESSMENT_ANSWERS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK answer_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK attempt_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK question_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;answer_text TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;submitted_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;score DECIMAL(8,2) NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;feedback TEXT NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;UNIQUE(attempt_id,question_id)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="930" y="30" width="250" height="178" as="geometry" />
+        </mxCell>
+        <mxCell id="e_projects" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;PROJECTS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK project_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK creator_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK group_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK institution_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;title VARCHAR(255)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;description TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;project_type VARCHAR(50)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;visibility VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;created_at TIMESTAMP&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="30" width="250" height="214" as="geometry" />
+        </mxCell>
+        <mxCell id="e_project_members" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;PROJECT_MEMBERS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK project_member_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK project_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;contribution_role VARCHAR(100)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;joined_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;UNIQUE(project_id,user_id)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="260" width="250" height="142" as="geometry" />
+        </mxCell>
+        <mxCell id="e_project_submissions" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;PROJECT_SUBMISSIONS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK submission_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK project_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;version_no INT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;storage_key TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;documentation_key TEXT NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;submitted_by UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;submitted_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;UNIQUE(project_id,version_no)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="330" y="260" width="250" height="196" as="geometry" />
+        </mxCell>
+        <mxCell id="e_project_reviews" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;PROJECT_REVIEWS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK review_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK submission_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK reviewer_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;score DECIMAL(8,2) NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;feedback TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;decision VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;reviewed_at TIMESTAMP&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="630" y="260" width="250" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="e_portfolios" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;PORTFOLIOS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK portfolio_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID UNIQUE&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;headline VARCHAR(255)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;bio TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;visibility VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;updated_at TIMESTAMP&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="930" y="260" width="250" height="142" as="geometry" />
+        </mxCell>
+        <mxCell id="e_portfolio_items" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;PORTFOLIO_ITEMS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK item_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK portfolio_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK project_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;title VARCHAR(255)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;description TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;verified BOOLEAN&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;visibility VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;created_at TIMESTAMP&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="260" width="250" height="178" as="geometry" />
+        </mxCell>
+        <mxCell id="r68" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_assessments" target="e_assessment_questions">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r69" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_assessments" target="e_assessment_attempts">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r71" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_assessment_attempts" target="e_assessment_answers">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r72" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_assessment_questions" target="e_assessment_answers">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r75" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_projects" target="e_project_members">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r77" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_projects" target="e_project_submissions">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r78" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_project_submissions" target="e_project_reviews">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r81" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_portfolios" target="e_portfolio_items">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r82" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_projects" target="e_portfolio_items">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="EXTERNAL ECOSYSTEM" id="7">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="e_organizations" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;ORGANIZATIONS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK organization_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;name VARCHAR(255)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;organization_type VARCHAR(50)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;email VARCHAR(255)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;phone VARCHAR(50)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;verification_status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;created_at TIMESTAMP&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="30" width="250" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="e_organization_users" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;ORGANIZATION_USERS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK organization_user_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK organization_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;role VARCHAR(80)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;UNIQUE(organization_id,user_id)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="330" y="30" width="250" height="142" as="geometry" />
+        </mxCell>
+        <mxCell id="e_opportunities" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;OPPORTUNITIES&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK opportunity_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK organization_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;title VARCHAR(255)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;description TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;opportunity_type VARCHAR(50)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;deadline TIMESTAMP NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;created_at TIMESTAMP&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="630" y="30" width="250" height="178" as="geometry" />
+        </mxCell>
+        <mxCell id="e_opportunity_applications" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;OPPORTUNITY_APPLICATIONS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK application_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK opportunity_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;portfolio_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;status VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;applied_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;UNIQUE(opportunity_id,user_id)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="930" y="30" width="250" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="r83" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_organizations" target="e_organization_users">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r85" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_organizations" target="e_opportunities">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r86" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;fontSize=9;endArrow=ERmany;" edge="1" parent="1" source="e_opportunities" target="e_opportunity_applications">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="SECURITY &amp;amp; AUDIT" id="8">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="e_audit_logs" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;AUDIT_LOGS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK audit_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK actor_user_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;action VARCHAR(100)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;entity_type VARCHAR(80)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;entity_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;jurisdiction JSONB NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;previous_state JSONB NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;new_state JSONB NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;reason TEXT NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;ip_hash CHAR(64) NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;request_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;created_at TIMESTAMP&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="30" width="250" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="e_security_events" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;SECURITY_EVENTS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK security_event_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;event_type VARCHAR(80)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;severity VARCHAR(20)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;ip_hash CHAR(64) NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;device_fingerprint_hash CHAR(64) NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;metadata JSONB&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;occurred_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;resolved_at TIMESTAMP NULL&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="330" y="30" width="250" height="196" as="geometry" />
+        </mxCell>
+        <mxCell id="e_login_sessions" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;LOGIN_SESSIONS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK session_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;refresh_token_hash CHAR(64)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;device_hash CHAR(64)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;ip_hash CHAR(64)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;created_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;expires_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;revoked_at TIMESTAMP NULL&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="630" y="30" width="250" height="178" as="geometry" />
+        </mxCell>
+        <mxCell id="e_mfa_methods" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;MFA_METHODS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK mfa_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;method_type VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;secret_ciphertext TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;enabled BOOLEAN&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;verified_at TIMESTAMP&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="930" y="30" width="250" height="142" as="geometry" />
+        </mxCell>
+        <mxCell id="e_api_keys" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;API_KEYS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK api_key_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK organization_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;key_hash CHAR(64) UNIQUE&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;scope JSONB&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;expires_at TIMESTAMP NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;revoked_at TIMESTAMP NULL&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="30" width="250" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="e_consents" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;CONSENTS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK consent_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;policy_version VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;consent_type VARCHAR(50)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;consented_at TIMESTAMP&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;withdrawn_at TIMESTAMP NULL&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="260" width="250" height="142" as="geometry" />
+        </mxCell>
+        <mxCell id="e_admin_approvals" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;ADMIN_APPROVALS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK approval_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK requester_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK reviewer_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;entity_type VARCHAR(80)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;entity_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;decision VARCHAR(30)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;reason TEXT&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;created_at TIMESTAMP&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="330" y="260" width="250" height="178" as="geometry" />
+        </mxCell>
+        <mxCell id="e_data_access_grants" value="&lt;div style=&#39;font-weight:bold;color:#ffffff;background:#7b2d2d;padding:6px&#39;&gt;DATA_ACCESS_GRANTS&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;PK grant_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;FK user_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;resource_type VARCHAR(80)&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;resource_id UUID NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;permission_id UUID&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;expires_at TIMESTAMP NULL&lt;/div&gt;&lt;div style=&#39;padding:2px 6px&#39;&gt;created_at TIMESTAMP&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="630" y="260" width="250" height="160" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="99 - Database Security" id="9">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="security_note" value="&lt;div style=&#39;font-family:Arial;font-size:14px&#39;&gt;&lt;h1&gt;Database-Layer Security Architecture&lt;/h1&gt;&lt;div style=&#39;padding:5px&#39;&gt;1. PostgreSQL role separation: application runtime role must not own the schema; migrations use a separate controlled role.&lt;/div&gt;&lt;div style=&#39;padding:5px&#39;&gt;2. Least privilege: separate runtime, migration, reporting and security-audit roles. Revoke CREATE on public schema from runtime.&lt;/div&gt;&lt;div style=&#39;padding:5px&#39;&gt;3. Row-Level Security (RLS): enforce jurisdiction and ownership at the database boundary for sensitive tables.&lt;/div&gt;&lt;div style=&#39;padding:5px&#39;&gt;4. Parameterized queries / ORM bind parameters: never concatenate user input into SQL.&lt;/div&gt;&lt;div style=&#39;padding:5px&#39;&gt;5. Database constraints: PK, FK, UNIQUE, CHECK and NOT NULL constraints enforce integrity even when application validation is bypassed.&lt;/div&gt;&lt;div style=&#39;padding:5px&#39;&gt;6. Election integrity: unique(election_id,user_id) on eligibility and unique(ballot_id,position_id) on choices; lock submitted ballots.&lt;/div&gt;&lt;div style=&#39;padding:5px&#39;&gt;7. Secret-ballot separation: eligibility records identify who is allowed to vote; ballot records contain a blind token and no voter_id.&lt;/div&gt;&lt;div style=&#39;padding:5px&#39;&gt;8. Encryption in transit: TLS between application services and PostgreSQL. Prefer mTLS for internal service-to-database traffic.&lt;/div&gt;&lt;div style=&#39;padding:5px&#39;&gt;9. Encryption at rest: encrypted database volumes/backups; secrets stored in a secret manager, never source code.&lt;/div&gt;&lt;div style=&#39;padding:5px&#39;&gt;10. Credential protection: passwords are Argon2id/bcrypt hashes; refresh tokens, API keys and sensitive identifiers are stored as hashes where possible.&lt;/div&gt;&lt;div style=&#39;padding:5px&#39;&gt;11. SQL injection defense: strict query parameterization, input validation, safe ORM usage, least-privilege DB account, and WAF/API validation.&lt;/div&gt;&lt;div style=&#39;padding:5px&#39;&gt;12. Brute-force defense: application rate limits plus DB connection-pool limits; alert on repeated authentication failures.&lt;/div&gt;&lt;div style=&#39;padding:5px&#39;&gt;13. Resource exhaustion defense: statement_timeout, lock_timeout, connection limits, bounded query result sizes and pagination.&lt;/div&gt;&lt;div style=&#39;padding:5px&#39;&gt;14. Transaction safety: use ACID transactions for elections, payments, assessment submissions and leadership changes.&lt;/div&gt;&lt;div style=&#39;padding:5px&#39;&gt;15. Auditability: append-only audit records for privileged changes; restrict UPDATE/DELETE on audit tables.&lt;/div&gt;&lt;div style=&#39;padding:5px&#39;&gt;16. Backup security: encrypted backups, separate credentials, immutable/offline copies where appropriate, and regular restore tests.&lt;/div&gt;&lt;div style=&#39;padding:5px&#39;&gt;17. Monitoring: PostgreSQL logs, failed authentication, privilege changes, slow queries, schema changes and suspicious access patterns.&lt;/div&gt;&lt;div style=&#39;padding:5px&#39;&gt;18. Network isolation: database must not be publicly reachable; private subnet/security group/firewall allows only approved application hosts.&lt;/div&gt;&lt;div style=&#39;padding:5px&#39;&gt;19. Patch management: maintain supported PostgreSQL versions and promptly address critical database vulnerabilities.&lt;/div&gt;&lt;div style=&#39;padding:5px&#39;&gt;20. Administrative protection: all privileged users use MFA; database administration is separate from ordinary application administration.&lt;/div&gt;&lt;div style=&#39;padding:5px&#39;&gt;21. Data minimization: store only required personal data; define retention and deletion/anonymization policies.&lt;/div&gt;&lt;div style=&#39;padding:5px&#39;&gt;22. Incident response: revoke compromised credentials, isolate affected services, preserve forensic logs, restore from trusted backups and document the incident.&lt;/div&gt;&lt;div style=&#39;padding:5px&#39;&gt;&lt;/div&gt;&lt;h3 style=&#39;color:#7b2d2d&#39;&gt;Recommended PostgreSQL controls:&lt;/h3&gt;&lt;div style=&#39;margin-left:20px;padding:4px&#39;&gt;• REVOKE CREATE ON SCHEMA public FROM PUBLIC;&lt;/div&gt;&lt;div style=&#39;margin-left:20px;padding:4px&#39;&gt;• CREATE ROLE app_runtime NOINHERIT;&lt;/div&gt;&lt;div style=&#39;margin-left:20px;padding:4px&#39;&gt;• ALTER ROLE app_runtime SET statement_timeout = &#39;5s&#39;;&lt;/div&gt;&lt;div style=&#39;margin-left:20px;padding:4px&#39;&gt;• ALTER ROLE app_runtime SET lock_timeout = &#39;2s&#39;;&lt;/div&gt;&lt;div style=&#39;margin-left:20px;padding:4px&#39;&gt;• Use RLS policies with current_user / application-set session context where appropriate.&lt;/div&gt;&lt;div style=&#39;margin-left:20px;padding:4px&#39;&gt;• Use SECURITY DEFINER functions only when carefully reviewed and owned by a locked-down role.&lt;/div&gt;&lt;div style=&#39;margin-left:20px;padding:4px&#39;&gt;• Do not grant the application role SUPERUSER, CREATEDB, CREATEROLE or REPLICATION.&lt;/div&gt;&lt;div style=&#39;padding:5px&#39;&gt;&lt;/div&gt;&lt;div style=&#39;padding:5px&#39;&gt;Application security and database security are complementary. The database must assume that application-layer validation can be bypassed and therefore enforce critical integrity independently.&lt;/div&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7e8;strokeColor=#7b2d2d;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="1100" height="1300" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

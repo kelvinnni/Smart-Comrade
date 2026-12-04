@@ -392,35 +392,37 @@ def role_permissions_map() -> dict[str, list[str]]:
 
         # ── External ─────────────────────────────────────────
         "mentor": [
-            "external.view_self", "external.edit_self",
-            "mentor.assess",
+            "external.view_self",
             "notification.manage",
             "auth.deactivate_self",
         ],
 
         "investor": [
-            "external.view_self", "external.edit_self",
+            "external.view_self",
             "notification.manage",
         ],
 
         "organization": [
-            "external.view_self", "external.edit_self",
+            "external.view_self",
             "notification.manage",
         ],
 
         "alumni": [
-            "external.view_self", "external.edit_self",
+            "external.view_self",
             "notification.manage",
         ],
 
         "specialist": [
-            "external.view_self", "external.edit_self",
+            "external.view_self",
             "notification.manage",
         ],
 
         # ── Students ─────────────────────────────────────────
         "student": [
-            "election.vote",
+            # Read-only catalogue access: students must be able to see their
+            # institution, programme, units and the elections they may vote in.
+            "institution.view", "school.view", "course.view", "unit.view",
+            "election.view", "election.vote",
             "upload.create", "upload.scan",
             "notification.manage",
             "auth.deactivate_self",
@@ -428,7 +430,7 @@ def role_permissions_map() -> dict[str, list[str]]:
 
         # ── Generic external ─────────────────────────────────
         "external_user": [
-            "external.view_self", "external.edit_self",
+            "external.view_self",
             "notification.manage",
             "auth.deactivate_self",
         ],

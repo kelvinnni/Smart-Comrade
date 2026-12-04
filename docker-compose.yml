@@ -1,58 +1,29 @@
-# =============================================================================
-# Smart Comrade — local / single-host stack
-#
-#   cp backend/.env.example backend/.env      # then edit values
-#   docker compose up -d --build
-#   docker compose logs -f api
-#   open http://localhost:8000/docs
-#
-# Services: PostgreSQL 18, Redis 7, MinIO (S3-compatible object storage),
-# MailHog (SMTP sink for local email testing) and the API itself.
-#
-# This file is for development and CI smoke-testing. Production runs on
-# Kubernetes — see k8s/.
-# =============================================================================
-name: smart-comrade
+name: smart-comrade-independent
 
 services:
-  # ---------------------------------------------------------------------------
-  # PostgreSQL 18 — primary datastore (268 tables, 32 alembic revisions)
-  # ---------------------------------------------------------------------------
-  postgres:
+  database:
     image: postgres:18-alpine
-    container_name: sc-postgres
     restart: unless-stopped
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-smartcomrade_user}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-smartcomrade_password}
-      POSTGRES_DB: ${POSTGRES_DB:-smartcomrade}
-      # Deterministic collation so that ORDER BY on names matches production.
-      POSTGRES_INITDB_ARGS: "--encoding=UTF8"
-    command:
-      - postgres
-      - -c
-      - max_connections=200
-      - -c
-      - shared_buffers=256MB
+      POSTGRES_USER: smartcomrade_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local_dev_password}
+      POSTGRES_DB: smartcomrade
+      POSTGRES_INITDB_ARGS: --encoding=UTF8
+    command: ["postgres", "-c", "max_connections=200", "-c", "shared_buffers=256MB"]
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - pgdata:/var/lib/postgresql
     ports:
       - "${POSTGRES_PORT:-5432}:5432"
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-smartcomrade_user} -d ${POSTGRES_DB:-smartcomrade}"]
+      test: ["CMD-SHELL", "pg_isready -U smartcomrade_user -d smartcomrade"]
       interval: 10s
       timeout: 5s
       retries: 10
       start_period: 20s
-    networks:
-      - smart-comrade
+    networks: [backend]
 
-  # ---------------------------------------------------------------------------
-  # Redis 7 — rate-limit counters (RATE_LIMIT_BACKEND=redis) and Celery broker
-  # ---------------------------------------------------------------------------
-  redis:
+  cache:
     image: redis:7-alpine
-    container_name: sc-redis
     restart: unless-stopped
     command: ["redis-server", "--appendonly", "yes", "--save", "60", "1"]
     volumes:
@@ -64,119 +35,131 @@ services:
       interval: 10s
       timeout: 5s
       retries: 10
-    networks:
-      - smart-comrade
+    networks: [backend]
 
-  # ---------------------------------------------------------------------------
-  # MinIO — S3-compatible object storage for STORAGE_BACKEND=s3
-  # ---------------------------------------------------------------------------
-  minio:
-    image: minio/minio:latest
-    container_name: sc-minio
-    restart: unless-stopped
-    command: ["server", "/data", "--console-address", ":9001"]
-    environment:
-      MINIO_ROOT_USER: ${S3_ACCESS_KEY:-minioadmin}
-      MINIO_ROOT_PASSWORD: ${S3_SECRET_KEY:-minioadmin}
-    volumes:
-      - miniodata:/data
-    ports:
-      - "${S3_PORT:-9000}:9000"
-      - "${S3_CONSOLE_PORT:-9001}:9001"
-    healthcheck:
-      test: ["CMD", "mc", "ready", "local"]
-      interval: 15s
-      timeout: 5s
-      retries: 10
-    networks:
-      - smart-comrade
-
-  # ---------------------------------------------------------------------------
-  # MailHog — captures outbound SMTP so password-reset / OTP flows can be
-  # exercised locally without a real mailbox.
-  #   SMTP_HOST=mailhog  SMTP_PORT=1025  EMAIL_PROVIDER=smtp
-  # ---------------------------------------------------------------------------
-  mailhog:
-    image: mailhog/mailhog:latest
-    container_name: sc-mailhog
-    restart: unless-stopped
-    ports:
-      - "${MAILHOG_SMTP_PORT:-1025}:1025"
-      - "${MAILHOG_UI_PORT:-8025}:8025"
-    networks:
-      - smart-comrade
-    profiles: ["mail", "full"]
-
-  # ---------------------------------------------------------------------------
-  # One-shot migration runner: `docker compose run --rm migrate`
-  # ---------------------------------------------------------------------------
   migrate:
+    image: smart-comrade-api:local
     build:
       context: ./backend
       dockerfile: Dockerfile
-    image: smart-comrade-api:local
-    container_name: sc-migrate
     command: ["alembic", "upgrade", "head"]
     env_file:
       - ./backend/.env
     environment:
+      DATABASE_URL: "postgresql://smartcomrade_user:${POSTGRES_PASSWORD:-local_dev_password}@database:5432/smartcomrade"
       WAIT_FOR_DB: "true"
       RUN_MIGRATIONS: "false"
     depends_on:
-      postgres:
+      database:
         condition: service_healthy
-    networks:
-      - smart-comrade
-    profiles: ["tools"]
+    networks: [backend]
+    restart: "no"
 
-  # ---------------------------------------------------------------------------
-  # API — FastAPI + uvicorn
-  # ---------------------------------------------------------------------------
   api:
+    image: smart-comrade-api:local
     build:
       context: ./backend
       dockerfile: Dockerfile
-    image: smart-comrade-api:local
-    container_name: sc-api
     restart: unless-stopped
     env_file:
       - ./backend/.env
     environment:
-      # Inside the compose network the datastore lives at `postgres`, not
-      # localhost — override whatever backend/.env points at.
-      DATABASE_URL: postgresql://${POSTGRES_USER:-smartcomrade_user}:${POSTGRES_PASSWORD:-smartcomrade_password}@postgres:5432/${POSTGRES_DB:-smartcomrade}
-      REDIS_URL: redis://redis:6379/0
-      CELERY_BROKER_URL: redis://redis:6379/1
-      CELERY_RESULT_BACKEND: redis://redis:6379/2
-      CACHE_BACKEND: ${CACHE_BACKEND:-memory}
-      RATE_LIMIT_BACKEND: ${RATE_LIMIT_BACKEND:-memory}
+      DATABASE_URL: "postgresql://smartcomrade_user:${POSTGRES_PASSWORD:-local_dev_password}@database:5432/smartcomrade"
+      REDIS_URL: redis://cache:6379/0
+      CELERY_BROKER_URL: redis://cache:6379/1
+      CELERY_RESULT_BACKEND: redis://cache:6379/2
+      CACHE_BACKEND: redis
+      RATE_LIMIT_BACKEND: redis
+      STORAGE_BACKEND: local
       WAIT_FOR_DB: "true"
-      # Schema is owned by the `migrate` service in CI/compose.
       RUN_MIGRATIONS: "false"
     ports:
       - "${API_PORT:-8000}:8000"
-    depends_on:
-      postgres:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
     volumes:
       - uploads:/app/uploads
+    depends_on:
+      database:
+        condition: service_healthy
+      cache:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
     healthcheck:
-      test: ["CMD", "python", "-c", "import sys, httpx; sys.exit(0 if httpx.get('http://127.0.0.1:8000/health', timeout=4).status_code == 200 else 1)"]
+      test: ["CMD", "python", "-c", "import sys,httpx; sys.exit(0 if httpx.get('http://127.0.0.1:8000/health',timeout=4).status_code==200 else 1)"]
       interval: 30s
       timeout: 5s
       retries: 3
       start_period: 40s
-    networks:
-      - smart-comrade
+    networks: [backend, frontend]
+
+  pwa:
+    image: smart-comrade-pwa:local
+    build:
+      context: ./frontend/pwa
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "${PWA_PORT:-3000}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    networks: [frontend]
+
+  maintenance:
+    image: smart-comrade-api:local
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    command: ["sh", "-c", "while true; do python scripts/run_maintenance_jobs.py || true; sleep 300; done"]
+    env_file:
+      - ./backend/.env
+    environment:
+      DATABASE_URL: "postgresql://smartcomrade_user:${POSTGRES_PASSWORD:-local_dev_password}@database:5432/smartcomrade"
+      REDIS_URL: redis://cache:6379/0
+      MAINTENANCE_BASE_URL: http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "kill -0 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    networks: [backend]
+
+  flutter-web:
+    image: smart-comrade-flutter-web:local
+    build:
+      context: ./frontend/flutter
+      dockerfile: Dockerfile
+      args:
+        API_BASE_URL: ${FLUTTER_API_BASE_URL:-http://localhost:8000/api/v1}
+    restart: unless-stopped
+    ports:
+      - "${FLUTTER_WEB_PORT:-3002}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    networks: [frontend]
+    profiles: [flutter]
 
 volumes:
   pgdata:
   redisdata:
-  miniodata:
   uploads:
 
 networks:
-  smart-comrade:
-    driver: bridge
+  backend:
+    internal: true
+  frontend:

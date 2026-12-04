@@ -141,6 +141,88 @@ def resend_registration_otp(email: str) -> None:
     send_otp_email(email, otp, purpose="registration")
 
 
+def _bind_student_academic_record(db: Session, user: User, extra: dict) -> None:
+    """Apply the course, period and units chosen during registration.
+
+    Runs once, after the account row exists. It is best effort: a problem in
+    the academic structure must never roll back an email-verified account, so
+    failures are logged and the OTP flow still completes.
+    """
+    from app.models.academic import Semester, StudentEnrollment, Unit, UnitMembership
+
+    try:
+        registration_number = (extra.get("registration_number") or "").strip()
+        if registration_number:
+            user.registration_number = registration_number
+
+        course_id = extra.get("course_id")
+        academic_year_id = extra.get("academic_year_id")
+        semester_id = extra.get("semester_id")
+        if not (course_id and academic_year_id and semester_id):
+            return
+
+        semester = db.query(Semester).filter(Semester.id == semester_id).first()
+        if not semester:
+            return
+
+        enrolled = (
+            db.query(StudentEnrollment)
+            .filter(
+                StudentEnrollment.user_id == user.id,
+                StudentEnrollment.academic_year_id == academic_year_id,
+                StudentEnrollment.semester_id == semester_id,
+            )
+            .first()
+        )
+        if not enrolled:
+            db.add(StudentEnrollment(
+                user_id=user.id,
+                institution_id=user.institution_id,
+                course_id=course_id,
+                academic_year_id=academic_year_id,
+                semester_id=semester_id,
+                year_of_study=extra.get("year_of_study"),
+                status="active",
+                start_date=semester.start_date,
+                end_date=semester.end_date,
+            ))
+
+        for unit_id in extra.get("unit_ids") or []:
+            unit = (
+                db.query(Unit)
+                .filter(
+                    Unit.id == unit_id,
+                    Unit.course_id == course_id,
+                    Unit.status == "active",
+                )
+                .first()
+            )
+            if not unit:
+                continue
+            exists = (
+                db.query(UnitMembership)
+                .filter(
+                    UnitMembership.user_id == user.id,
+                    UnitMembership.unit_id == unit.id,
+                    UnitMembership.semester_id == semester_id,
+                )
+                .first()
+            )
+            if exists:
+                continue
+            db.add(UnitMembership(
+                user_id=user.id,
+                unit_id=unit.id,
+                semester_id=semester_id,
+                status="active",
+                confirmation_status="pending",
+            ))
+    except Exception:
+        logging.getLogger(__name__).exception(
+            "Could not apply the academic selection for user %s", user.id
+        )
+
+
 def verify_pending_registration(db: Session, email: str, otp: str) -> User:
     """
     Verify OTP against cache; on success, promote the pending record into
@@ -181,10 +263,9 @@ def verify_pending_registration(db: Session, email: str, otp: str) -> User:
     # Promotion decision
     user_type = record["user_type"]
     external_subtype = record.get("external_subtype")
-    is_auto_active = (
-        user_type == "student"
-        or (user_type == "external" and external_subtype == "alumni")
-    )
+    # External registrations and mentors are view-only members. They do not
+    # wait for account approval and must be usable immediately after OTP.
+    is_auto_active = user_type in ("student", "external", "mentor", "alumni", "specialist", "investor", "organization")
 
     # --- Communication module: assign username at creation ---
     from app.services.username_service import generate_unique_username
@@ -230,6 +311,11 @@ def verify_pending_registration(db: Session, email: str, otp: str) -> User:
             "student": "student",
             "lecturer": "lecturer",
             "external": "external_user",
+            "mentor": "mentor",
+            "alumni": "alumni",
+            "specialist": "specialist",
+            "investor": "investor",
+            "organization": "organization",
         }
         base_role_code = role_code_map.get(user.user_type)
         if base_role_code:
@@ -243,13 +329,23 @@ def verify_pending_registration(db: Session, email: str, otp: str) -> User:
                     start_date=datetime.now(timezone.utc),
                     notes=f"Auto-assigned on {user.user_type} registration",
                 ))
+        if user.user_type == "external" and external_subtype:
+            subtype_role = db.query(Role).filter(Role.code == external_subtype).first()
+            if subtype_role:
+                db.add(UserRole(
+                    user_id=user.id, role_id=subtype_role.id,
+                    jurisdiction_type="self", jurisdiction_id=None,
+                    status="active",
+                    start_date=datetime.now(timezone.utc),
+                    notes=f"External subtype role: {external_subtype}",
+                ))
 
     # --- External profile (only for external users) ---
     if user.user_type == "external" and external_subtype:
         profile = ExternalProfile(
             user_id=user.id,
             external_subtype=external_subtype,
-            verification_status="approved" if external_subtype == "alumni" else "pending",
+            verification_status="approved",
         )
         extra = record.get("extra") or {}
         for k, v in extra.items():
@@ -273,6 +369,10 @@ def verify_pending_registration(db: Session, email: str, otp: str) -> User:
                 verification_status="pending",
                 domain_verified=user.domain_verified,
             ))
+
+    # --- Student academic selection captured during registration ---
+    if user.user_type == "student":
+        _bind_student_academic_record(db, user, record.get("extra") or {})
 
     db.commit()
     db.refresh(user)

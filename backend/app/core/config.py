@@ -10,7 +10,7 @@ class Settings(BaseSettings):
     DEBUG: bool = True
     SECRET_KEY: str = "dev-secret-key-change-in-production-min-32-chars"
     ALGORITHM: str = "HS256"
-    ACCESS_TOKEN_EXPIRE_MINUTES: int = 1440
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
 
     # ─────────────────────────────────────────────────────────────────
     # Cache (for pending registrations)
@@ -225,6 +225,9 @@ class Settings(BaseSettings):
     # Jitsi hosting must run on a cheap-egress provider (not AWS) for
     # the KSh 25/30min pricing to be profitable.
     JITSI_BASE_URL: str = "https://meet.jit.si"
+
+    # Browser PWA — external accounts sign in here, not in the student app.
+    PWA_BASE_URL: str = "http://localhost:5173"
     JITSI_APP_ID: str | None = None
     JITSI_APP_SECRET: str | None = None
     JITSI_WEBHOOK_SECRET: str | None = None

@@ -1,128 +1,113 @@
-from fastapi import Depends, FastAPI
+from collections import Counter
+from datetime import datetime, timedelta, timezone
+from time import perf_counter
 
-from app.api import (
-    auth, admin_roles, academic, group, admin, upload, break_glass, lecturer,
-    combination, unit_offering, unit_proposal, registration_verification,
-    election,
-    community, group_transfer, cascade,
-    solo_learner,
-    impeachment,
-    activity_club,
-    financial,
-    webhooks,
-    unit_representation,
-    assessment,
-    # Communication module
-    messages,
-    announcements,
-    notifications,
-    files,
-    forums,
-    # Events module
-    event,
-    event_class,
-    event_governance,
-    # Module 006 — Projects & Innovation
-    project,
-    # Module 008 — Mentorship
-    mentorship,
-    # Module 010 — Student Productivity
-    productivity,
-    # Module 013 — PWA & External Engagement
-    pwa_external,
-    # Module 014 — System Administration extensions
-    admin_platform,
-)
-from app.api.deps import require_module_active
+from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+
+from app.api.v1 import build_module_router
 from app.core.config import settings
+from app.services.institution_branding_service import branding_root
 
 app = FastAPI(
     title=settings.APP_NAME,
     debug=settings.DEBUG,
-    version="0.1.0",
+    version="1.0.0",
+    description=(
+        "Smart Comrade platform API. Canonical paths live under /api/v1; "
+        "unversioned paths remain as deprecated aliases for existing clients."
+    ),
 )
+app.state.api_request_metrics = {
+    "total": 0,
+    "by_status": Counter(),
+    "by_method": Counter(),
+    "by_route": Counter(),
+    "by_minute": Counter(),
+    "total_latency_ms": 0.0,
+}
+
+
+@app.middleware("http")
+async def collect_api_request_metrics(request: Request, call_next):
+    started = perf_counter()
+    status_code = 500
+    try:
+        response = await call_next(request)
+        status_code = response.status_code
+        return response
+    finally:
+        metrics = request.app.state.api_request_metrics
+        route = request.scope.get("route")
+        route_name = getattr(route, "path", None) or "unmatched"
+        metrics["total"] += 1
+        metrics["by_status"][str(status_code)] += 1
+        metrics["by_method"][request.method] += 1
+        metrics["by_route"][route_name] += 1
+        metrics["total_latency_ms"] += (perf_counter() - started) * 1000
+        now = datetime.now(timezone.utc)
+        minute = now.strftime("%Y-%m-%d %H:%M")
+        metrics["by_minute"][minute] += 1
+        cutoff = (now - timedelta(hours=24)).strftime("%Y-%m-%d %H:%M")
+        for key in list(metrics["by_minute"]):
+            if key < cutoff:
+                del metrics["by_minute"][key]
+
+
+@app.middleware("http")
+async def add_security_headers(request: Request, call_next):
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("X-Frame-Options", "DENY")
+    response.headers.setdefault("Referrer-Policy", "no-referrer")
+    response.headers.setdefault(
+        "Permissions-Policy", "camera=(), microphone=(), geolocation=()"
+    )
+    path = request.url.path
+    # Swagger/ReDoc load assets from a CDN, so the strict API policy is not
+    # applied to the documentation pages.
+    if not (path.startswith("/docs") or path.startswith("/redoc") or path == "/openapi.json"):
+        response.headers.setdefault(
+            "Content-Security-Policy",
+            "default-src 'none'; frame-ancestors 'none'; base-uri 'none'",
+        )
+    scheme = request.headers.get("x-forwarded-proto", request.url.scheme)
+    if scheme == "https":
+        response.headers.setdefault(
+            "Strict-Transport-Security", "max-age=31536000; includeSubDomains"
+        )
+    return response
+
 
 # The admin and external PWAs are deployed on their own subdomains, so every
 # API call from them is cross-origin. Origins are configured (comma-separated)
 # via CORS_ORIGINS.
-from fastapi.middleware.cors import CORSMiddleware
-
 _cors_origins = [o.strip() for o in settings.CORS_ORIGINS.split(",") if o.strip()]
 app.add_middleware(
     CORSMiddleware,
     allow_origins=_cors_origins,
+    # The Flutter web dev server picks a random port on every run, so local
+    # development origins are matched by pattern rather than an exact list.
+    allow_origin_regex=r"https?://(localhost|127\.0\.0\.1)(:\d+)?",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# Module 001
-app.include_router(auth.router)
-app.include_router(admin_roles.router)
-app.include_router(admin.router)
-app.include_router(break_glass.router)
-app.include_router(lecturer.router)
+# One module composition, mounted twice:
+#   /api/v1 — canonical, versioned surface used by the Flutter app and PWA.
+#   /       — deprecated aliases so existing integrations keep working.
+_modules = build_module_router()
+app.include_router(_modules, prefix="/api/v1")
+app.include_router(_modules)
 
-# Module 002
-app.include_router(academic.router)
-app.include_router(combination.router)
-app.include_router(unit_offering.router)
-app.include_router(unit_proposal.router)
-app.include_router(registration_verification.router)
-app.include_router(upload.router)
-
-# Module 003
-app.include_router(group.router)
-app.include_router(election.router)
-app.include_router(community.router)
-app.include_router(group_transfer.router)
-app.include_router(cascade.router)
-app.include_router(solo_learner.router)
-app.include_router(impeachment.router)
-app.include_router(activity_club.router)
-
-# Module 004
-app.include_router(unit_representation.router)
-
-# Module 005
-app.include_router(assessment.router)
-
-# Module 012
-app.include_router(financial.router)
-app.include_router(webhooks.router)
-
-# Communication module
-app.include_router(messages.router)
-app.include_router(announcements.router)
-app.include_router(notifications.router)
-app.include_router(files.router)
-app.include_router(forums.router)
-
-# Events module
-app.include_router(event.router)
-app.include_router(event_class.router)
-app.include_router(event_governance.router)
-
-# Module 006 — Projects & Innovation
-app.include_router(
-    project.router, dependencies=[Depends(require_module_active("projects"))])
-
-# Module 008 — Mentorship
-app.include_router(
-    mentorship.router, dependencies=[Depends(require_module_active("mentorship"))])
-
-# Module 010 — Student Productivity
-app.include_router(
-    productivity.router, dependencies=[Depends(require_module_active("productivity"))])
-
-# Module 013 — PWA & External Engagement
-app.include_router(
-    pwa_external.router, dependencies=[Depends(require_module_active("external"))])
-
-# Module 014 — System Administration extensions. Deliberately NOT gated by a
-# kill switch: the Super Administrator must always be able to reach the switch
-# to release it.
-app.include_router(admin_platform.router)
+# Public institution emblems only. Student timetable uploads stay private.
+app.mount(
+    "/branding",
+    StaticFiles(directory=str(branding_root())),
+    name="institution-branding",
+)
 
 
 @app.get("/health", tags=["Health"])
@@ -131,4 +116,5 @@ def health_check():
         "status": "healthy",
         "app": settings.APP_NAME,
         "environment": settings.ENVIRONMENT,
+        "api_version": "v1",
     }

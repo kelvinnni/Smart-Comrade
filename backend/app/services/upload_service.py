@@ -87,6 +87,7 @@ def _save_s3(upload_id: str, file_id: str, ext: str, content: bytes) -> str | No
     try:
         client = boto3.client(
             "s3",
+            endpoint_url=settings.S3_ENDPOINT if settings.S3_ENDPOINT else None,
             region_name=settings.S3_REGION,
             aws_access_key_id=settings.AWS_ACCESS_KEY_ID,
             aws_secret_access_key=settings.AWS_SECRET_ACCESS_KEY,

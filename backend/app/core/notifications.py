@@ -76,17 +76,36 @@ def send_otp_email(to: str, otp: str, purpose: str = "registration") -> bool:
         "This code expires in 15 minutes. Do not share it with anyone."
     )
     html = f"""
-    <html><body style="font-family: Arial, sans-serif; color: #0d0f17;">
-      <div style="max-width: 480px; margin: 0 auto; padding: 24px;">
-        <h2 style="color: #00d4c8;">Smart Comrade</h2>
-        <p>Your verification code is:</p>
-        <div style="font-size: 32px; font-weight: 700; letter-spacing: 4px;
-                    background: #f3f4f6; padding: 16px; text-align: center;
-                    border-radius: 8px; margin: 16px 0;">
-          {otp}
+    <html><body style="margin:0; padding:0; background:#F3F7FC;
+      font-family: 'Times New Roman', Georgia, serif; color:#263445;">
+      <div style="max-width: 480px; margin: 0 auto; padding: 32px 24px;">
+        <p style="margin:0 0 24px; font-size:11px; letter-spacing:3px;
+                  text-transform:uppercase; color:#64748B;">
+          Smart Comrade
+        </p>
+        <div style="background:#FFFFFF; border:1px solid #DCE5EF;
+                    border-top:3px solid #2463A8; border-radius:12px;
+                    padding:28px 24px;">
+          <h1 style="margin:0 0 12px; font-family:Georgia, serif;
+                     font-size:24px; font-weight:700; color:#183153;">
+            Confirm your email
+          </h1>
+          <p style="margin:0 0 18px; font-size:15px; line-height:1.5;">
+            Enter this code to finish creating your student account.
+          </p>
+          <div style="font-size:32px; font-weight:700; letter-spacing:6px;
+                      color:#183153; background:#DCEAF9;
+                      padding:16px; text-align:center; border-radius:8px;
+                      margin:0 0 18px;">
+            {otp}
+          </div>
+          <p style="margin:0; font-size:13px; line-height:1.5; color:#64748B;">
+            This code expires in 15 minutes. Smart Comrade will never ask you
+            to share it with anyone.
+          </p>
         </div>
-        <p style="color: #6b7280; font-size: 13px;">
-          This code expires in 15 minutes. Do not share it with anyone.
+        <p style="margin:20px 0 0; font-size:12px; color:#64748B;">
+          N.O.U. Digital Systems
         </p>
       </div>
     </body></html>

@@ -1,0 +1,1161 @@
+{
+  "version": 1,
+  "generated": "2026-11-23",
+  "docs": {
+    "modules": "docs/specs/Full_Implementation.txt#2-flutterdart-application-complete-module-scope",
+    "flutter": "docs/specs/frontend-flutter.txt#1-overall-flutter-application-structure",
+    "boundary": "docs/specs/Full_Implementation.txt#2-which-modules-belong-to-the-app-and-which-belong-to-the-pwa"
+  },
+  "modules": [
+    {
+      "module": 1,
+      "name": "User accounts",
+      "area": "Profile",
+      "pwa_bound": false,
+      "doc": "Full_Implementation.txt section 2, module 1; frontend-flutter.txt registration and settings",
+      "screens": [
+        "LoginScreen",
+        "RegisterPersonalScreen",
+        "VerifyEmailScreen",
+        "RegisterInstitutionScreen",
+        "RegisterReviewScreen",
+        "ForgotPasswordScreen",
+        "ProfileScreen",
+        "AccountScreen",
+        "PrivacySecurityScreen",
+        "SettingsScreen"
+      ],
+      "routes": [
+        "login",
+        "registerPersonal",
+        "verifyEmail",
+        "registerInstitution",
+        "registerReview",
+        "forgotPassword",
+        "profile",
+        "account",
+        "privacy",
+        "settings"
+      ],
+      "backend": [
+        [
+          "POST",
+          "/auth/login"
+        ],
+        [
+          "POST",
+          "/auth/register/student"
+        ],
+        [
+          "POST",
+          "/auth/verify-email"
+        ],
+        [
+          "POST",
+          "/auth/resend-otp"
+        ],
+        [
+          "GET",
+          "/auth/me"
+        ],
+        [
+          "POST",
+          "/auth/logout"
+        ],
+        [
+          "POST",
+          "/auth/change-password"
+        ],
+        [
+          "POST",
+          "/auth/deactivate"
+        ],
+        [
+          "POST",
+          "/auth/reactivate"
+        ]
+      ],
+      "manual_checks": [
+        "Three-step registration persists the compulsory registration number",
+        "Institution verification state is shown after submission",
+        "Six-month institutional verification and deactivation policy are represented"
+      ]
+    },
+    {
+      "module": 2,
+      "name": "Academic structure",
+      "area": "Academics",
+      "pwa_bound": false,
+      "doc": "Full_Implementation.txt section 2, module 2; frontend-flutter.txt Academics",
+      "screens": [
+        "AcademicProfileScreen",
+        "InstitutionScreen",
+        "SchoolScreen",
+        "ProgrammeScreen"
+      ],
+      "routes": [
+        "academicProfile",
+        "institution",
+        "school",
+        "programme"
+      ],
+      "backend": [
+        [
+          "GET",
+          "/academic/institutions"
+        ],
+        [
+          "GET",
+          "/academic/schools"
+        ],
+        [
+          "GET",
+          "/academic/courses"
+        ],
+        [
+          "GET",
+          "/academic/units"
+        ],
+        [
+          "GET",
+          "/academic/academic-years"
+        ],
+        [
+          "GET",
+          "/academic/semesters"
+        ]
+      ],
+      "manual_checks": [
+        "Institution, school, programme, year and semester are all visible in one coherent academic profile",
+        "Values come from the backend rather than placeholder text"
+      ]
+    },
+    {
+      "module": 3,
+      "name": "Student management",
+      "area": "Academics",
+      "pwa_bound": false,
+      "doc": "Full_Implementation.txt section 2, module 3",
+      "screens": [
+        "AcademicProfileScreen",
+        "UnitsScreen",
+        "UnitDetailScreen"
+      ],
+      "routes": [
+        "academicProfile",
+        "units",
+        "unitDetail"
+      ],
+      "backend": [
+        [
+          "GET",
+          "/academic/student-enrollments"
+        ],
+        [
+          "GET",
+          "/academic/unit-memberships"
+        ],
+        [
+          "GET",
+          "/academic/registration-statistics"
+        ]
+      ],
+      "manual_checks": [
+        "Registered units reflect the student's real enrolments",
+        "Registration relationships are visible without exposing another student's data"
+      ]
+    },
+    {
+      "module": 4,
+      "name": "Group management",
+      "area": "Groups",
+      "pwa_bound": false,
+      "doc": "Full_Implementation.txt section 2, module 4; frontend-flutter.txt Groups",
+      "screens": [
+        "GroupsScreen",
+        "GroupDetailScreen",
+        "GroupMembersScreen",
+        "GroupManagementScreen",
+        "MembershipRequestsScreen"
+      ],
+      "routes": [
+        "groups",
+        "groupDetail",
+        "groupMembers",
+        "groupManagement",
+        "membershipRequests"
+      ],
+      "backend": [
+        [
+          "GET",
+          "/groups"
+        ],
+        [
+          "POST",
+          "/groups"
+        ],
+        [
+          "GET",
+          "/groups/{group_id}"
+        ],
+        [
+          "GET",
+          "/groups/{group_id}/members"
+        ],
+        [
+          "GET",
+          "/groups/{group_id}/officials"
+        ],
+        [
+          "GET",
+          "/groups/{group_id}/join-requests"
+        ]
+      ],
+      "manual_checks": [
+        "A student can create, discover, join or request to join a group",
+        "Members and assigned positions are visible",
+        "Leadership controls appear only for authorised officials"
+      ]
+    },
+    {
+      "module": 5,
+      "name": "Unit coordination",
+      "area": "Academics",
+      "pwa_bound": false,
+      "doc": "Full_Implementation.txt section 2, module 5",
+      "screens": [
+        "UnitAdminScreen",
+        "UnitDetailScreen"
+      ],
+      "routes": [
+        "unitAdmin",
+        "unitDetail"
+      ],
+      "backend": [
+        [
+          "GET",
+          "/unit-representatives"
+        ],
+        [
+          "GET",
+          "/unit-networks/{network_id}"
+        ],
+        [
+          "GET",
+          "/unit-offerings/{unit_offering_id}/discussions"
+        ],
+        [
+          "GET",
+          "/academic/unit-memberships"
+        ]
+      ],
+      "manual_checks": [
+        "A Unit Representative can coordinate across groups studying the same unit",
+        "Ordinary students cannot see representative administration controls",
+        "Unit networks or unit discussions are reachable from the unit workspace"
+      ]
+    },
+    {
+      "module": 6,
+      "name": "Communication",
+      "area": "Groups",
+      "pwa_bound": false,
+      "doc": "Full_Implementation.txt section 2, module 6; frontend-flutter.txt Communication centre",
+      "screens": [
+        "InboxScreen",
+        "ConversationScreen",
+        "GroupDiscussionsScreen",
+        "DiscussionDetailScreen"
+      ],
+      "routes": [
+        "messages",
+        "conversation",
+        "groupDiscussions",
+        "discussion"
+      ],
+      "backend": [
+        [
+          "GET",
+          "/conversations"
+        ],
+        [
+          "GET",
+          "/conversations/{conversation_id}/messages"
+        ],
+        [
+          "POST",
+          "/conversations/{conversation_id}/messages"
+        ],
+        [
+          "GET",
+          "/communities/{community_id}/messages"
+        ],
+        [
+          "POST",
+          "/communities/{community_id}/messages"
+        ],
+        [
+          "GET",
+          "/topics/{topic_id}/replies"
+        ],
+        [
+          "POST",
+          "/topics/{topic_id}/replies"
+        ]
+      ],
+      "manual_checks": [
+        "Private message send and receive work",
+        "Group and unit discussions are reachable",
+        "Attachments and unread state are handled or explicitly out of scope"
+      ]
+    },
+    {
+      "module": 7,
+      "name": "Announcements",
+      "area": "Home",
+      "pwa_bound": false,
+      "doc": "Full_Implementation.txt section 2, module 7; frontend-flutter.txt Home and Groups",
+      "screens": [
+        "GroupAnnouncementsScreen",
+        "ManageAnnouncementsScreen",
+        "AcademicUpdatesScreen"
+      ],
+      "routes": [
+        "groupAnnouncements",
+        "manageAnnouncements",
+        "academicUpdates"
+      ],
+      "backend": [
+        [
+          "GET",
+          "/announcements"
+        ],
+        [
+          "POST",
+          "/announcements"
+        ],
+        [
+          "GET",
+          "/announcements/mine"
+        ],
+        [
+          "GET",
+          "/groups/{group_id}/announcements"
+        ],
+        [
+          "POST",
+          "/groups/{group_id}/announcements"
+        ]
+      ],
+      "manual_checks": [
+        "Students can read institutional, academic and group announcements",
+        "Authorised officials can create or manage announcements",
+        "Scheduled, corrected and archived announcements are handled or documented as out of scope"
+      ]
+    },
+    {
+      "module": 8,
+      "name": "Notifications",
+      "area": "Home",
+      "pwa_bound": false,
+      "doc": "Full_Implementation.txt section 2, module 8",
+      "screens": [
+        "NotificationCentreScreen",
+        "NotificationSettingsScreen"
+      ],
+      "routes": [
+        "notifications",
+        "notificationSettings"
+      ],
+      "backend": [
+        [
+          "GET",
+          "/notifications"
+        ],
+        [
+          "GET",
+          "/notifications/count"
+        ],
+        [
+          "POST",
+          "/notifications/read"
+        ],
+        [
+          "POST",
+          "/notifications/{notification_id}/dismiss"
+        ],
+        [
+          "GET",
+          "/auth/notification-preferences"
+        ],
+        [
+          "PATCH",
+          "/auth/notification-preferences"
+        ]
+      ],
+      "manual_checks": [
+        "Unread count and read/dismiss actions update the UI",
+        "Category preferences are persisted",
+        "A notification opens the relevant item without breaking navigation"
+      ]
+    },
+    {
+      "module": 9,
+      "name": "Learning resources",
+      "area": "Academics",
+      "pwa_bound": false,
+      "doc": "Full_Implementation.txt section 2, module 9",
+      "screens": [
+        "ResourcesScreen",
+        "ResourceViewerScreen",
+        "GroupResourcesScreen"
+      ],
+      "routes": [
+        "resources",
+        "resourceViewer",
+        "groupResources"
+      ],
+      "backend": [
+        [
+          "GET",
+          "/files"
+        ],
+        [
+          "GET",
+          "/unit-offerings/{unit_offering_id}/resources"
+        ],
+        [
+          "POST",
+          "/unit-offerings/{unit_offering_id}/resources"
+        ],
+        [
+          "POST",
+          "/groups/{group_id}/uploads"
+        ],
+        [
+          "GET",
+          "/files/{file_id}"
+        ]
+      ],
+      "manual_checks": [
+        "Notes, documents and links are listed for the student's units and groups",
+        "The viewer can open a real file or link",
+        "Upload or download honours file type and size restrictions"
+      ]
+    },
+    {
+      "module": 10,
+      "name": "Smart Study",
+      "area": "Academics",
+      "pwa_bound": false,
+      "doc": "Full_Implementation.txt section 2, module 10",
+      "screens": [
+        "SmartStudyScreen",
+        "CreateStudyPlanScreen",
+        "StudySessionScreen",
+        "MissedClassesScreen"
+      ],
+      "routes": [
+        "study",
+        "studyPlan",
+        "studySession",
+        "missedClasses"
+      ],
+      "backend": [
+        [
+          "GET",
+          "/productivity/insights"
+        ],
+        [
+          "POST",
+          "/productivity/study-plans"
+        ],
+        [
+          "GET",
+          "/productivity/week"
+        ],
+        [
+          "POST",
+          "/productivity/sessions/start"
+        ],
+        [
+          "POST",
+          "/productivity/sessions/{session_id}/end"
+        ],
+        [
+          "GET",
+          "/productivity/missed-classes"
+        ],
+        [
+          "POST",
+          "/productivity/missed-classes"
+        ],
+        [
+          "POST",
+          "/productivity/missed-classes/{catchup_id}/task"
+        ]
+      ],
+      "manual_checks": [
+        "Academic assistance, study support and intelligent recommendations exist in Flutter",
+        "AI responses are student-safe and clearly labelled"
+      ]
+    },
+    {
+      "module": 11,
+      "name": "Timetable and scheduling",
+      "area": "Academics",
+      "pwa_bound": false,
+      "doc": "Full_Implementation.txt section 2, module 11",
+      "screens": [
+        "TimetableScreen",
+        "AcademicCalendarScreen"
+      ],
+      "routes": [
+        "timetable",
+        "calendar"
+      ],
+      "backend": [
+        [
+          "GET",
+          "/productivity/week"
+        ],
+        [
+          "GET",
+          "/groups/{group_id}/timetables"
+        ],
+        [
+          "GET",
+          "/academic/semesters"
+        ],
+        [
+          "POST",
+          "/groups/timetables/{timetable_id}/entries"
+        ]
+      ],
+      "manual_checks": [
+        "The timetable contains real lectures, practicals and study blocks",
+        "Calendar dates reflect the active semester",
+        "Reminders or study sessions are available or explicitly out of scope"
+      ]
+    },
+    {
+      "module": 12,
+      "name": "Academic activities",
+      "area": "Home",
+      "pwa_bound": false,
+      "doc": "Full_Implementation.txt section 2, module 12",
+      "screens": [
+        "EventsScreen",
+        "EventDetailScreen",
+        "GroupActivitiesScreen"
+      ],
+      "routes": [
+        "events",
+        "event",
+        "groupActivities"
+      ],
+      "backend": [
+        [
+          "GET",
+          "/events"
+        ],
+        [
+          "GET",
+          "/events/{event_id}"
+        ],
+        [
+          "POST",
+          "/events/{event_id}/join"
+        ],
+        [
+          "GET",
+          "/groups/{group_id}/activities"
+        ],
+        [
+          "POST",
+          "/groups/{group_id}/activities"
+        ]
+      ],
+      "manual_checks": [
+        "Seminars, conferences, meetings and learning activities are represented",
+        "Join, withdraw and attendance states are handled"
+      ]
+    },
+    {
+      "module": 13,
+      "name": "Student communities",
+      "area": "Home",
+      "pwa_bound": false,
+      "doc": "Full_Implementation.txt section 2, module 13",
+      "screens": [
+        "GroupsScreen",
+        "GroupDetailScreen"
+      ],
+      "routes": [
+        "groups",
+        "groupDetail"
+      ],
+      "backend": [
+        [
+          "GET",
+          "/communities"
+        ],
+        [
+          "GET",
+          "/clubs"
+        ],
+        [
+          "POST",
+          "/clubs/{club_id}/join"
+        ],
+        [
+          "GET",
+          "/clubs/{club_id}/members"
+        ]
+      ],
+      "manual_checks": [
+        "Clubs and communities are discoverable from Flutter",
+        "Join and leave work for the student role",
+        "A group is not silently presented as a club or vice versa"
+      ]
+    },
+    {
+      "module": 14,
+      "name": "Peer assistance",
+      "area": "Groups",
+      "pwa_bound": false,
+      "doc": "Full_Implementation.txt section 2, module 14",
+      "screens": [
+        "DiscussionDetailScreen"
+      ],
+      "routes": [
+        "discussion"
+      ],
+      "backend": [
+        [
+          "GET",
+          "/topics/{topic_id}/replies"
+        ],
+        [
+          "POST",
+          "/topics/{topic_id}/replies"
+        ],
+        [
+          "POST",
+          "/communities/{community_id}/messages"
+        ]
+      ],
+      "manual_checks": [
+        "A student can ask for academic help and receive peer replies",
+        "Moderation and reporting paths exist for abusive replies"
+      ]
+    },
+    {
+      "module": 15,
+      "name": "Mentorship",
+      "area": "Academics",
+      "pwa_bound": false,
+      "doc": "Full_Implementation.txt section 2, module 15; frontend-flutter.txt Opportunities",
+      "screens": [
+        "MentorshipScreen"
+      ],
+      "routes": [
+        "mentorship"
+      ],
+      "backend": [
+        [
+          "GET",
+          "/mentorship/access"
+        ],
+        [
+          "GET",
+          "/mentorships"
+        ],
+        [
+          "POST",
+          "/mentorships"
+        ],
+        [
+          "GET",
+          "/mentorship-goals"
+        ],
+        [
+          "GET",
+          "/mentorship-sessions"
+        ],
+        [
+          "POST",
+          "/mentorship-goals"
+        ],
+        [
+          "POST",
+          "/mentorship-sessions"
+        ]
+      ],
+      "manual_checks": [
+        "Mentor access, goals and sessions are available to students",
+        "The Flutter app does not duplicate PWA mentor evaluation"
+      ]
+    },
+    {
+      "module": 16,
+      "name": "Competency development",
+      "area": "Projects",
+      "pwa_bound": false,
+      "doc": "Full_Implementation.txt section 2, module 16",
+      "screens": [
+        "PortfolioScreen",
+        "AchievementsScreen",
+        "ActivityScreen"
+      ],
+      "routes": [
+        "portfolio",
+        "achievements",
+        "activity"
+      ],
+      "backend": [
+        [
+          "GET",
+          "/awards"
+        ],
+        [
+          "POST",
+          "/awards"
+        ],
+        [
+          "GET",
+          "/projects/{project_id}/evaluations"
+        ],
+        [
+          "POST",
+          "/projects/{project_id}/peer-ratings"
+        ]
+      ],
+      "manual_checks": [
+        "Practical skills, contributions and development evidence are recorded",
+        "Evidence can be tied to a project, award or activity"
+      ]
+    },
+    {
+      "module": 17,
+      "name": "Project management",
+      "area": "Projects",
+      "pwa_bound": false,
+      "doc": "Full_Implementation.txt section 2, module 17; frontend-flutter.txt Projects",
+      "screens": [
+        "ProjectsScreen",
+        "CreateProjectScreen",
+        "ProjectDetailScreen",
+        "ProjectTeamScreen",
+        "ProjectWorkspaceScreen",
+        "ProjectTasksScreen",
+        "ProjectMilestonesScreen"
+      ],
+      "routes": [
+        "projects",
+        "createProject",
+        "projectDetail",
+        "projectTeam",
+        "projectWorkspace",
+        "projectTasks",
+        "projectMilestones"
+      ],
+      "backend": [
+        [
+          "GET",
+          "/projects"
+        ],
+        [
+          "POST",
+          "/projects"
+        ],
+        [
+          "GET",
+          "/projects/{project_id}"
+        ],
+        [
+          "GET",
+          "/projects/{project_id}/tasks"
+        ],
+        [
+          "POST",
+          "/projects/{project_id}/tasks"
+        ],
+        [
+          "GET",
+          "/projects/{project_id}/milestones"
+        ],
+        [
+          "POST",
+          "/projects/{project_id}/milestones"
+        ],
+        [
+          "PATCH",
+          "/project-tasks/{task_id}"
+        ],
+        [
+          "POST",
+          "/project-milestones/{milestone_id}/complete"
+        ]
+      ],
+      "manual_checks": [
+        "A student can create a project and invite or add a team",
+        "Tasks and milestones are listed and updated against the real project",
+        "Submissions and project documentation are handled or explicitly out of scope"
+      ]
+    },
+    {
+      "module": 18,
+      "name": "Innovation",
+      "area": "Projects",
+      "pwa_bound": false,
+      "doc": "Full_Implementation.txt section 2, module 18",
+      "screens": [
+        "CreateProjectScreen",
+        "ProjectWorkspaceScreen",
+        "ShowcaseScreen"
+      ],
+      "routes": [
+        "createProject",
+        "projectWorkspace",
+        "showcase"
+      ],
+      "backend": [
+        [
+          "POST",
+          "/projects/ai/ideas"
+        ],
+        [
+          "POST",
+          "/projects/{project_id}/ai/plan"
+        ],
+        [
+          "POST",
+          "/projects/{project_id}/incubation"
+        ],
+        [
+          "POST",
+          "/projects/{project_id}/ai/presentation"
+        ]
+      ],
+      "manual_checks": [
+        "Problem identification, ideas, prototypes and solutions are supported",
+        "AI assistance is optional and does not replace student work",
+        "Incubation or showcase handoff is visible where documented"
+      ]
+    },
+    {
+      "module": 19,
+      "name": "Student portfolios",
+      "area": "Projects",
+      "pwa_bound": false,
+      "doc": "Full_Implementation.txt section 2, module 19",
+      "screens": [
+        "PortfolioScreen",
+        "ShowcaseScreen",
+        "AchievementsScreen"
+      ],
+      "routes": [
+        "portfolio",
+        "showcase",
+        "achievements"
+      ],
+      "backend": [
+        [
+          "GET",
+          "/portfolio/items"
+        ],
+        [
+          "POST",
+          "/portfolio/items"
+        ],
+        [
+          "GET",
+          "/showcase"
+        ],
+        [
+          "POST",
+          "/projects/{project_id}/publication-requests"
+        ],
+        [
+          "GET",
+          "/awards"
+        ]
+      ],
+      "manual_checks": [
+        "Projects, achievements and practical capabilities appear in the portfolio",
+        "A student can publish or request publication",
+        "Showcase reflects published work, not private drafts"
+      ]
+    },
+    {
+      "module": 20,
+      "name": "External engagement access",
+      "area": "Home",
+      "pwa_bound": false,
+      "doc": "Full_Implementation.txt section 2, module 20",
+      "screens": [
+        "OpportunityDetailScreen",
+        "ArticleScreen",
+        "PublisherScreen"
+      ],
+      "routes": [
+        "opportunity",
+        "article",
+        "publisher"
+      ],
+      "backend": [
+        [
+          "GET",
+          "/opportunities"
+        ],
+        [
+          "GET",
+          "/opportunities/for-me"
+        ],
+        [
+          "GET",
+          "/opportunities/{opportunity_id}/matches"
+        ]
+      ],
+      "manual_checks": [
+        "Approved opportunities are visible to students",
+        "External participation stays in the PWA; Flutter is read-only",
+        "No external-only controls are exposed to students"
+      ]
+    },
+    {
+      "module": 21,
+      "name": "Elections and governance",
+      "area": "Groups",
+      "pwa_bound": false,
+      "doc": "Full_Implementation.txt section 2, module 21",
+      "screens": [
+        "EventsScreen",
+        "ElectionsScreen",
+        "CandidateDetailScreen",
+        "VotingScreen",
+        "LeadershipDashboardScreen",
+        "MembershipRequestsScreen",
+        "ManageAnnouncementsScreen",
+        "UnitAdminScreen"
+      ],
+      "routes": [
+        "events",
+        "elections",
+        "candidate",
+        "voting",
+        "leadership",
+        "membershipRequests",
+        "manageAnnouncements",
+        "unitAdmin"
+      ],
+      "backend": [
+        [
+          "GET",
+          "/elections"
+        ],
+        [
+          "GET",
+          "/elections/{election_id}"
+        ],
+        [
+          "GET",
+          "/elections/{election_id}/candidates"
+        ],
+        [
+          "POST",
+          "/elections/{election_id}/candidates"
+        ],
+        [
+          "POST",
+          "/elections/{election_id}/vote"
+        ],
+        [
+          "GET",
+          "/unit-representatives"
+        ],
+        [
+          "GET",
+          "/groups/{group_id}/join-requests"
+        ]
+      ],
+      "manual_checks": [
+        "Eligibility, candidate status and voting phase are clear",
+        "A vote is submitted once and the result is confirmed safely",
+        "Impeachment participation is present or explicitly documented as missing",
+        "Leadership controls do not appear for ordinary members"
+      ]
+    },
+    {
+      "module": 22,
+      "name": "Reporting and activity records",
+      "area": "Profile",
+      "pwa_bound": false,
+      "doc": "Full_Implementation.txt section 2, module 22",
+      "screens": [
+        "ActivityScreen",
+        "ReportContentScreen"
+      ],
+      "routes": [
+        "activity",
+        "report"
+      ],
+      "backend": [
+        [
+          "GET",
+          "/notifications"
+        ],
+        [
+          "GET",
+          "/awards"
+        ],
+        [
+          "GET",
+          "/auth/me/roles"
+        ],
+        [
+          "GET",
+          "/projects"
+        ]
+      ],
+      "manual_checks": [
+        "Participation, project and academic activity records are visible",
+        "Content reporting is distinguished from activity reporting",
+        "The activity screen does not merely relabel the notification inbox"
+      ]
+    }
+  ],
+  "pwa_boundary": [
+    {
+      "feature": "Formal assessment execution",
+      "doc": "Full_Implementation.txt section 2 assessment boundary"
+    },
+    {
+      "feature": "Lecturer and senior academic engagement",
+      "doc": "Full_Implementation.txt section 2 App/PWA split"
+    },
+    {
+      "feature": "Alumni, mentor, specialist, researcher and industry participation",
+      "doc": "Full_Implementation.txt section 2 App/PWA split"
+    },
+    {
+      "feature": "Project and innovation showcases",
+      "doc": "Full_Implementation.txt section 2 App/PWA split"
+    },
+    {
+      "feature": "External project review and expert evaluation",
+      "doc": "Full_Implementation.txt section 2 App/PWA split"
+    },
+    {
+      "feature": "Mentor evaluation and certification",
+      "doc": "Full_Implementation.txt section 2 App/PWA split"
+    },
+    {
+      "feature": "Approved external opportunities",
+      "doc": "Full_Implementation.txt section 2 App/PWA split"
+    },
+    {
+      "feature": "Administration, approvals, moderation and content management",
+      "doc": "Full_Implementation.txt section 4"
+    },
+    {
+      "feature": "Institution subscription administration",
+      "doc": "docs/IMPLEMENTATION_AUDIT.md section 5"
+    },
+    {
+      "feature": "Payments and financial operations",
+      "doc": "Full_Implementation.txt section 3 boundary"
+    }
+  ],
+  "smoke": [
+    [
+      "GET",
+      "/health"
+    ],
+    [
+      "GET",
+      "/auth/me"
+    ],
+    [
+      "GET",
+      "/notifications"
+    ],
+    [
+      "GET",
+      "/announcements"
+    ],
+    [
+      "GET",
+      "/events"
+    ],
+    [
+      "GET",
+      "/opportunities"
+    ],
+    [
+      "GET",
+      "/projects"
+    ],
+    [
+      "GET",
+      "/groups"
+    ],
+    [
+      "GET",
+      "/academic/units"
+    ],
+    [
+      "GET",
+      "/productivity/week"
+    ],
+    [
+      "GET",
+      "/awards"
+    ],
+    [
+      "GET",
+      "/elections"
+    ],
+    [
+      "GET",
+      "/conversations"
+    ],
+    [
+      "GET",
+      "/academic/unit-memberships"
+    ],
+    [
+      "GET",
+      "/me/assessments"
+    ],
+    [
+      "GET",
+      "/unit-representatives"
+    ],
+    [
+      "GET",
+      "/portfolio/items"
+    ],
+    [
+      "GET",
+      "/showcase"
+    ],
+    [
+      "GET",
+      "/forums"
+    ],
+    [
+      "GET",
+      "/institutions/me/entitlement"
+    ],
+    [
+      "GET",
+      "/financial/subscriptions/me"
+    ],
+    [
+      "GET",
+      "/auth/notification-preferences"
+    ]
+  ]
+}

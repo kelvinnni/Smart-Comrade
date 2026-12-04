@@ -185,6 +185,11 @@ class LoginResponse(BaseModel):
     # --- Redirect + environment (NEW) ---
     redirect_to: str | None = None
     hub: str | None = None
+
+    # --- App/PWA split: external accounts finish in the browser PWA ---
+    account_type: str | None = None
+    is_external: bool = False
+    pwa_url: str | None = None
     environment_warning: str | None = None
     environment: str | None = None
 

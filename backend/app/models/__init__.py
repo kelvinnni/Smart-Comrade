@@ -104,6 +104,7 @@ from app.models.assessment import (
     AssessmentCatalogEntry,
     AIAssistanceLog,
 )
+from app.models.institution_subscription import InstitutionSubscription
 from app.models.group_subscription import GroupSubscription
 from app.models.group_unit import GroupUnit, GroupUnitConfirmation
 from app.models.group_join_request import GroupJoinRequest
@@ -308,6 +309,7 @@ from app.models.platform_admin import (
     ContentModerationCase,
     SecurityIncident,
 )
+from app.models.content_report import ContentReport
 
 
 __all__ = [
@@ -356,6 +358,7 @@ __all__ = [
     "ActivityClubDissolutionEvent", "ActivityClubRevivalPetition",
     "ActivityClubApprovalEvent",
     # Module 012
+    "InstitutionSubscription",
     "Subscription", "Transaction", "Invoice", "Receipt", "RefundRequest",
     "EventAdvertisement", "ReconciliationBatch", "FinancialAuditLog",
     "FinancialNotification",
@@ -435,6 +438,5 @@ __all__ = [
     "FeeSchedule", "EnvironmentConfig", "IdempotencyKey",
     "ProcessedWebhook", "EncryptionKey", "EncryptedSecret",
     "EncryptionEvent", "RolloutConfig", "RolloutChangeLog", "KillSwitch",
-    "PlatformReport", "DataExportJob", "ContentModerationCase",
-    "SecurityIncident",
+    "PlatformReport", "DataExportJob",    "ContentModerationCase", "SecurityIncident", "ContentReport",
 ]

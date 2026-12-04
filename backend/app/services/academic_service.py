@@ -10,6 +10,8 @@ Includes:
   - Institution transition requests — Institution Admin → Regional Admin workflow
 """
 from datetime import datetime, timezone
+import re
+import secrets
 from sqlalchemy.orm import Session
 
 from app.models.academic import (
@@ -34,6 +36,20 @@ VALID_INSTITUTION_TYPES = {
     "KMTC", "TTC", "OTHER",
 }
 VALID_CAMPUS_ROLES = {"main", "branch"}
+
+
+def _generated_academic_code(db: Session, model, name: str, *, scope=None) -> str:
+    words = re.findall(r"[A-Za-z0-9]+", name.upper())
+    initials = ("".join(word[0] for word in words[:4]) if len(words) > 1 else (words[0][:5] if words else "ITEM"))
+    for _ in range(10):
+        code = f"{initials}-{secrets.token_hex(3).upper()}"
+        query = db.query(model).filter(model.code == code)
+        if scope is not None:
+            scope_field, scope_value = scope
+            query = query.filter(scope_field == scope_value)
+        if query.first() is None:
+            return code
+    raise AcademicError("Could not allocate a unique academic code. Please retry.", 503)
 
 
 class AcademicError(Exception):
@@ -163,8 +179,9 @@ def create_institution(db: Session, data, user_id: str | None = None) -> Institu
     inst = Institution(
         name=data.name.strip(),
         short_name=data.short_name,
-        code=data.code.strip().upper(),
+        code=(data.code or _generated_academic_code(db, Institution, data.name)).strip().upper(),
         type=data.type,
+        study_levels=list(data.study_levels or []),
         campus_role=campus_role,
         county_id=data.county_id,
         parent_institution_id=parent_id,
@@ -651,16 +668,19 @@ def withdraw_transition_request(
 def create_school(db: Session, data, user_id: str | None = None) -> School:
     if not db.query(Institution).filter(Institution.id == data.institution_id).first():
         raise AcademicError("Institution not found.", 404)
+    code = (data.code or _generated_academic_code(
+        db, School, data.name, scope=(School.institution_id, data.institution_id),
+    )).strip().upper()
     exists = db.query(School).filter(
         School.institution_id == data.institution_id,
-        School.code == data.code,
+        School.code == code,
     ).first()
     if exists:
-        raise AcademicError(f"School code '{data.code}' already exists in this institution.", 409)
+        raise AcademicError(f"School code '{code}' already exists in this institution.", 409)
     school = School(
         institution_id=data.institution_id,
         name=data.name.strip(),
-        code=data.code.strip().upper(),
+        code=code,
         description=data.description,
         status="active",
     )
@@ -751,6 +771,7 @@ def create_course(db: Session, data, user_id: str | None = None) -> Course:
         school_id=data.school_id,
         name=data.name.strip(),
         code=data.code.strip().upper(),
+        study_level=data.study_level,
         duration_years=data.duration_years,
         description=data.description,
         status="active",
@@ -1190,6 +1211,7 @@ def create_student_enrollment(db: Session, data, user_id: str | None = None) -> 
         course_id=data.course_id,
         academic_year_id=data.academic_year_id,
         semester_id=data.semester_id,
+        year_of_study=data.year_of_study,
         status="active",
         start_date=data.start_date,
         end_date=data.end_date,
@@ -1209,7 +1231,7 @@ def create_student_enrollment(db: Session, data, user_id: str | None = None) -> 
             institution_id=enroll.institution_id,
             school_id=course.school_id,
             course_id=enroll.course_id,
-            year_level=1,  # will refine later when we have the student's year
+            year_level=data.year_of_study or 1,
             academic_year_id=enroll.academic_year_id,
             combination_id=enroll.combination_id,
         )

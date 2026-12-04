@@ -4,6 +4,8 @@ Pydantic schemas for User and Auth endpoints.
 from datetime import datetime
 from pydantic import BaseModel, EmailStr, Field, ConfigDict
 
+from app.schemas.academic import StudyLevel
+
 
 # ============================================================================
 # REGISTRATION REQUEST SCHEMAS
@@ -20,9 +22,24 @@ class StudentRegister(BaseModel):
     phone: str | None = Field(None, max_length=20)
     password: str = Field(..., min_length=8, max_length=72)
     institution_id: str
+    school_id: str | None = None
+    study_level: StudyLevel = Field(
+        ...,
+        description="Qualification level of the programme (compulsory).",
+    )
     course_id: str | None = None
+    year_of_study: int = Field(
+        ...,
+        ge=1,
+        le=10,
+        description="Year of the programme the student is joining (compulsory).",
+    )
     academic_year_id: str | None = None
     semester_id: str | None = None
+    registration_number: str | None = Field(None, max_length=64)
+    unit_ids: list[str] = Field(default_factory=list)
+    date_of_birth: str | None = None
+    gender: str | None = Field(None, max_length=32)
     tos_accepted: bool = Field(..., description="Must be true to register")
     privacy_accepted: bool = Field(..., description="Must be true to register")
     tos_version: str | None = Field("1.0", max_length=32)
@@ -191,6 +208,8 @@ class UserResponse(BaseModel):
     phone_verified: bool
     domain_verified: bool
     institution_id: str | None
+    registration_number_verified: bool = False
+    institution: dict | None = None
     two_factor_enabled: bool
     two_factor_method: str | None = None
     profile_visibility: str = "private"

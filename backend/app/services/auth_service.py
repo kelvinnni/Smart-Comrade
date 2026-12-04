@@ -19,15 +19,17 @@ from app.core.security import (
     generate_otp, hash_otp,
 )
 from app.core import captcha as captcha_module
+from app.core.config import settings
 from app.core.notifications import send_otp_email
 from app.models.user import User
-from app.models.academic import Institution
+from app.models.academic import Course, Institution, School, Unit
 from app.models.external_profile import ExternalProfile
 from app.schemas.user import (
     StudentRegister, LecturerRegister, ExternalRegister,
     InvestorRegister, OrganizationRegister, AlumniRegister,
     MentorRegister, SpecialistRegister, UserLogin,
 )
+from app.schemas.academic import STUDY_LEVEL_LABELS
 from app.services import registration_cache
 from app.services.session_service import create_session
 from app.services.audit_service import log_auth_event
@@ -72,6 +74,17 @@ class CaptchaRequired(Exception):
 # ── Constants ───────────────────────────────────────────────────────────────
 
 APPROVAL_REQUIRED_TYPES = {"lecturer", "external"}
+
+# Account types that belong to the browser PWA rather than the student app.
+EXTERNAL_ACCOUNT_TYPES = {
+    "external", "lecturer", "mentor", "alumni", "specialist",
+    "investor", "organization", "admin", "super_admin",
+}
+
+
+def pwa_login_url() -> str:
+    """Return the PWA sign-in URL an external account is handed off to."""
+    return f"{settings.PWA_BASE_URL.rstrip('/')}/login"
 AUTO_ACTIVE_EXTERNAL = {"alumni"}
 
 APPROVAL_REQUIRED_SUBTYPES = {
@@ -227,6 +240,102 @@ def _stage_external(
 
 
 # ============================================================================
+def _validate_student_academic_selection(
+    db: Session, inst: Institution, data: StudentRegister,
+) -> None:
+    """Re-validate the cascade the client chose, including its study level.
+
+    The catalog is a convenience; this is the check that counts. An institution
+    that has not declared any levels yet is not blocked, because there is
+    nothing to validate against.
+    """
+    offered = [level for level in (inst.study_levels or []) if level]
+    if offered and data.study_level not in offered:
+        raise AuthError(
+            f"{inst.name} does not offer "
+            f"{STUDY_LEVEL_LABELS.get(data.study_level, data.study_level)} study.",
+            400,
+        )
+
+    if not data.course_id:
+        return
+    if not data.school_id:
+        raise AuthError("Select a school before choosing a course.", 400)
+
+    school = (
+        db.query(School)
+        .filter(School.id == data.school_id, School.institution_id == inst.id)
+        .first()
+    )
+    if not school:
+        raise AuthError(
+            "The selected school does not belong to this institution.", 400,
+        )
+
+    course = (
+        db.query(Course)
+        .filter(
+            Course.id == data.course_id,
+            Course.school_id == school.id,
+            Course.status == "active",
+        )
+        .first()
+    )
+    if not course:
+        raise AuthError("The selected course does not belong to this school.", 400)
+
+    if course.study_level and course.study_level != data.study_level:
+        raise AuthError(
+            f"{course.name} is a "
+            f"{STUDY_LEVEL_LABELS.get(course.study_level, course.study_level)} "
+            f"programme, not "
+            f"{STUDY_LEVEL_LABELS.get(data.study_level, data.study_level)}.",
+            400,
+        )
+
+    # The year of study is part of the selection, not just a label: units are
+    # offered per year, so a year outside the programme or a unit from another
+    # year would put the student in the wrong classes.
+    if course.duration_years and data.year_of_study > course.duration_years:
+        years = course.duration_years
+        raise AuthError(
+            f"{course.name} runs for {years} year{'s' if years != 1 else ''}; "
+            f"year {data.year_of_study} does not exist.",
+            400,
+        )
+
+    unit_ids = {unit_id for unit_id in (data.unit_ids or []) if unit_id}
+    if unit_ids:
+        matched = (
+            db.query(Unit)
+            .filter(
+                Unit.id.in_(unit_ids),
+                Unit.course_id == course.id,
+                Unit.status == "active",
+            )
+            .count()
+        )
+        if matched != len(unit_ids):
+            raise AuthError(
+                "Some selected units do not belong to this course.", 400,
+            )
+        off_year = (
+            db.query(Unit)
+            .filter(
+                Unit.id.in_(unit_ids),
+                Unit.year_level.isnot(None),
+                Unit.year_level != data.year_of_study,
+            )
+            .count()
+        )
+        if off_year:
+            raise AuthError(
+                f"Some selected units are not offered in year "
+                f"{data.year_of_study}.",
+                400,
+            )
+
+
 # REGISTRATION — Core types (all return pending dict)
 # ============================================================================
 
@@ -236,12 +345,28 @@ def register_student(db: Session, data: StudentRegister) -> dict[str, Any]:
     if not inst:
         raise AuthError("Institution not found.", 404)
 
+    _validate_student_academic_selection(db, inst, data)
+
+    # The chosen academic structure and registration number are staged with
+    # the pending record and applied when the emailed OTP promotes the account.
     return _stage_registration(
         db,
         first_name=data.first_name, last_name=data.last_name,
         email=str(data.email), phone=data.phone, password=data.password,
         user_type="student", institution_id=inst.id,
         tos_version=data.tos_version, privacy_version=data.privacy_version,
+        extra={
+            "school_id": data.school_id,
+            "course_id": data.course_id,
+            "study_level": data.study_level,
+            "year_of_study": data.year_of_study,
+            "academic_year_id": data.academic_year_id,
+            "semester_id": data.semester_id,
+            "registration_number": (data.registration_number or "").strip() or None,
+            "unit_ids": list(data.unit_ids or []),
+            "date_of_birth": data.date_of_birth,
+            "gender": data.gender,
+        },
     )
 
 
@@ -492,7 +617,7 @@ def login_user(
         raise AuthError("Your registration was rejected.", 403)
     if user.account_status == "pending":
         raise AuthError("Please verify your email to continue.", 403)
-    if user.account_status == "pending_approval":
+    if user.account_status == "pending_approval" and user.user_type not in ("external", "mentor", "alumni", "specialist", "investor", "organization"):
         raise AuthError("Your account is awaiting administrative approval.", 403)
 
     db.commit()
@@ -536,9 +661,13 @@ def login_user(
     security_alert_service.remember_device(db, user, user_agent)
 
     hub_target = resolve_hub(db, user.id, user.user_type)
+    is_external = user.user_type in EXTERNAL_ACCOUNT_TYPES
     extras: dict[str, Any] = {
         "redirect_to": hub_target.redirect_to,
         "hub": hub_target.hub,
+        "account_type": user.user_type,
+        "is_external": is_external,
+        "pwa_url": pwa_login_url(),
     }
 
     if request is not None:
@@ -565,6 +694,16 @@ def list_pending_approvals(db: Session, institution_id: str) -> list[User]:
             User.institution_id == institution_id,
         )
         .order_by(User.created_at.asc())
+        .all()
+    )
+
+
+def list_registered_external_users(db: Session) -> list[User]:
+    """List registered external and mentor accounts for platform administration."""
+    return (
+        db.query(User)
+        .filter(User.user_type.in_(("external", "mentor", "alumni", "specialist", "investor", "organization")))
+        .order_by(User.created_at.desc())
         .all()
     )
 

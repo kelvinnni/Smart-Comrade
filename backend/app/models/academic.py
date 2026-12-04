@@ -28,6 +28,7 @@ from sqlalchemy import (
     DateTime,
     ForeignKey,
     Integer,
+    JSON,
     String,
     Text,
     UniqueConstraint,
@@ -130,6 +131,7 @@ class Institution(Base, UUIDMixin, TimestampMixin):
     short_name: Mapped[str | None] = mapped_column(String(50), nullable=True)
     code: Mapped[str] = mapped_column(String(32), nullable=False, index=True)
     type: Mapped[str] = mapped_column(String(32), nullable=False, index=True)
+    study_levels: Mapped[list[str]] = mapped_column(JSON, nullable=False, default=list)
 
     campus_role: Mapped[str] = mapped_column(
         String(16), nullable=False, default="main", index=True,
@@ -341,6 +343,12 @@ class Course(Base, UUIDMixin, TimestampMixin):
     __table_args__ = (
         UniqueConstraint("school_id", "code", name="uq_course_school_code"),
         CheckConstraint("status IN ('active','inactive')", name="ck_course_status"),
+        CheckConstraint(
+            "study_level IS NULL OR study_level IN ("
+            "'certificate','diploma','bachelors','postgraduate_certificate',"
+            "'postgraduate_diploma','masters','doctoral')",
+            name="ck_course_study_level",
+        ),
     )
 
     school_id: Mapped[str] = mapped_column(
@@ -349,6 +357,11 @@ class Course(Base, UUIDMixin, TimestampMixin):
     )
     name: Mapped[str] = mapped_column(String(200), nullable=False, index=True)
     code: Mapped[str] = mapped_column(String(32), nullable=False)
+    # Qualification level the programme leads to. Registration offers courses
+    # by level, so this is what a student's compulsory study level filters on.
+    study_level: Mapped[str | None] = mapped_column(
+        String(32), nullable=True, index=True,
+    )
     duration_years: Mapped[int | None] = mapped_column(Integer, nullable=True)
     description: Mapped[str | None] = mapped_column(Text, nullable=True)
     status: Mapped[str] = mapped_column(String(20), default="active", nullable=False)
@@ -468,6 +481,10 @@ class StudentEnrollment(Base, UUIDMixin, TimestampMixin):
             "status IN ('active','completed','withdrawn','suspended')",
             name="ck_enrollment_status",
         ),
+        CheckConstraint(
+            "year_of_study IS NULL OR (year_of_study BETWEEN 1 AND 10)",
+            name="ck_enrollment_year_of_study",
+        ),
     )
 
     user_id: Mapped[str] = mapped_column(
@@ -497,7 +514,8 @@ class StudentEnrollment(Base, UUIDMixin, TimestampMixin):
         nullable=False, index=True,
     )
 
-    status: Mapped[str] = mapped_column(String(20), default="active", nullable=False)
+    # Which year of the programme this period belongs to (1 = first year).
+    year_of_study: Mapped[int | None] = mapped_column(Integer, nullable=True)
     start_date: Mapped[date] = mapped_column(Date, nullable=False)
     end_date: Mapped[date | None] = mapped_column(Date, nullable=True)
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)

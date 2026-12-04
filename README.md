@@ -59,7 +59,7 @@ The backend exposes a single REST API consumed by two sibling environments:
 
 ## Architecture
 
-The platform is split into a single FastAPI backend and two sibling frontend environments.
+The platform consists of a FastAPI backend, a native student application, and a React browser PWA. The product specification in `Smart_Comrade_Smart.pdf` assigns day-to-day student collaboration to the native application and controlled assessment execution, formal evaluation, external engagement, and administration to the PWA.
 
 ### Backend (`backend/`)
 
@@ -76,35 +76,38 @@ backend/
 └── Dockerfile        Multi-stage, non-root, healthchecked
 ```
 
-### Frontend (`frontend/`)
+### Browser PWA (`smart-comrade-pwa/`)
 
-An npm workspace holding two installable **Vite + React** PWAs served from
-separate subdomains, plus a shared design system. Students do not get a PWA
-(they use the native app); the browser apps cover the other two audiences.
+The **Vite + React** PWA provides role-aware workspaces. Student assessment
+execution remains in the PWA as specified; native Flutter/Dart client code is
+maintained separately.
 
 ```
-frontend/
-├── apps/admin/       Admin console PWA (navy) — Module 014, Super Admin
-├── apps/external/    External Engagement PWA (teal) — Module 013
-└── packages/ui/      Shared tokens, components, and API client
+smart-comrade-pwa/
+├── src/pages/app/    Assessment, teaching, and external engagement workspaces
+├── src/pages/admin/  Platform and regional administration
+└── src/index.css     Shared color and semantic design tokens
 ```
 
 | App | Audience | Theme |
 |---|---|---|
-| Admin console (`admin.smartcomrade.app`) | Platform administrators | Dark navy `#0F2B50` / `#072348`, gold accent |
-| External Engagement (`app.smartcomrade.app`) | External participants (investor, mentor, organization, alumni, specialist) | Teal `#148B92`, tint `#ECF7F7`, gold accent |
+| Browser PWA | Students taking assessments, lecturers, administrators, and external participants | Shared teal `#0F766E`, dark teal `#115E59`, accent `#2DD4BF` |
 
-Because the apps live on their own subdomains, every API call is cross-origin;
-the backend allow-lists them via the `CORS_ORIGINS` setting (see
-`backend/app/core/config.py`). See `frontend/README.md` for the full command
-reference and the module 013/014 surface each app exposes.
+Set `VITE_API_URL` to an HTTPS API origin for production, or leave it empty
+when the PWA and API share an origin. Configure allowed cross-origin hosts with
+`CORS_ORIGINS` in `backend/app/core/config.py`. See
+`smart-comrade-pwa/README.md` for run instructions, protected routes, Turnstile
+configuration, and the shared color system.
+
+See [ADMIN_OPERATIONS.md](ADMIN_OPERATIONS.md) for the module map, admin role
+scope, unit scan approval flow, and automated process notes.
 
 ### Infrastructure
 
 Containerisation (`docker-compose.yml`), Kubernetes manifests (`k8s/`), and a
 validate → test → build → scan → deploy CI pipeline (`.gitlab-ci.yml`) are
 included. `backend/scripts/validate_infra.py` checks the whole tree,
-`frontend/scripts/smoke_preview.py` checks a running PWA's shell, manifest,
+`smart-comrade-pwa/scripts/smoke_preview.py` checks a running PWA's shell, manifest,
 and icons, and `backend/scripts/verify_cors.py` confirms the CORS wiring at
 runtime.
 

@@ -17,12 +17,32 @@ Module 002 completion additions:
 """
 from datetime import date, datetime
 
+from typing import Literal
+
 from pydantic import BaseModel, ConfigDict, Field
+
+StudyLevel = Literal[
+    "certificate", "diploma", "bachelors", "postgraduate_certificate",
+    "postgraduate_diploma", "masters", "doctoral",
+]
 
 
 # ============================================================================
 # GEOGRAPHY
 # ============================================================================
+
+# Human labels for the study levels above. Kept beside the literal so the
+# registration catalog and the API error messages cannot drift apart.
+STUDY_LEVEL_LABELS: dict[str, str] = {
+    "certificate": "Certificate",
+    "diploma": "Diploma",
+    "bachelors": "Bachelor's Degree",
+    "postgraduate_certificate": "Postgraduate Certificate",
+    "postgraduate_diploma": "Postgraduate Diploma",
+    "masters": "Master's Degree",
+    "doctoral": "Doctoral Degree",
+}
+
 
 class RegionCreate(BaseModel):
     code: str = Field(..., min_length=1, max_length=16)
@@ -61,7 +81,7 @@ class CountyResponse(BaseModel):
 class InstitutionCreate(BaseModel):
     name: str = Field(..., min_length=2, max_length=200)
     short_name: str | None = Field(None, max_length=50)
-    code: str = Field(..., min_length=2, max_length=32)
+    code: str | None = Field(None, min_length=2, max_length=32)
     type: str = Field(
         ...,
         description=(
@@ -69,6 +89,7 @@ class InstitutionCreate(BaseModel):
             "TVET|TECHNICAL_INSTITUTE|KMTC|TTC|OTHER"
         ),
     )
+    study_levels: list[StudyLevel] = Field(default_factory=list)
     campus_role: str = Field(..., description="main | branch")
     county_id: str
     parent_institution_id: str | None = Field(
@@ -90,6 +111,7 @@ class InstitutionUpdate(BaseModel):
     website: str | None = None
     logo_url: str | None = None
     status: str | None = None
+    study_levels: list[StudyLevel] = Field(default_factory=list)
 
 
 class InstitutionResponse(BaseModel):
@@ -99,6 +121,7 @@ class InstitutionResponse(BaseModel):
     short_name: str | None
     code: str
     type: str
+    study_levels: list[StudyLevel] = Field(default_factory=list)
     campus_role: str
     county_id: str
     parent_institution_id: str | None
@@ -197,7 +220,7 @@ class TransitionReviewRequest(BaseModel):
 class SchoolCreate(BaseModel):
     institution_id: str
     name: str = Field(..., min_length=2, max_length=200)
-    code: str = Field(..., min_length=1, max_length=32)
+    code: str | None = Field(None, min_length=1, max_length=32)
     description: str | None = None
 
 
@@ -227,6 +250,13 @@ class CourseCreate(BaseModel):
     school_id: str
     name: str = Field(..., min_length=2, max_length=200)
     code: str = Field(..., min_length=1, max_length=32)
+    study_level: StudyLevel | None = Field(
+        None,
+        description=(
+            "Qualification level the programme leads to. Programmes without a "
+            "level are not offered in student registration."
+        ),
+    )
     duration_years: int | None = Field(None, ge=1, le=10)
     description: str | None = None
 
@@ -234,6 +264,7 @@ class CourseCreate(BaseModel):
 class CourseUpdate(BaseModel):
     name: str | None = None
     code: str | None = None
+    study_level: StudyLevel | None = None
     duration_years: int | None = None
     description: str | None = None
     status: str | None = None
@@ -245,6 +276,7 @@ class CourseResponse(BaseModel):
     school_id: str
     name: str
     code: str
+    study_level: StudyLevel | None
     duration_years: int | None
     description: str | None
     status: str
@@ -363,6 +395,7 @@ class StudentEnrollmentCreate(BaseModel):
     )
     academic_year_id: str
     semester_id: str
+    year_of_study: int | None = Field(None, ge=1, le=10)
     start_date: date
     end_date: date | None = None
     notes: str | None = None
@@ -384,6 +417,7 @@ class StudentEnrollmentResponse(BaseModel):
     combination_id: str | None
     academic_year_id: str
     semester_id: str
+    year_of_study: int | None
     status: str
     start_date: date
     end_date: date | None

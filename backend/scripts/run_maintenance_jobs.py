@@ -188,6 +188,5 @@ def main(argv: list[str] | None = None) -> int:
 
     return run(args.base_url, args.timeout, args.include_admin, args.dry_run, args.json)
 
-
 if __name__ == "__main__":
     raise SystemExit(main())

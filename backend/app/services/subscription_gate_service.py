@@ -117,6 +117,10 @@ def _resolve_student_subscription_state(
     """
     now = _now()
 
+    # Institution-wide entitlement (Super Admin grant) takes precedence:
+    # every student enrolled at a covered institution is entitled.
+    institution_state = _institution_entitlement_state(db, student_id)
+
     # Solo subscription
     solo = db.query(Subscription).filter(
         Subscription.subscriber_type == "solo",
@@ -124,6 +128,8 @@ def _resolve_student_subscription_state(
     ).order_by(Subscription.period_end.desc()).first()
 
     states: list[dict] = []
+    if institution_state:
+        states.append(institution_state)
     if solo:
         states.append(_subscription_to_state(solo, now))
 
@@ -150,6 +156,27 @@ def _resolve_student_subscription_state(
                 "expired": 1, "suspended": 0, "cancelled": 0}
     best = max(states, key=lambda s: priority.get(s["status"], 0))
     return best
+
+
+def _institution_entitlement_state(db: Session, student_id: str) -> dict | None:
+    """Return an active state when the student's institution is covered."""
+    try:
+        from app.services.institution_subscription_service import (
+            student_entitlement,
+        )
+        entitlement = student_entitlement(db, student_id)
+    except Exception:
+        logger.exception("Failed to resolve institution entitlement")
+        return None
+
+    if not entitlement.get("has_entitlement"):
+        return None
+    return {
+        "status": "active",
+        "reason": None,
+        "source": "institution",
+        "institution_id": entitlement.get("institution_id"),
+    }
 
 
 def _subscription_to_state(sub: Subscription, now: datetime) -> dict:

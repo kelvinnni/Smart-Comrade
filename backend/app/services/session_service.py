@@ -13,7 +13,7 @@ from app.models.user import User
 from app.models.auth_extension import Session as SessionModel
 
 
-DEFAULT_SESSION_MINUTES = 1440   # 24 hours (regular users)
+DEFAULT_SESSION_MINUTES = 60     # 1 hour (regular users; revocable server-side)
 ADMIN_SESSION_MINUTES = 720      # 12 hours (admins)
 MAX_CONCURRENT_SESSIONS = 5      # per spec §11.2
 

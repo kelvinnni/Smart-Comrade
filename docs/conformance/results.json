@@ -1,0 +1,1779 @@
+{
+  "generated": "2026-11-24T06:23:25.884700+00:00",
+  "modules": [
+    {
+      "module": 1,
+      "name": "User accounts",
+      "result": "partial",
+      "screens_found": 10,
+      "screens_expected": 10,
+      "backend_found": 9,
+      "backend_expected": 9,
+      "backend_linked": 7,
+      "gaps": [
+        "route constants without a generator case: login, registerPersonal, verifyEmail, registerInstitution, registerReview, forgotPassword, profile, account, privacy, settings",
+        "backend routes not called by Flutter: POST /auth/deactivate, POST /auth/reactivate"
+      ]
+    },
+    {
+      "module": 2,
+      "name": "Academic structure",
+      "result": "partial",
+      "screens_found": 4,
+      "screens_expected": 4,
+      "backend_found": 6,
+      "backend_expected": 6,
+      "backend_linked": 1,
+      "gaps": [
+        "route constants without a generator case: academicProfile, institution, school, programme",
+        "backend routes not called by Flutter: GET /academic/institutions, GET /academic/schools, GET /academic/courses, GET /academic/units, GET /academic/academic-years"
+      ]
+    },
+    {
+      "module": 3,
+      "name": "Student management",
+      "result": "partial",
+      "screens_found": 3,
+      "screens_expected": 3,
+      "backend_found": 3,
+      "backend_expected": 3,
+      "backend_linked": 1,
+      "gaps": [
+        "route constants without a generator case: academicProfile, units, unitDetail",
+        "backend routes not called by Flutter: GET /academic/student-enrollments, GET /academic/registration-statistics"
+      ]
+    },
+    {
+      "module": 4,
+      "name": "Group management",
+      "result": "partial",
+      "screens_found": 5,
+      "screens_expected": 5,
+      "backend_found": 6,
+      "backend_expected": 6,
+      "backend_linked": 3,
+      "gaps": [
+        "route constants without a generator case: groups, groupDetail, groupMembers, groupManagement, membershipRequests",
+        "backend routes not called by Flutter: POST /groups, GET /groups/{group_id}/members, GET /groups/{group_id}/officials"
+      ]
+    },
+    {
+      "module": 5,
+      "name": "Unit coordination",
+      "result": "partial",
+      "screens_found": 2,
+      "screens_expected": 2,
+      "backend_found": 4,
+      "backend_expected": 4,
+      "backend_linked": 2,
+      "gaps": [
+        "route constants without a generator case: unitAdmin, unitDetail",
+        "backend routes not called by Flutter: GET /unit-networks/{network_id}, GET /unit-offerings/{unit_offering_id}/discussions"
+      ]
+    },
+    {
+      "module": 6,
+      "name": "Communication",
+      "result": "partial",
+      "screens_found": 4,
+      "screens_expected": 4,
+      "backend_found": 7,
+      "backend_expected": 7,
+      "backend_linked": 6,
+      "gaps": [
+        "route constants without a generator case: messages, conversation, groupDiscussions, discussion",
+        "backend routes not called by Flutter: GET /communities/{community_id}/messages"
+      ]
+    },
+    {
+      "module": 7,
+      "name": "Announcements",
+      "result": "partial",
+      "screens_found": 3,
+      "screens_expected": 3,
+      "backend_found": 5,
+      "backend_expected": 5,
+      "backend_linked": 3,
+      "gaps": [
+        "route constants without a generator case: groupAnnouncements, manageAnnouncements, academicUpdates",
+        "backend routes not called by Flutter: GET /announcements/mine, GET /groups/{group_id}/announcements"
+      ]
+    },
+    {
+      "module": 8,
+      "name": "Notifications",
+      "result": "partial",
+      "screens_found": 2,
+      "screens_expected": 2,
+      "backend_found": 6,
+      "backend_expected": 6,
+      "backend_linked": 3,
+      "gaps": [
+        "route constants without a generator case: notifications, notificationSettings",
+        "backend routes not called by Flutter: GET /notifications/count, GET /auth/notification-preferences, PATCH /auth/notification-preferences"
+      ]
+    },
+    {
+      "module": 9,
+      "name": "Learning resources",
+      "result": "partial",
+      "screens_found": 3,
+      "screens_expected": 3,
+      "backend_found": 5,
+      "backend_expected": 5,
+      "backend_linked": 1,
+      "gaps": [
+        "route constants without a generator case: resources, resourceViewer, groupResources",
+        "backend routes not called by Flutter: GET /unit-offerings/{unit_offering_id}/resources, POST /unit-offerings/{unit_offering_id}/resources, POST /groups/{group_id}/uploads, GET /files/{file_id}"
+      ]
+    },
+    {
+      "module": 10,
+      "name": "Smart Study",
+      "result": "partial",
+      "screens_found": 4,
+      "screens_expected": 4,
+      "backend_found": 8,
+      "backend_expected": 8,
+      "backend_linked": 7,
+      "gaps": [
+        "route constants without a generator case: study, studyPlan, studySession, missedClasses",
+        "backend routes not called by Flutter: GET /productivity/insights"
+      ]
+    },
+    {
+      "module": 11,
+      "name": "Timetable and scheduling",
+      "result": "partial",
+      "screens_found": 2,
+      "screens_expected": 2,
+      "backend_found": 4,
+      "backend_expected": 4,
+      "backend_linked": 2,
+      "gaps": [
+        "route constants without a generator case: timetable, calendar",
+        "backend routes not called by Flutter: GET /groups/{group_id}/timetables, POST /groups/timetables/{timetable_id}/entries"
+      ]
+    },
+    {
+      "module": 12,
+      "name": "Academic activities",
+      "result": "partial",
+      "screens_found": 3,
+      "screens_expected": 3,
+      "backend_found": 5,
+      "backend_expected": 5,
+      "backend_linked": 3,
+      "gaps": [
+        "route constants without a generator case: events, event, groupActivities",
+        "backend routes not called by Flutter: GET /groups/{group_id}/activities, POST /groups/{group_id}/activities"
+      ]
+    },
+    {
+      "module": 13,
+      "name": "Student communities",
+      "result": "partial",
+      "screens_found": 2,
+      "screens_expected": 2,
+      "backend_found": 4,
+      "backend_expected": 4,
+      "backend_linked": 0,
+      "gaps": [
+        "route constants without a generator case: groups, groupDetail",
+        "no Flutter API call links to the expected backend routes"
+      ]
+    },
+    {
+      "module": 14,
+      "name": "Peer assistance",
+      "result": "partial",
+      "screens_found": 1,
+      "screens_expected": 1,
+      "backend_found": 3,
+      "backend_expected": 3,
+      "backend_linked": 3,
+      "gaps": [
+        "route constants without a generator case: discussion"
+      ]
+    },
+    {
+      "module": 15,
+      "name": "Mentorship",
+      "result": "partial",
+      "screens_found": 1,
+      "screens_expected": 1,
+      "backend_found": 7,
+      "backend_expected": 7,
+      "backend_linked": 4,
+      "gaps": [
+        "route constants without a generator case: mentorship",
+        "backend routes not called by Flutter: GET /mentorships, GET /mentorship-goals, GET /mentorship-sessions"
+      ]
+    },
+    {
+      "module": 16,
+      "name": "Competency development",
+      "result": "partial",
+      "screens_found": 3,
+      "screens_expected": 3,
+      "backend_found": 4,
+      "backend_expected": 4,
+      "backend_linked": 1,
+      "gaps": [
+        "route constants without a generator case: portfolio, achievements, activity",
+        "backend routes not called by Flutter: POST /awards, GET /projects/{project_id}/evaluations, POST /projects/{project_id}/peer-ratings"
+      ]
+    },
+    {
+      "module": 17,
+      "name": "Project management",
+      "result": "partial",
+      "screens_found": 7,
+      "screens_expected": 7,
+      "backend_found": 9,
+      "backend_expected": 9,
+      "backend_linked": 9,
+      "gaps": [
+        "route constants without a generator case: projects, createProject, projectDetail, projectTeam, projectWorkspace, projectTasks, projectMilestones"
+      ]
+    },
+    {
+      "module": 18,
+      "name": "Innovation",
+      "result": "partial",
+      "screens_found": 3,
+      "screens_expected": 3,
+      "backend_found": 4,
+      "backend_expected": 4,
+      "backend_linked": 0,
+      "gaps": [
+        "route constants without a generator case: createProject, projectWorkspace, showcase",
+        "no Flutter API call links to the expected backend routes"
+      ]
+    },
+    {
+      "module": 19,
+      "name": "Student portfolios",
+      "result": "partial",
+      "screens_found": 3,
+      "screens_expected": 3,
+      "backend_found": 5,
+      "backend_expected": 5,
+      "backend_linked": 3,
+      "gaps": [
+        "route constants without a generator case: portfolio, showcase, achievements",
+        "backend routes not called by Flutter: POST /portfolio/items, POST /projects/{project_id}/publication-requests"
+      ]
+    },
+    {
+      "module": 20,
+      "name": "External engagement access",
+      "result": "partial",
+      "screens_found": 3,
+      "screens_expected": 3,
+      "backend_found": 3,
+      "backend_expected": 3,
+      "backend_linked": 1,
+      "gaps": [
+        "route constants without a generator case: opportunity, article, publisher",
+        "backend routes not called by Flutter: GET /opportunities/for-me, GET /opportunities/{opportunity_id}/matches"
+      ]
+    },
+    {
+      "module": 21,
+      "name": "Elections and governance",
+      "result": "partial",
+      "screens_found": 8,
+      "screens_expected": 8,
+      "backend_found": 7,
+      "backend_expected": 7,
+      "backend_linked": 5,
+      "gaps": [
+        "route constants without a generator case: events, elections, candidate, voting, leadership, membershipRequests, manageAnnouncements, unitAdmin",
+        "backend routes not called by Flutter: GET /elections/{election_id}, POST /elections/{election_id}/candidates"
+      ]
+    },
+    {
+      "module": 22,
+      "name": "Reporting and activity records",
+      "result": "partial",
+      "screens_found": 2,
+      "screens_expected": 2,
+      "backend_found": 4,
+      "backend_expected": 4,
+      "backend_linked": 4,
+      "gaps": [
+        "route constants without a generator case: activity, report"
+      ]
+    }
+  ],
+  "api_calls": [
+    {
+      "method": "GET",
+      "path": "/academic/semesters",
+      "source": "frontend/flutter/lib/screens/academics.dart:676",
+      "matched": "GET /academic/semesters",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/academic/unit-memberships",
+      "source": "frontend/flutter/lib/screens/academics.dart:343",
+      "matched": "GET /academic/unit-memberships",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/announcements",
+      "source": "frontend/flutter/lib/screens/academics.dart:727",
+      "matched": "GET /announcements",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/announcements/{}",
+      "source": "frontend/flutter/lib/screens/home.dart:358",
+      "matched": "GET /announcements/{announcement_id}",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/auth/me",
+      "source": "frontend/flutter/lib/screens/academics.dart:140",
+      "matched": "GET /auth/me",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/auth/me/roles",
+      "source": "frontend/flutter/lib/screens/profile.dart:274",
+      "matched": "GET /auth/me/roles",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/awards",
+      "source": "frontend/flutter/lib/screens/profile.dart:324",
+      "matched": "GET /awards",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/conversations",
+      "source": "frontend/flutter/lib/screens/messages.dart:27",
+      "matched": "GET /conversations",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/conversations/{}/messages",
+      "source": "frontend/flutter/lib/screens/messages.dart:117",
+      "matched": "GET /conversations/{conversation_id}/messages",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/elections",
+      "source": "frontend/flutter/lib/screens/governance.dart:95",
+      "matched": "GET /elections",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/elections/{}/candidates",
+      "source": "frontend/flutter/lib/screens/governance.dart:198",
+      "matched": "GET /elections/{election_id}/candidates",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/events",
+      "source": "frontend/flutter/lib/screens/governance.dart:33",
+      "matched": "GET /events",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/events/{}",
+      "source": "frontend/flutter/lib/screens/home.dart:722",
+      "matched": "GET /events/{event_id}",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/files",
+      "source": "frontend/flutter/lib/screens/academics.dart:415",
+      "matched": "GET /files",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/financial/subscriptions/me",
+      "source": "frontend/flutter/lib/screens/profile.dart:431",
+      "matched": "GET /financial/subscriptions/me",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/forums",
+      "source": "frontend/flutter/lib/screens/projects.dart:469",
+      "matched": "GET /forums",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/groups",
+      "source": "frontend/flutter/lib/screens/governance.dart:353",
+      "matched": "GET /groups",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/groups/{}",
+      "source": "frontend/flutter/lib/screens/groups.dart:152",
+      "matched": "GET /groups/{group_id}",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/groups/{}/join-requests",
+      "source": "frontend/flutter/lib/screens/governance.dart:354",
+      "matched": "GET /groups/{group_id}/join-requests",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/institutions/me/entitlement",
+      "source": "frontend/flutter/lib/screens/academics.dart:141",
+      "matched": "GET /institutions/me/entitlement",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/me/assessments",
+      "source": "frontend/flutter/lib/screens/academics.dart:786",
+      "matched": "GET /me/assessments",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/me/assessments/{}/summary",
+      "source": "frontend/flutter/lib/screens/academics.dart:872",
+      "matched": "GET /me/assessments/{assessment_id}/summary",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/mentorship/access",
+      "source": "frontend/flutter/lib/screens/mentorship.dart:44",
+      "matched": "GET /mentorship/access",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/notifications",
+      "source": "frontend/flutter/lib/screens/home.dart:1104",
+      "matched": "GET /notifications",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/opportunities",
+      "source": "frontend/flutter/lib/screens/home.dart:67",
+      "matched": "GET /opportunities",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/portfolio/items",
+      "source": "frontend/flutter/lib/screens/projects.dart:1055",
+      "matched": "GET /portfolio/items",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/productivity/missed-classes",
+      "source": "frontend/flutter/lib/screens/study.dart:260",
+      "matched": "GET /productivity/missed-classes",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/productivity/week",
+      "source": "frontend/flutter/lib/screens/academics.dart:513",
+      "matched": "GET /productivity/week",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/projects",
+      "source": "frontend/flutter/lib/screens/projects.dart:36",
+      "matched": "GET /projects",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/projects/{}",
+      "source": "frontend/flutter/lib/screens/projects.dart:175",
+      "matched": "GET /projects/{project_id}",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/projects/{}/members",
+      "source": "frontend/flutter/lib/screens/projects.dart:410",
+      "matched": "GET /projects/{project_id}/members",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/projects/{}/milestones",
+      "source": "frontend/flutter/lib/screens/projects.dart:864",
+      "matched": "GET /projects/{project_id}/milestones",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/projects/{}/tasks",
+      "source": "frontend/flutter/lib/screens/projects.dart:715",
+      "matched": "GET /projects/{project_id}/tasks",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/search",
+      "source": "frontend/flutter/lib/screens/home.dart:902",
+      "matched": "GET /search",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/showcase",
+      "source": "frontend/flutter/lib/screens/projects.dart:999",
+      "matched": "GET /showcase",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/topics/{}/replies",
+      "source": "frontend/flutter/lib/screens/home.dart:568",
+      "matched": "GET /topics/{topic_id}/replies",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/unit-offerings",
+      "source": "frontend/flutter/lib/screens/academics.dart:345",
+      "matched": "GET /unit-offerings",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/unit-representatives",
+      "source": "frontend/flutter/lib/screens/governance.dart:493",
+      "matched": "GET /unit-representatives",
+      "failure": null
+    },
+    {
+      "method": "PATCH",
+      "path": "/auth/me",
+      "source": "frontend/flutter/lib/screens/profile.dart:198",
+      "matched": "PATCH /auth/me",
+      "failure": null
+    },
+    {
+      "method": "PATCH",
+      "path": "/project-tasks/{}",
+      "source": "frontend/flutter/lib/screens/projects.dart:720",
+      "matched": "PATCH /project-tasks/{task_id}",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/announcements",
+      "source": "frontend/flutter/lib/screens/governance.dart:424",
+      "matched": "POST /announcements",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/auth/change-password",
+      "source": "frontend/flutter/lib/screens/profile.dart:594",
+      "matched": "POST /auth/change-password",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/auth/forgot-password",
+      "source": "frontend/flutter/lib/screens/auth.dart:1193",
+      "matched": "POST /auth/forgot-password",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "source": "frontend/flutter/lib/state/auth.dart:78",
+      "matched": "POST /auth/login",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/auth/logout",
+      "source": "frontend/flutter/lib/state/auth.dart:135",
+      "matched": "POST /auth/logout",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/auth/register/student",
+      "source": "frontend/flutter/lib/screens/auth.dart:1086",
+      "matched": "POST /auth/register/student",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/auth/resend-otp",
+      "source": "frontend/flutter/lib/screens/auth.dart:593",
+      "matched": "POST /auth/resend-otp",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/auth/verify-email",
+      "source": "frontend/flutter/lib/screens/auth.dart:571",
+      "matched": "POST /auth/verify-email",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/communities/{}/messages",
+      "source": "frontend/flutter/lib/screens/groups.dart:631",
+      "matched": "POST /communities/{community_id}/messages",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/conversations/{}/messages",
+      "source": "frontend/flutter/lib/screens/messages.dart:129",
+      "matched": "POST /conversations/{conversation_id}/messages",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/elections/{}/vote",
+      "source": "frontend/flutter/lib/screens/governance.dart:207",
+      "matched": "POST /elections/{election_id}/vote",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/events/{}/join",
+      "source": "frontend/flutter/lib/screens/home.dart:735",
+      "matched": "POST /events/{event_id}/join",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/groups/join-requests/{}/{}",
+      "source": "frontend/flutter/lib/screens/groups.dart:698",
+      "matched": "POST /groups/join-requests/{request_id}/approve",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/groups/{}/announcements",
+      "source": "frontend/flutter/lib/features/representation/presentation/screens/group/group_representation.dart:254",
+      "matched": "POST /groups/{group_id}/announcements",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/groups/{}/meetings",
+      "source": "frontend/flutter/lib/features/representation/presentation/screens/group/group_representation.dart:199",
+      "matched": "POST /groups/{group_id}/meetings",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/impeachments/{}/verdict/vote",
+      "source": "frontend/flutter/lib/features/representation/presentation/screens/shared/representation_shared.dart:269",
+      "matched": "POST /impeachments/{case_id}/verdict/vote",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/mentorship-goals",
+      "source": "frontend/flutter/lib/screens/mentorship.dart:168",
+      "matched": "POST /mentorship-goals",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/mentorship-sessions",
+      "source": "frontend/flutter/lib/screens/mentorship.dart:236",
+      "matched": "POST /mentorship-sessions",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/mentorships",
+      "source": "frontend/flutter/lib/screens/mentorship.dart:120",
+      "matched": "POST /mentorships",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/notifications/read",
+      "source": "frontend/flutter/lib/screens/home.dart:1113",
+      "matched": "POST /notifications/read",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/notifications/{}/dismiss",
+      "source": "frontend/flutter/lib/screens/home.dart:1125",
+      "matched": "POST /notifications/{notification_id}/dismiss",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/productivity/missed-classes",
+      "source": "frontend/flutter/lib/screens/study.dart:306",
+      "matched": "POST /productivity/missed-classes",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/productivity/missed-classes/{}/task",
+      "source": "frontend/flutter/lib/screens/study.dart:326",
+      "matched": "POST /productivity/missed-classes/{catchup_id}/task",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/productivity/sessions/start",
+      "source": "frontend/flutter/lib/screens/study.dart:519",
+      "matched": "POST /productivity/sessions/start",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/productivity/sessions/{}/end",
+      "source": "frontend/flutter/lib/screens/study.dart:549",
+      "matched": "POST /productivity/sessions/{session_id}/end",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/productivity/study-plans",
+      "source": "frontend/flutter/lib/screens/study.dart:419",
+      "matched": "POST /productivity/study-plans",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/project-milestones/{}/complete",
+      "source": "frontend/flutter/lib/screens/projects.dart:869",
+      "matched": "POST /project-milestones/{milestone_id}/complete",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/projects",
+      "source": "frontend/flutter/lib/screens/projects.dart:293",
+      "matched": "POST /projects",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/projects/{}/milestones",
+      "source": "frontend/flutter/lib/screens/projects.dart:922",
+      "matched": "POST /projects/{project_id}/milestones",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/projects/{}/tasks",
+      "source": "frontend/flutter/lib/screens/projects.dart:780",
+      "matched": "POST /projects/{project_id}/tasks",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/reports",
+      "source": "frontend/flutter/lib/features/representation/presentation/screens/shared/representation_shared.dart:402",
+      "matched": "POST /reports",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/topics/{}/replies",
+      "source": "frontend/flutter/lib/screens/home.dart:580",
+      "matched": "POST /topics/{topic_id}/replies",
+      "failure": null
+    }
+  ],
+  "pwa_api_calls": [
+    {
+      "method": "DELETE",
+      "path": "/assessments/{}/questions/{}",
+      "source": "frontend/pwa/src/services/appService.js:103",
+      "matched": "DELETE /assessments/{assessment_id}/questions/{question_id}",
+      "failure": null
+    },
+    {
+      "method": "DELETE",
+      "path": "/auth/sessions",
+      "source": "frontend/pwa/src/services/appService.js:43",
+      "matched": "DELETE /auth/sessions",
+      "failure": null
+    },
+    {
+      "method": "DELETE",
+      "path": "/auth/sessions/{}",
+      "source": "frontend/pwa/src/services/appService.js:42",
+      "matched": "DELETE /auth/sessions/{session_id}",
+      "failure": null
+    },
+    {
+      "method": "DELETE",
+      "path": "/break-glass/session",
+      "source": "frontend/pwa/src/services/adminService.js:241",
+      "matched": "DELETE /break-glass/session",
+      "failure": null
+    },
+    {
+      "method": "DELETE",
+      "path": "/institutions/{}/subscription",
+      "source": "frontend/pwa/src/services/adminService.js:265",
+      "matched": "DELETE /institutions/{institution_id}/subscription",
+      "failure": null
+    },
+    {
+      "method": "DELETE",
+      "path": "/lecturers/me/affiliations/{}",
+      "source": "frontend/pwa/src/services/appService.js:48",
+      "matched": "DELETE /lecturers/me/affiliations/{affiliation_id}",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/admin/rollout/region-view",
+      "source": "frontend/pwa/src/pages/admin/RegionalDashboard.jsx:15",
+      "matched": "GET /admin/rollout/region-view",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/assessment-catalog",
+      "source": "frontend/pwa/src/services/appService.js:171",
+      "matched": "GET /assessment-catalog",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/assessment-catalog/{}",
+      "source": "frontend/pwa/src/services/appService.js:174",
+      "matched": "GET /assessment-catalog/{assessment_id}",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/assessments",
+      "source": "frontend/pwa/src/services/appService.js:65",
+      "matched": "GET /assessments",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/assessments/{}",
+      "source": "frontend/pwa/src/services/appService.js:68",
+      "matched": "GET /assessments/{assessment_id}",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/assessments/{}/analytics",
+      "source": "frontend/pwa/src/services/appService.js:166",
+      "matched": "GET /assessments/{assessment_id}/analytics",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/assessments/{}/audience",
+      "source": "frontend/pwa/src/services/appService.js:91",
+      "matched": "GET /assessments/{assessment_id}/audience",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/assessments/{}/pending-grading",
+      "source": "frontend/pwa/src/services/appService.js:144",
+      "matched": "GET /assessments/{assessment_id}/pending-grading",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/assessments/{}/questions",
+      "source": "frontend/pwa/src/services/appService.js:94",
+      "matched": "GET /assessments/{assessment_id}/questions",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/attempts/{}",
+      "source": "frontend/pwa/src/services/appService.js:118",
+      "matched": "GET /attempts/{attempt_id}",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/attempts/{}/questions",
+      "source": "frontend/pwa/src/services/appService.js:124",
+      "matched": "GET /attempts/{attempt_id}/questions",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/attempts/{}/status",
+      "source": "frontend/pwa/src/services/appService.js:121",
+      "matched": "GET /attempts/{attempt_id}/status",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/auth/2fa/status",
+      "source": "frontend/pwa/src/services/appService.js:33",
+      "matched": "GET /auth/2fa/status",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/auth/me",
+      "source": "frontend/pwa/src/context/AuthContext.jsx:43",
+      "matched": "GET /auth/me",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/auth/me/roles",
+      "source": "frontend/pwa/src/context/AuthContext.jsx:44",
+      "matched": "GET /auth/me/roles",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/auth/registered-external-users",
+      "source": "frontend/pwa/src/services/adminService.js:192",
+      "matched": "GET /auth/registered-external-users",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/auth/sessions",
+      "source": "frontend/pwa/src/services/appService.js:40",
+      "matched": "GET /auth/sessions",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/break-glass/status",
+      "source": "frontend/pwa/src/services/adminService.js:232",
+      "matched": "GET /break-glass/status",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/classes",
+      "source": "frontend/pwa/src/services/appService.js:49",
+      "matched": "GET /classes",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/classes/{}/attendance/view",
+      "source": "frontend/pwa/src/services/appService.js:53",
+      "matched": "GET /classes/{class_id}/attendance/view",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/clubs/regional/pending",
+      "source": "frontend/pwa/src/pages/admin/RegionalApprovals.jsx:18",
+      "matched": "GET /clubs/regional/pending",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/events",
+      "source": "frontend/pwa/src/services/appService.js:216",
+      "matched": "GET /events",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/events/mine",
+      "source": "frontend/pwa/src/services/appService.js:220",
+      "matched": "GET /events/mine",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/external/me",
+      "source": "frontend/pwa/src/services/appService.js:197",
+      "matched": "GET /external/me",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/external/me/dashboard",
+      "source": "frontend/pwa/src/services/appService.js:205",
+      "matched": "GET /external/me/dashboard",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/institutions/{}/entitlement",
+      "source": "frontend/pwa/src/services/adminService.js:261",
+      "matched": "GET /institutions/{institution_id}/entitlement",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/institutions/{}/subscription",
+      "source": "frontend/pwa/src/services/adminService.js:257",
+      "matched": "GET /institutions/{institution_id}/subscription",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/institutions/{}/subscriptions",
+      "source": "frontend/pwa/src/services/adminService.js:259",
+      "matched": "GET /institutions/{institution_id}/subscriptions",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/lecturers/me/affiliations",
+      "source": "frontend/pwa/src/services/appService.js:46",
+      "matched": "GET /lecturers/me/affiliations",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/me/appeals",
+      "source": "frontend/pwa/src/services/appService.js:141",
+      "matched": "GET /me/appeals",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/me/assessments",
+      "source": "frontend/pwa/src/services/appService.js:57",
+      "matched": "GET /me/assessments",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/me/assessments/{}/summary",
+      "source": "frontend/pwa/src/services/appService.js:60",
+      "matched": "GET /me/assessments/{assessment_id}/summary",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/me/results",
+      "source": "frontend/pwa/src/services/appService.js:134",
+      "matched": "GET /me/results",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/mentors",
+      "source": "frontend/pwa/src/services/appService.js:252",
+      "matched": "GET /mentors",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/mentorships",
+      "source": "frontend/pwa/src/services/appService.js:258",
+      "matched": "GET /mentorships",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/notifications",
+      "source": "frontend/pwa/src/services/appService.js:182",
+      "matched": "GET /notifications",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/notifications/count",
+      "source": "frontend/pwa/src/services/appService.js:184",
+      "matched": "GET /notifications/count",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/opportunities",
+      "source": "frontend/pwa/src/services/appService.js:208",
+      "matched": "GET /opportunities",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/opportunities/for-me",
+      "source": "frontend/pwa/src/services/appService.js:211",
+      "matched": "GET /opportunities/for-me",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/productivity/insights",
+      "source": "frontend/pwa/src/services/appService.js:247",
+      "matched": "GET /productivity/insights",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/productivity/sessions",
+      "source": "frontend/pwa/src/services/appService.js:238",
+      "matched": "GET /productivity/sessions",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/productivity/tasks",
+      "source": "frontend/pwa/src/services/appService.js:225",
+      "matched": "GET /productivity/tasks",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/productivity/time-blocks",
+      "source": "frontend/pwa/src/services/appService.js:233",
+      "matched": "GET /productivity/time-blocks",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/projects",
+      "source": "frontend/pwa/src/services/appService.js:262",
+      "matched": "GET /projects",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/projects/{}",
+      "source": "frontend/pwa/src/services/appService.js:264",
+      "matched": "GET /projects/{project_id}",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/results/{}",
+      "source": "frontend/pwa/src/services/appService.js:136",
+      "matched": "GET /results/{result_id}",
+      "failure": null
+    },
+    {
+      "method": "GET",
+      "path": "/unit-proposals",
+      "source": "frontend/pwa/src/pages/admin/RegionalApprovals.jsx:19",
+      "matched": "GET /unit-proposals",
+      "failure": null
+    },
+    {
+      "method": "PATCH",
+      "path": "/assessments/{}",
+      "source": "frontend/pwa/src/services/appService.js:77",
+      "matched": "PATCH /assessments/{assessment_id}",
+      "failure": null
+    },
+    {
+      "method": "PATCH",
+      "path": "/assessments/{}/questions/{}",
+      "source": "frontend/pwa/src/services/appService.js:100",
+      "matched": "PATCH /assessments/{assessment_id}/questions/{question_id}",
+      "failure": null
+    },
+    {
+      "method": "PATCH",
+      "path": "/classes/{}/reschedule",
+      "source": "frontend/pwa/src/services/appService.js:51",
+      "matched": "PATCH /classes/{class_id}/reschedule",
+      "failure": null
+    },
+    {
+      "method": "PATCH",
+      "path": "/external/me",
+      "source": "frontend/pwa/src/services/appService.js:200",
+      "matched": "PATCH /external/me",
+      "failure": null
+    },
+    {
+      "method": "PATCH",
+      "path": "/productivity/tasks/{}",
+      "source": "frontend/pwa/src/services/appService.js:231",
+      "matched": "PATCH /productivity/tasks/{task_id}",
+      "failure": null
+    },
+    {
+      "method": "PATCH",
+      "path": "/unit-proposals/{}/items/{}",
+      "source": "frontend/pwa/src/services/adminService.js:310",
+      "matched": "PATCH /unit-proposals/{proposal_id}/items/{item_id}",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/assessment-catalog/{}/rate",
+      "source": "frontend/pwa/src/services/appService.js:177",
+      "matched": "POST /assessment-catalog/{assessment_id}/rate",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/assessment-catalog/{}/start",
+      "source": "frontend/pwa/src/services/appService.js:116",
+      "matched": "POST /assessment-catalog/{assessment_id}/start",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/assessments/directed",
+      "source": "frontend/pwa/src/services/appService.js:71",
+      "matched": "POST /assessments/directed",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/assessments/system-wide",
+      "source": "frontend/pwa/src/services/appService.js:74",
+      "matched": "POST /assessments/system-wide",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/assessments/{}/archive",
+      "source": "frontend/pwa/src/services/appService.js:88",
+      "matched": "POST /assessments/{assessment_id}/archive",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/assessments/{}/attempts",
+      "source": "frontend/pwa/src/services/appService.js:113",
+      "matched": "POST /assessments/{assessment_id}/attempts",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/assessments/{}/close",
+      "source": "frontend/pwa/src/services/appService.js:85",
+      "matched": "POST /assessments/{assessment_id}/close",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/assessments/{}/publish",
+      "source": "frontend/pwa/src/services/appService.js:80",
+      "matched": "POST /assessments/{assessment_id}/publish",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/assessments/{}/questions",
+      "source": "frontend/pwa/src/services/appService.js:97",
+      "matched": "POST /assessments/{assessment_id}/questions",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/assessments/{}/questions/reorder",
+      "source": "frontend/pwa/src/services/appService.js:106",
+      "matched": "POST /assessments/{assessment_id}/questions/reorder",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/attempts/{}/auto-grade",
+      "source": "frontend/pwa/src/services/appService.js:152",
+      "matched": "POST /attempts/{attempt_id}/auto-grade",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/attempts/{}/finalise",
+      "source": "frontend/pwa/src/services/appService.js:155",
+      "matched": "POST /attempts/{attempt_id}/finalise",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/attempts/{}/responses",
+      "source": "frontend/pwa/src/services/appService.js:127",
+      "matched": "POST /attempts/{attempt_id}/responses",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/attempts/{}/submit",
+      "source": "frontend/pwa/src/services/appService.js:130",
+      "matched": "POST /attempts/{attempt_id}/submit",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/auth/2fa/resend-challenge",
+      "source": "frontend/pwa/src/pages/auth/LoginPage.jsx:157",
+      "matched": "POST /auth/2fa/resend-challenge",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/auth/2fa/setup",
+      "source": "frontend/pwa/src/pages/auth/LoginPage.jsx:104",
+      "matched": "POST /auth/2fa/setup",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/auth/2fa/verify-login",
+      "source": "frontend/pwa/src/pages/auth/LoginPage.jsx:136",
+      "matched": "POST /auth/2fa/verify-login",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/auth/2fa/verify-setup",
+      "source": "frontend/pwa/src/pages/auth/LoginPage.jsx:121",
+      "matched": "POST /auth/2fa/verify-setup",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/auth/change-password",
+      "source": "frontend/pwa/src/services/appService.js:23",
+      "matched": "POST /auth/change-password",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/auth/forgot-password",
+      "source": "frontend/pwa/src/services/appService.js:17",
+      "matched": "POST /auth/forgot-password",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "source": "frontend/pwa/src/pages/auth/LoginPage.jsx:48",
+      "matched": "POST /auth/login",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/auth/logout",
+      "source": "frontend/pwa/src/context/AuthContext.jsx:95",
+      "matched": "POST /auth/logout",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/auth/pending-approvals/{}",
+      "source": "frontend/pwa/src/services/adminService.js:194",
+      "matched": "POST /auth/pending-approvals/{user_id}",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/auth/register/{}",
+      "source": "frontend/pwa/src/services/appService.js:8",
+      "matched": "POST /auth/register/alumni",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/auth/resend-otp",
+      "source": "frontend/pwa/src/services/appService.js:14",
+      "matched": "POST /auth/resend-otp",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/auth/reset-password",
+      "source": "frontend/pwa/src/services/appService.js:20",
+      "matched": "POST /auth/reset-password",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/auth/send-phone-otp",
+      "source": "frontend/pwa/src/services/appService.js:29",
+      "matched": "POST /auth/send-phone-otp",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/auth/step-up",
+      "source": "frontend/pwa/src/services/adminService.js:14",
+      "matched": "POST /auth/step-up",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/auth/verify-email",
+      "source": "frontend/pwa/src/services/appService.js:11",
+      "matched": "POST /auth/verify-email",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/auth/verify-phone",
+      "source": "frontend/pwa/src/services/appService.js:31",
+      "matched": "POST /auth/verify-phone",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/break-glass/regenerate",
+      "source": "frontend/pwa/src/services/adminService.js:239",
+      "matched": "POST /break-glass/regenerate",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/break-glass/setup",
+      "source": "frontend/pwa/src/services/adminService.js:235",
+      "matched": "POST /break-glass/setup",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/classes",
+      "source": "frontend/pwa/src/services/appService.js:50",
+      "matched": "POST /classes",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/classes/{}/cancel",
+      "source": "frontend/pwa/src/services/appService.js:52",
+      "matched": "POST /classes/{class_id}/cancel",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/clubs/{}/regional-rep/{}",
+      "source": "frontend/pwa/src/pages/admin/RegionalApprovals.jsx:39",
+      "matched": "POST /clubs/{club_id}/regional-rep/approve",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/events/{}/join",
+      "source": "frontend/pwa/src/services/appService.js:218",
+      "matched": "POST /events/{event_id}/join",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/external/me/verification",
+      "source": "frontend/pwa/src/services/appService.js:203",
+      "matched": "POST /external/me/verification",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/external/opportunities",
+      "source": "frontend/pwa/src/services/appService.js:214",
+      "matched": "POST /external/opportunities",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/institutions/{}/subscription",
+      "source": "frontend/pwa/src/services/adminService.js:263",
+      "matched": "POST /institutions/{institution_id}/subscription",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/lecturers/me/affiliations",
+      "source": "frontend/pwa/src/services/appService.js:47",
+      "matched": "POST /lecturers/me/affiliations",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/mentorships",
+      "source": "frontend/pwa/src/services/appService.js:255",
+      "matched": "POST /mentorships",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/notifications/read",
+      "source": "frontend/pwa/src/services/appService.js:187",
+      "matched": "POST /notifications/read",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/notifications/{}/acknowledge",
+      "source": "frontend/pwa/src/services/appService.js:193",
+      "matched": "POST /notifications/{notification_id}/acknowledge",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/notifications/{}/dismiss",
+      "source": "frontend/pwa/src/services/appService.js:190",
+      "matched": "POST /notifications/{notification_id}/dismiss",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/productivity/sessions/start",
+      "source": "frontend/pwa/src/services/appService.js:241",
+      "matched": "POST /productivity/sessions/start",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/productivity/sessions/{}/end",
+      "source": "frontend/pwa/src/services/appService.js:244",
+      "matched": "POST /productivity/sessions/{session_id}/end",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/productivity/tasks",
+      "source": "frontend/pwa/src/services/appService.js:228",
+      "matched": "POST /productivity/tasks",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/productivity/time-blocks",
+      "source": "frontend/pwa/src/services/appService.js:236",
+      "matched": "POST /productivity/time-blocks",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/projects",
+      "source": "frontend/pwa/src/services/appService.js:266",
+      "matched": "POST /projects",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/responses/{}/grade",
+      "source": "frontend/pwa/src/services/appService.js:149",
+      "matched": "POST /responses/{response_id}/grade",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/results/{}/appeals",
+      "source": "frontend/pwa/src/services/appService.js:139",
+      "matched": "POST /results/{result_id}/appeals",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/results/{}/correct",
+      "source": "frontend/pwa/src/services/appService.js:163",
+      "matched": "POST /results/{result_id}/correct",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/results/{}/finalise",
+      "source": "frontend/pwa/src/services/appService.js:160",
+      "matched": "POST /results/{result_id}/finalise",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/unit-proposals/escalate-sweep",
+      "source": "frontend/pwa/src/services/adminService.js:311",
+      "matched": "POST /unit-proposals/escalate-sweep",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/unit-proposals/{}/approve",
+      "source": "frontend/pwa/src/pages/admin/RegionalApprovals.jsx:41",
+      "matched": "POST /unit-proposals/{proposal_id}/approve",
+      "failure": null
+    },
+    {
+      "method": "POST",
+      "path": "/unit-proposals/{}/reject",
+      "source": "frontend/pwa/src/pages/admin/RegionalApprovals.jsx:43",
+      "matched": "POST /unit-proposals/{proposal_id}/reject",
+      "failure": null
+    }
+  ],
+  "runtime": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "status": 200,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/auth/me",
+      "status": 200,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/notifications",
+      "status": 200,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/announcements",
+      "status": 200,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/events",
+      "status": 200,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/opportunities",
+      "status": 200,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/projects",
+      "status": 200,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/groups",
+      "status": 200,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/academic/units",
+      "status": 200,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/productivity/week",
+      "status": 200,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/awards",
+      "status": 200,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/elections",
+      "status": 200,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/conversations",
+      "status": 200,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/academic/unit-memberships",
+      "status": 200,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/me/assessments",
+      "status": 200,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/unit-representatives",
+      "status": 200,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/portfolio/items",
+      "status": 200,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/showcase",
+      "status": 200,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/forums",
+      "status": 200,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/institutions/me/entitlement",
+      "status": 200,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/financial/subscriptions/me",
+      "status": 200,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/auth/notification-preferences",
+      "status": 200,
+      "result": "PASS",
+      "detail": ""
+    }
+  ]
+}

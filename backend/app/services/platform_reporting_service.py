@@ -12,7 +12,7 @@ import io
 import json
 from datetime import datetime, timedelta, timezone
 
-from sqlalchemy import func
+from sqlalchemy import case, func
 from sqlalchemy.orm import Session
 
 from app.models.platform_admin import (
@@ -56,7 +56,7 @@ def _assert_scoped_admin(db: Session, user_id: str, *, super_only: bool = False)
 # System analytics
 # ============================================================================
 
-def system_analytics(db: Session, *, days: int = 30) -> dict:
+def system_analytics(db: Session, *, days: int = 30, api_metrics: dict | None = None) -> dict:
     since = _now() - timedelta(days=days)
 
     from app.models.user import User
@@ -74,6 +74,23 @@ def system_analytics(db: Session, *, days: int = 30) -> dict:
     financial = _financial_trends(db, since)
     security = _security_events(db, since)
     operations = _operational_health(db)
+    trends = _analytics_trends(db, since)
+    if api_metrics:
+        trends["api_calls"] = {
+            "available": True,
+            "scope": "current_worker_since_startup",
+            "total": int(api_metrics.get("total", 0)),
+            "by_status": dict(api_metrics.get("by_status", {})),
+            "by_method": dict(api_metrics.get("by_method", {})),
+            "by_route": dict(api_metrics.get("by_route", {})),
+            "per_minute": [
+                {"date": minute, "calls": count}
+                for minute, count in sorted(api_metrics.get("by_minute", {}).items())
+            ],
+            "average_latency_ms": round(
+                float(api_metrics.get("total_latency_ms", 0)) / max(int(api_metrics.get("total", 0)), 1), 2
+            ),
+        }
 
     return {
         "window_days": days,
@@ -85,7 +102,70 @@ def system_analytics(db: Session, *, days: int = 30) -> dict:
         "financial": financial,
         "security": security,
         "operations": operations,
+        "trends": trends,
         "privacy_note": "Aggregated only. No individual student data is exposed here.",
+    }
+
+
+def _analytics_trends(db: Session, since: datetime) -> dict:
+    """Daily aggregates for the admin line charts, plus scoped revenue totals."""
+    from app.models.user import User
+    from app.models.financial import Transaction
+    from app.models.academic import Institution, County, Region
+    from app.models.platform_admin import ProcessedWebhook
+    from app.models.group import Group
+
+    date_key = func.date(User.created_at)
+    registrations = db.query(date_key, func.count(User.id)).filter(
+        User.created_at >= since
+    ).group_by(date_key).order_by(date_key).all()
+
+    transaction_day = func.date(Transaction.created_at)
+    payment_rows = db.query(
+        transaction_day,
+        func.count(Transaction.id),
+        func.sum(case((Transaction.status == "successful", 1), else_=0)),
+    ).filter(Transaction.created_at >= since).group_by(transaction_day).order_by(transaction_day).all()
+
+    webhook_day = func.date(ProcessedWebhook.created_at)
+    webhook_rows = db.query(
+        webhook_day,
+        func.count(ProcessedWebhook.id),
+        func.sum(case((ProcessedWebhook.signature_valid.is_(False), 1), else_=0)),
+    ).filter(ProcessedWebhook.created_at >= since).group_by(webhook_day).order_by(webhook_day).all()
+
+    institutional_id = func.coalesce(User.institution_id, Group.institution_id)
+    regional_rows = db.query(
+        Region.name,
+        Transaction.currency,
+        func.count(Transaction.id),
+        func.sum(Transaction.amount),
+    ).select_from(Transaction).outerjoin(
+        User, Transaction.payer_user_id == User.id
+    ).outerjoin(Group, Transaction.payer_group_id == Group.id).join(
+        Institution, Institution.id == institutional_id
+    ).join(County, Institution.county_id == County.id).join(
+        Region, County.region_id == Region.id
+    ).filter(
+        Transaction.created_at >= since,
+        Transaction.status == "successful",
+    ).group_by(Region.name, Transaction.currency).order_by(Region.name).all()
+
+    return {
+        "registrations": [{"date": str(day), "count": count} for day, count in registrations],
+        "payments": [
+            {"date": str(day), "transactions": count, "successful": int(successful or 0)}
+            for day, count, successful in payment_rows
+        ],
+        "webhooks": [
+            {"date": str(day), "calls": count, "rejected": int(rejected or 0)}
+            for day, count, rejected in webhook_rows
+        ],
+        "regional_financial": [
+            {"region": name, "currency": currency, "transactions": count, "contribution": int(amount or 0)}
+            for name, currency, count, amount in regional_rows
+        ],
+        "api_calls": {"available": False, "reason": "API request telemetry is not currently stored."},
     }
 
 

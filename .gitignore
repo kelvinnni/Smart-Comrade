@@ -13,6 +13,9 @@ downloads/
 eggs/
 .eggs/
 lib/
+# The generic Python lib/ rule must not hide the Flutter application source.
+!frontend/flutter/lib/
+!frontend/flutter/lib/**
 lib64/
 parts/
 sdist/

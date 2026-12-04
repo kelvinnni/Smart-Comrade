@@ -61,28 +61,22 @@ NEW_PERMISSIONS = [
 ROLE_PERMISSIONS: dict[str, list[str]] = {
     "investor": [
         "external.view_self",
-        "external.edit_self",
         "notification.manage",
     ],
     "organization": [
         "external.view_self",
-        "external.edit_self",
         "notification.manage",
     ],
     "alumni": [
         "external.view_self",
-        "external.edit_self",
         "notification.manage",
     ],
     "mentor": [
         "external.view_self",
-        "external.edit_self",
         "notification.manage",
-        "mentor.assess",
     ],
     "specialist": [
         "external.view_self",
-        "external.edit_self",
         "notification.manage",
     ],
     "institution_admin": [

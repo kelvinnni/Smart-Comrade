@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Comrade — Admin Console</title>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wght@300;400;500;600;700;800;900&family=Epilogue:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0d0f17;
+  --ink2: #151823;
+  --ink3: #1c2130;
+  --panel: #202535;
+  --panel2: #252c3f;
+  --line: rgba(255,255,255,0.06);
+  --line2: rgba(255,255,255,0.1);
+  --txt: #dde2f0;
+  --txt2: #7e88a8;
+  --txt3: #424d6a;
+  --cyan: #00d4c8;
+  --blue: #3b82f6;
+  --violet: #8b5cf6;
+  --amber: #f59e0b;
+  --rose: #f43f5e;
+  --emerald: #10b981;
+  --sky: #0ea5e9;
+  --r: 12px;
+  --r-sm: 7px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.35);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Epilogue',sans-serif;
+  background:var(--ink);
+  color:var(--txt);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ── LAYOUT ── */
+.shell{display:flex;min-height:100vh;}
+
+/* ── SIDEBAR ── */
+.side{
+  width:220px;flex-shrink:0;
+  background:var(--ink2);
+  border-right:1px solid var(--line);
+  display:flex;flex-direction:column;
+  position:fixed;top:0;left:0;bottom:0;
+  z-index:200;
+  transition:transform .25s ease;
+}
+.side-brand{
+  padding:22px 18px 18px;
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:10px;
+}
+.brand-icon{
+  width:34px;height:34px;border-radius:9px;
+  background:linear-gradient(135deg,var(--cyan),var(--blue));
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;flex-shrink:0;
+}
+.brand-name{
+  font-family:'Anybody',sans-serif;
+  font-weight:700;font-size:15px;
+  letter-spacing:-.3px;line-height:1;
+}
+.brand-tag{font-size:10px;color:var(--txt3);margin-top:1px;letter-spacing:.5px;}
+
+.nav-group{margin-top:4px;}
+.nav-label{
+  padding:14px 18px 6px;
+  font-size:10px;font-weight:700;letter-spacing:1.5px;
+  color:var(--txt3);text-transform:uppercase;
+}
+.nav-item{
+  display:flex;align-items:center;gap:9px;
+  padding:8px 16px 8px 18px;margin:1px 8px;
+  border-radius:var(--r-sm);
+  cursor:pointer;font-size:13px;color:var(--txt2);
+  transition:all .18s;position:relative;
+  white-space:nowrap;
+}
+.nav-item:hover{background:var(--ink3);color:var(--txt);}
+.nav-item.on{
+  background:rgba(0,212,200,0.1);
+  color:var(--cyan);
+  border:1px solid rgba(0,212,200,0.18);
+}
+.nav-item.on::before{
+  content:'';
+  position:absolute;left:-8px;top:50%;transform:translateY(-50%);
+  width:3px;height:55%;border-radius:0 2px 2px 0;
+  background:var(--cyan);
+}
+.nav-ico{font-size:15px;flex-shrink:0;}
+.nav-badge{
+  margin-left:auto;font-size:10px;font-weight:700;
+  padding:1px 6px;border-radius:20px;
+}
+.nb-cyan{background:rgba(0,212,200,.2);color:var(--cyan);}
+.nb-rose{background:rgba(244,63,94,.2);color:var(--rose);}
+.nb-amber{background:rgba(245,158,11,.2);color:var(--amber);}
+
+.side-foot{
+  margin-top:auto;
+  padding:14px 12px;
+  border-top:1px solid var(--line);
+}
+.admin-pill{
+  display:flex;align-items:center;gap:9px;
+  padding:9px 11px;background:var(--ink3);
+  border-radius:var(--r-sm);cursor:pointer;
+}
+.av{
+  width:30px;height:30px;border-radius:50%;
+  background:linear-gradient(135deg,var(--cyan),var(--violet));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Anybody',sans-serif;font-weight:800;font-size:11px;
+  color:#fff;flex-shrink:0;
+}
+.av-name{font-size:12px;font-weight:500;}
+.av-role{font-size:10px;color:var(--txt3);}
+
+/* ── TOPBAR ── */
+.main{margin-left:220px;display:flex;flex-direction:column;min-height:100vh;}
+.topbar{
+  height:56px;
+  background:var(--ink2);
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:12px;
+  padding:0 24px;
+  position:sticky;top:0;z-index:100;
+}
+.ham{
+  width:32px;height:32px;
+  background:var(--ink3);border:1px solid var(--line2);
+  border-radius:var(--r-sm);
+  display:none;align-items:center;justify-content:center;
+  cursor:pointer;font-size:16px;
+}
+.page-head{
+  font-family:'Anybody',sans-serif;
+  font-weight:700;font-size:16px;letter-spacing:-.2px;
+  flex:1;
+}
+.search{
+  display:flex;align-items:center;gap:7px;
+  background:var(--ink3);border:1px solid var(--line);
+  border-radius:20px;padding:6px 14px;width:220px;
+}
+.search input{
+  background:none;border:none;outline:none;
+  color:var(--txt);font-size:13px;
+  font-family:'Epilogue',sans-serif;
+  width:100%;
+}
+.search input::placeholder{color:var(--txt3);}
+.top-acts{display:flex;gap:6px;align-items:center;}
+.icon-btn{
+  width:34px;height:34px;
+  background:var(--ink3);border:1px solid var(--line);
+  border-radius:var(--r-sm);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:15px;position:relative;
+  transition:border-color .15s;
+}
+.icon-btn:hover{border-color:var(--line2);}
+.dot{
+  position:absolute;top:6px;right:6px;
+  width:6px;height:6px;border-radius:50%;
+  background:var(--cyan);border:1.5px solid var(--ink2);
+}
+
+/* ── CONTENT ── */
+.content{padding:24px;flex:1;}
+.section{display:none;}
+.section.on{display:block;}
+
+/* ── ROLE TABS ── */
+.rtabs{
+  display:flex;gap:4px;
+  background:var(--ink3);border:1px solid var(--line);
+  border-radius:9px;padding:3px;
+  margin-bottom:24px;width:fit-content;flex-wrap:wrap;
+}
+.rtab{
+  padding:6px 14px;border-radius:6px;
+  font-size:12px;font-weight:600;cursor:pointer;
+  color:var(--txt2);transition:all .18s;white-space:nowrap;
+}
+.rtab.on{
+  background:linear-gradient(135deg,var(--cyan),var(--blue));
+  color:#fff;
+}
+
+/* ── KPI CARDS ── */
+.kpi-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:14px;margin-bottom:22px;
+}
+.kpi{
+  background:var(--ink2);
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  padding:18px;
+  position:relative;overflow:hidden;
+  cursor:default;
+  transition:transform .2s,border-color .2s;
+}
+.kpi:hover{transform:translateY(-2px);border-color:var(--line2);}
+.kpi::after{
+  content:'';
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse at top left,var(--kglow,transparent) 0%,transparent 65%);
+  pointer-events:none;
+}
+.kpi.c{--kglow:rgba(0,212,200,.07);}
+.kpi.b{--kglow:rgba(59,130,246,.07);}
+.kpi.v{--kglow:rgba(139,92,246,.07);}
+.kpi.a{--kglow:rgba(245,158,11,.07);}
+.kpi.r{--kglow:rgba(244,63,94,.07);}
+.kpi.e{--kglow:rgba(16,185,129,.07);}
+
+.kpi-icon{
+  width:36px;height:36px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;margin-bottom:12px;
+}
+.kci-c{background:rgba(0,212,200,.12);}
+.kci-b{background:rgba(59,130,246,.12);}
+.kci-v{background:rgba(139,92,246,.12);}
+.kci-a{background:rgba(245,158,11,.12);}
+.kci-r{background:rgba(244,63,94,.12);}
+.kci-e{background:rgba(16,185,129,.12);}
+
+.kpi-val{
+  font-family:'Anybody',sans-serif;
+  font-size:24px;font-weight:800;line-height:1;
+  margin-bottom:3px;
+}
+.kpi-lbl{font-size:11px;color:var(--txt2);}
+.kpi-delta{
+  position:absolute;top:16px;right:14px;
+  font-size:10px;font-weight:700;
+  padding:2px 7px;border-radius:20px;
+}
+.up{background:rgba(16,185,129,.15);color:var(--emerald);}
+.dn{background:rgba(244,63,94,.15);color:var(--rose);}
+
+/* ── GRID ── */
+.g2{display:grid;grid-template-columns:1fr 320px;gap:18px;margin-bottom:20px;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:20px;}
+.g22{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:20px;}
+
+/* ── PANEL ── */
+.panel{
+  background:var(--ink2);
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  overflow:hidden;
+}
+.ph{
+  padding:16px 18px;
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:8px;
+}
+.ph-title{
+  font-family:'Anybody',sans-serif;
+  font-weight:700;font-size:14px;flex:1;
+}
+.ph-action{font-size:11px;color:var(--cyan);cursor:pointer;font-weight:600;}
+.pb{padding:18px;}
+
+/* ── CHART ── */
+.bar-chart{
+  display:flex;align-items:flex-end;gap:5px;
+  height:130px;padding:0 2px;
+}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;}
+.bar-el{
+  width:100%;border-radius:3px 3px 0 0;
+  background:linear-gradient(to top,var(--cyan),var(--blue));
+  opacity:.75;cursor:pointer;transition:opacity .15s;
+}
+.bar-el:hover{opacity:1;}
+.bar-el.v2{background:linear-gradient(to top,var(--violet),var(--blue));}
+.bar-lbl{font-size:9px;color:var(--txt3);}
+
+/* ── TABLE ── */
+.tbl{width:100%;border-collapse:collapse;}
+.tbl th{
+  padding:10px 12px;
+  text-align:left;font-size:10px;font-weight:700;
+  color:var(--txt3);text-transform:uppercase;letter-spacing:1px;
+  border-bottom:1px solid var(--line);
+}
+.tbl td{
+  padding:11px 12px;font-size:12px;
+  border-bottom:1px solid var(--line);
+  vertical-align:middle;
+}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tr:hover td{background:rgba(255,255,255,.02);}
+
+/* ── BADGES ── */
+.badge{
+  display:inline-flex;align-items:center;
+  padding:2px 8px;border-radius:20px;
+  font-size:10px;font-weight:700;
+  letter-spacing:.3px;
+}
+.bd-active{background:rgba(16,185,129,.15);color:var(--emerald);}
+.bd-suspended{background:rgba(244,63,94,.15);color:var(--rose);}
+.bd-pending{background:rgba(245,158,11,.15);color:var(--amber);}
+.bd-super{background:rgba(0,212,200,.15);color:var(--cyan);}
+.bd-regional{background:rgba(59,130,246,.15);color:var(--blue);}
+.bd-uni{background:rgba(139,92,246,.15);color:var(--violet);}
+.bd-school{background:rgba(245,158,11,.15);color:var(--amber);}
+.bd-completed{background:rgba(16,185,129,.15);color:var(--emerald);}
+.bd-failed{background:rgba(244,63,94,.15);color:var(--rose);}
+.bd-refunded{background:rgba(14,165,233,.15);color:var(--sky);}
+.bd-hold{background:rgba(245,158,11,.15);color:var(--amber);}
+.bd-flagged{background:rgba(244,63,94,.15);color:var(--rose);}
+.bd-high{background:rgba(244,63,94,.15);color:var(--rose);}
+.bd-medium{background:rgba(245,158,11,.15);color:var(--amber);}
+.bd-low{background:rgba(16,185,129,.15);color:var(--emerald);}
+
+/* ── BUTTONS ── */
+.btn{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:7px 16px;border-radius:var(--r-sm);
+  font-size:12px;font-weight:700;cursor:pointer;
+  border:none;font-family:'Epilogue',sans-serif;
+  transition:all .18s;
+}
+.btn-cyan{
+  background:linear-gradient(135deg,var(--cyan),var(--blue));
+  color:#fff;
+}
+.btn-cyan:hover{opacity:.9;transform:translateY(-1px);}
+.btn-ghost{
+  background:var(--panel2);color:var(--txt2);
+  border:1px solid var(--line2);
+}
+.btn-ghost:hover{color:var(--txt);border-color:rgba(255,255,255,.18);}
+.btn-sm{padding:4px 10px;font-size:11px;}
+.btn-danger{
+  background:rgba(244,63,94,.15);color:var(--rose);
+  border:1px solid rgba(244,63,94,.25);
+}
+.btn-danger:hover{background:rgba(244,63,94,.25);}
+
+/* ── FORM ── */
+.fg{margin-bottom:14px;}
+.fl{font-size:11px;font-weight:700;color:var(--txt2);margin-bottom:5px;display:block;}
+.fi{
+  width:100%;background:var(--ink3);
+  border:1px solid var(--line2);
+  border-radius:var(--r-sm);
+  color:var(--txt);font-family:'Epilogue',sans-serif;
+  font-size:13px;padding:9px 12px;outline:none;
+  transition:border-color .18s;
+}
+.fi:focus{border-color:var(--cyan);}
+
+/* ── MODAL ── */
+.mo-wrap{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.7);
+  z-index:999;display:flex;align-items:center;justify-content:center;
+  padding:20px;opacity:0;pointer-events:none;transition:opacity .2s;
+}
+.mo-wrap.on{opacity:1;pointer-events:all;}
+.modal{
+  background:var(--ink2);border:1px solid var(--line2);
+  border-radius:var(--r);width:100%;max-width:500px;
+  padding:26px;
+  transform:translateY(18px);transition:transform .2s;
+}
+.mo-wrap.on .modal{transform:translateY(0);}
+.mo-title{
+  font-family:'Anybody',sans-serif;
+  font-size:17px;font-weight:700;margin-bottom:20px;
+}
+.mo-acts{display:flex;gap:8px;justify-content:flex-end;margin-top:20px;}
+
+/* ── TOAST ── */
+.tc{
+  position:fixed;bottom:22px;right:22px;
+  z-index:9999;display:flex;flex-direction:column;gap:7px;
+}
+.toast{
+  background:var(--panel2);border:1px solid var(--line2);
+  border-radius:var(--r-sm);padding:11px 16px;
+  font-size:12px;display:flex;align-items:center;gap:8px;
+  box-shadow:var(--shadow);animation:tin .3s ease;min-width:240px;
+}
+@keyframes tin{from{opacity:0;transform:translateX(24px);}}
+
+/* ── PROGRESS ── */
+.prog{
+  height:5px;background:var(--ink3);border-radius:3px;overflow:hidden;margin-top:6px;
+}
+.prog-fill{height:100%;border-radius:3px;transition:width .5s ease;}
+
+/* ── RING ── */
+.ring-wrap{position:relative;width:80px;height:80px;flex-shrink:0;}
+.ring-wrap svg{transform:rotate(-90deg);}
+.ring-bg{fill:none;stroke:var(--panel2);stroke-width:7;}
+.ring-fill{fill:none;stroke-width:7;stroke-linecap:round;}
+.ring-txt{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  font-family:'Anybody',sans-serif;
+}
+.ring-val{font-size:16px;font-weight:800;line-height:1;}
+.ring-sub{font-size:8px;color:var(--txt3);}
+
+/* ── STATUS INDICATOR ── */
+.si{display:flex;align-items:center;gap:5px;font-size:12px;}
+.si-dot{width:8px;height:8px;border-radius:50%;}
+.si-green{background:var(--emerald);}
+.si-red{background:var(--rose);}
+.si-amber{background:var(--amber);}
+
+/* ── TIMELINE ── */
+.tl-item{
+  display:flex;gap:12px;padding:9px 0;
+  border-bottom:1px solid var(--line);
+}
+.tl-item:last-child{border-bottom:none;}
+.tl-dot{
+  width:28px;height:28px;border-radius:8px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:13px;
+  margin-top:1px;
+}
+.tl-text{font-size:12px;font-weight:500;margin-bottom:2px;}
+.tl-meta{font-size:10px;color:var(--txt3);}
+
+/* ── PRIVILEGE TAG ── */
+.priv-tag{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 8px;border-radius:5px;font-size:10px;font-weight:600;
+  background:var(--panel2);color:var(--txt2);border:1px solid var(--line);
+  margin:2px;
+}
+
+/* ── RISK METER ── */
+.risk-bar{
+  height:6px;border-radius:3px;overflow:hidden;
+  background:linear-gradient(90deg,var(--emerald) 0%,var(--amber) 45%,var(--rose) 100%);
+  position:relative;
+}
+.risk-indicator{
+  position:absolute;top:50%;transform:translate(-50%,-50%);
+  width:10px;height:10px;border-radius:50%;
+  background:#fff;border:2px solid var(--ink2);
+  transition:left .4s ease;
+}
+
+/* ── MINI CHART ── */
+.sparkline{display:flex;align-items:flex-end;gap:2px;height:28px;}
+.sp-bar{flex:1;border-radius:2px 2px 0 0;background:var(--cyan);opacity:.5;}
+
+/* ── HEALTH METER ── */
+.health-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);}
+.health-row:last-child{border-bottom:none;}
+.health-lbl{font-size:12px;color:var(--txt2);flex:1;}
+.health-val{font-size:11px;font-weight:700;width:50px;text-align:right;}
+.health-bar{width:100px;height:4px;background:var(--ink3);border-radius:2px;overflow:hidden;}
+.health-fill{height:100%;border-radius:2px;}
+
+/* ── EMPTY ── */
+.empty{
+  padding:40px;text-align:center;
+  color:var(--txt3);font-size:13px;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:4px;height:4px;}
+::-webkit-scrollbar-thumb{background:var(--panel2);border-radius:2px;}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(14px);}
+  to{opacity:1;transform:translateY(0);}
+}
+.fu{animation:fadeUp .38s ease both;}
+.d1{animation-delay:.05s;}
+.d2{animation-delay:.1s;}
+.d3{animation-delay:.15s;}
+.d4{animation-delay:.2s;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .g2{grid-template-columns:1fr;}
+  .g3{grid-template-columns:1fr 1fr;}
+  .g22{grid-template-columns:1fr;}
+}
+@media(max-width:640px){
+  .side{transform:translateX(-100%);}
+  .side.on{transform:translateX(0);}
+  .main{margin-left:0;}
+  .ham{display:flex;}
+  .kpi-grid{grid-template-columns:1fr 1fr;}
+  .g3{grid-template-columns:1fr;}
+  .search{width:160px;}
+}
+
+/* ── TABS ── */
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin-bottom:18px;}
+.tab{
+  padding:9px 16px;font-size:12px;font-weight:600;
+  cursor:pointer;color:var(--txt2);
+  border-bottom:2px solid transparent;margin-bottom:-1px;
+  transition:all .18s;
+}
+.tab.on{color:var(--cyan);border-color:var(--cyan);}
+
+/* ── PAYMENT CARDS ── */
+.pay-stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:20px;}
+.pay-stat{
+  background:var(--ink3);border-radius:var(--r-sm);padding:14px;
+  border:1px solid var(--line);
+}
+.pay-stat-val{
+  font-family:'Anybody',sans-serif;font-size:20px;font-weight:800;margin-bottom:2px;
+}
+.pay-stat-lbl{font-size:10px;color:var(--txt3);}
+
+/* ── AUDIT LOG ── */
+.audit-item{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:10px 0;border-bottom:1px solid var(--line);
+}
+.audit-item:last-child{border-bottom:none;}
+.audit-ico{
+  width:30px;height:30px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;flex-shrink:0;
+}
+.audit-action{font-size:12px;font-weight:600;margin-bottom:2px;}
+.audit-detail{font-size:11px;color:var(--txt2);}
+.audit-time{font-size:10px;color:var(--txt3);white-space:nowrap;margin-left:auto;}
+
+/* ── PRIVILEGE MATRIX ── */
+.priv-matrix{display:flex;flex-direction:column;gap:10px;}
+.priv-cat{margin-bottom:4px;}
+.priv-cat-label{font-size:10px;font-weight:700;color:var(--txt3);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.priv-list{display:flex;flex-wrap:wrap;gap:4px;}
+
+/* ── TRANSFER UI ── */
+.transfer-arrow{
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;color:var(--cyan);padding:10px;
+}
+
+/* ── IP BLOCK ── */
+.ip-item{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 0;border-bottom:1px solid var(--line);
+  font-size:12px;
+}
+.ip-item:last-child{border-bottom:none;}
+.ip-addr{font-family:monospace;font-size:13px;font-weight:700;flex:1;}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- SIDEBAR -->
+<aside class="side" id="side">
+  <div class="side-brand">
+    <div class="brand-icon">🎯</div>
+    <div>
+      <div class="brand-name">SmartComrade</div>
+      <div class="brand-tag">ADMIN CONSOLE</div>
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-label">Overview</div>
+    <div class="nav-item on" onclick="go('dashboard',this)">
+      <span class="nav-ico">⬛</span>Dashboard
+    </div>
+    <div class="nav-item" onclick="go('analytics',this)">
+      <span class="nav-ico">📈</span>Analytics
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-label">Administration</div>
+    <div class="nav-item" onclick="go('admins',this)">
+      <span class="nav-ico">👤</span>Admin Management
+      <span class="nav-badge nb-cyan">12</span>
+    </div>
+    <div class="nav-item" onclick="go('users',this)">
+      <span class="nav-ico">👥</span>Users
+    </div>
+    <div class="nav-item" onclick="go('privileges',this)">
+      <span class="nav-ico">🔑</span>Privileges
+    </div>
+    <div class="nav-item" onclick="go('audit',this)">
+      <span class="nav-ico">📋</span>Audit Logs
+      <span class="nav-badge nb-amber">47</span>
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-label">Finance</div>
+    <div class="nav-item" onclick="go('payments',this)">
+      <span class="nav-ico">💳</span>Payments
+    </div>
+    <div class="nav-item" onclick="go('reconciliation',this)">
+      <span class="nav-ico">⚖️</span>Reconciliation
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-label">System</div>
+    <div class="nav-item" onclick="go('health',this)">
+      <span class="nav-ico">🖥</span>System Health
+      <span class="nav-badge nb-cyan">OK</span>
+    </div>
+    <div class="nav-item" onclick="go('security',this)">
+      <span class="nav-ico">🛡</span>Security
+      <span class="nav-badge nb-rose">3</span>
+    </div>
+    <div class="nav-item" onclick="go('backup',this)">
+      <span class="nav-ico">💾</span>Backups
+    </div>
+    <div class="nav-item" onclick="go('config',this)">
+      <span class="nav-ico">⚙️</span>Config
+    </div>
+  </div>
+
+  <div class="side-foot">
+    <div class="admin-pill">
+      <div class="av">SA</div>
+      <div>
+        <div class="av-name">Super Admin</div>
+        <div class="av-role">ADMIN-001</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <header class="topbar">
+    <div class="ham" onclick="document.getElementById('side').classList.toggle('on')">☰</div>
+    <div class="page-head" id="pageHead">Dashboard</div>
+    <div class="search">
+      <span style="color:var(--txt3);font-size:13px;">⌕</span>
+      <input type="text" placeholder="Search admins, payments…">
+    </div>
+    <div class="top-acts">
+      <div class="icon-btn" onclick="openModal('create-admin')">＋</div>
+      <div class="icon-btn" onclick="go('audit',null)">
+        🔔<span class="dot"></span>
+      </div>
+      <div class="icon-btn">⋮</div>
+    </div>
+  </header>
+
+  <div class="content">
+
+  <!-- ════ DASHBOARD ════ -->
+  <div class="section on" id="sec-dashboard">
+    <!-- Role View Tabs -->
+    <div class="rtabs fu">
+      <div class="rtab on" onclick="switchView('super',this)">Super Admin</div>
+      <div class="rtab" onclick="switchView('regional',this)">Regional View</div>
+      <div class="rtab" onclick="switchView('uni',this)">University View</div>
+    </div>
+
+    <!-- KPIs -->
+    <div class="kpi-grid">
+      <div class="kpi c fu d1">
+        <div class="kpi-icon kci-c">👥</div>
+        <div class="kpi-val">15,234</div>
+        <div class="kpi-lbl">Total Users</div>
+        <div class="kpi-delta up">+12%</div>
+      </div>
+      <div class="kpi b fu d1">
+        <div class="kpi-icon kci-b">🏫</div>
+        <div class="kpi-val">892</div>
+        <div class="kpi-lbl">Active Groups</div>
+        <div class="kpi-delta up">+8%</div>
+      </div>
+      <div class="kpi v fu d2">
+        <div class="kpi-icon kci-v">💬</div>
+        <div class="kpi-val">4,521</div>
+        <div class="kpi-lbl">Discussions</div>
+        <div class="kpi-delta dn">−2%</div>
+      </div>
+      <div class="kpi a fu d2">
+        <div class="kpi-icon kci-a">💰</div>
+        <div class="kpi-val">124.5K</div>
+        <div class="kpi-lbl">Revenue MTD (KES)</div>
+        <div class="kpi-delta up">+15%</div>
+      </div>
+      <div class="kpi r fu d3">
+        <div class="kpi-icon kci-r">👤</div>
+        <div class="kpi-val">12</div>
+        <div class="kpi-lbl">Active Admins</div>
+        <div class="kpi-delta up">+1</div>
+      </div>
+      <div class="kpi e fu d3">
+        <div class="kpi-icon kci-e">✅</div>
+        <div class="kpi-val">98.5%</div>
+        <div class="kpi-lbl">Payment Success Rate</div>
+        <div class="kpi-delta up">+0.3%</div>
+      </div>
+    </div>
+
+    <div class="g2">
+      <!-- Revenue Chart -->
+      <div class="panel fu">
+        <div class="ph">
+          <div class="ph-title">Revenue Trend (Last 7 Days)</div>
+          <div class="ph-action" onclick="go('payments',null)">Details →</div>
+        </div>
+        <div class="pb">
+          <div class="bar-chart" id="revChart"></div>
+        </div>
+        <div style="display:flex;gap:16px;padding:12px 18px;border-top:1px solid var(--line);">
+          <div style="font-size:11px;color:var(--txt2);display:flex;align-items:center;gap:5px;">
+            <div style="width:8px;height:8px;border-radius:50%;background:var(--cyan)"></div>Revenue
+          </div>
+          <div style="font-size:11px;color:var(--txt2);display:flex;align-items:center;gap:5px;">
+            <div style="width:8px;height:8px;border-radius:50%;background:var(--violet)"></div>Transactions
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Activity -->
+      <div class="panel fu d2">
+        <div class="ph">
+          <div class="ph-title">Admin Activity Log</div>
+          <div class="ph-action" onclick="go('audit',null)">View all</div>
+        </div>
+        <div class="pb" style="padding-top:8px;" id="actLog"></div>
+      </div>
+    </div>
+
+    <div class="g2">
+      <!-- Admin Overview -->
+      <div class="panel fu">
+        <div class="ph">
+          <div class="ph-title">Admin Hierarchy</div>
+          <button class="btn btn-cyan btn-sm" onclick="openModal('create-admin')">+ Create Admin</button>
+        </div>
+        <div class="pb" style="padding:0;">
+          <table class="tbl" id="adminTbl"></table>
+        </div>
+      </div>
+
+      <!-- System Health Summary -->
+      <div class="panel fu d2">
+        <div class="ph">
+          <div class="ph-title">System Health</div>
+          <div class="ph-action" onclick="go('health',null)">Monitor</div>
+        </div>
+        <div class="pb" id="healthSummary"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ ADMIN MANAGEMENT ════ -->
+  <div class="section" id="sec-admins">
+    <div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;align-items:center;">
+      <button class="btn btn-cyan" onclick="openModal('create-admin')">+ Create Admin</button>
+      <button class="btn btn-ghost" onclick="openModal('bulk-create')">⇄ Bulk Create</button>
+      <button class="btn btn-ghost" onclick="openModal('transfer')">↔ Transfer</button>
+      <div style="margin-left:auto;font-size:12px;color:var(--txt2);">
+        Total: <strong style="color:var(--txt)">12 admins</strong>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab on">All (12)</div>
+      <div class="tab">Super Admin (1)</div>
+      <div class="tab">Regional (3)</div>
+      <div class="tab">University (5)</div>
+      <div class="tab">School (3)</div>
+      <div class="tab">Suspended (0)</div>
+    </div>
+
+    <div class="panel fu">
+      <div class="ph">
+        <div class="ph-title">Admin Accounts</div>
+        <div style="display:flex;gap:8px;">
+          <input class="fi" style="width:180px;padding:5px 10px;font-size:12px;" placeholder="Search admins…" type="text">
+          <button class="btn btn-ghost btn-sm">Export CSV</button>
+        </div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="tbl" id="adminFullTbl"></table>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="g3" style="margin-top:18px;">
+      <div class="panel fu">
+        <div class="ph"><div class="ph-title">By Type</div></div>
+        <div class="pb" id="adminByType"></div>
+      </div>
+      <div class="panel fu d1">
+        <div class="ph"><div class="ph-title">By Status</div></div>
+        <div class="pb" id="adminByStatus"></div>
+      </div>
+      <div class="panel fu d2">
+        <div class="ph"><div class="ph-title">Activity (24h)</div></div>
+        <div class="pb" id="adminActivity"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ PRIVILEGES ════ -->
+  <div class="section" id="sec-privileges">
+    <div style="display:flex;gap:10px;margin-bottom:20px;">
+      <button class="btn btn-cyan" onclick="openModal('add-privilege')">+ Add Privilege</button>
+      <button class="btn btn-ghost">📋 Default Roles</button>
+    </div>
+
+    <div class="g22">
+      <div class="panel fu">
+        <div class="ph">
+          <div class="ph-title">Privilege Matrix — Super Admin</div>
+          <span class="badge bd-super">All Access</span>
+        </div>
+        <div class="pb">
+          <div class="priv-matrix" id="privMatrix"></div>
+        </div>
+      </div>
+
+      <div class="panel fu d1">
+        <div class="ph">
+          <div class="ph-title">Default Role Privileges</div>
+        </div>
+        <div class="pb" id="defaultPrivs"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ PAYMENTS ════ -->
+  <div class="section" id="sec-payments">
+    <!-- Payment KPIs -->
+    <div class="pay-stat-grid fu">
+      <div class="pay-stat">
+        <div class="pay-stat-val" style="color:var(--cyan)">KES 18,400</div>
+        <div class="pay-stat-lbl">Today Revenue</div>
+      </div>
+      <div class="pay-stat">
+        <div class="pay-stat-val" style="color:var(--blue)">124</div>
+        <div class="pay-stat-lbl">Today Transactions</div>
+      </div>
+      <div class="pay-stat">
+        <div class="pay-stat-val" style="color:var(--amber)">18</div>
+        <div class="pay-stat-lbl">Pending</div>
+      </div>
+      <div class="pay-stat">
+        <div class="pay-stat-val" style="color:var(--rose)">3</div>
+        <div class="pay-stat-lbl">Failed</div>
+      </div>
+      <div class="pay-stat">
+        <div class="pay-stat-val" style="color:var(--rose)">2</div>
+        <div class="pay-stat-lbl">Flagged (High Risk)</div>
+      </div>
+      <div class="pay-stat">
+        <div class="pay-stat-val" style="color:var(--emerald)">KES 1,240</div>
+        <div class="pay-stat-lbl">Refunded Today</div>
+      </div>
+    </div>
+
+    <!-- Actions Bar -->
+    <div style="display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;">
+      <button class="btn btn-ghost" onclick="openModal('payment-export')">📤 Export</button>
+      <button class="btn btn-ghost" onclick="go('reconciliation',null)">⚖️ Reconcile</button>
+      <button class="btn btn-ghost">🔍 Risk Review</button>
+      <button class="btn btn-ghost">⚡ Bulk Action</button>
+    </div>
+
+    <div class="tabs">
+      <div class="tab on">All</div>
+      <div class="tab">Pending (18)</div>
+      <div class="tab">Failed (3)</div>
+      <div class="tab">Flagged (2)</div>
+      <div class="tab">On Hold (1)</div>
+      <div class="tab">Refunded</div>
+    </div>
+
+    <div class="panel fu">
+      <div class="ph">
+        <div class="ph-title">Transactions</div>
+        <input class="fi" style="width:200px;padding:5px 10px;font-size:12px;" placeholder="Search by code, email…" type="text">
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="tbl" id="payTbl"></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ RECONCILIATION ════ -->
+  <div class="section" id="sec-reconciliation">
+    <div class="g22 fu">
+      <div class="panel">
+        <div class="ph"><div class="ph-title">Run Reconciliation</div></div>
+        <div class="pb">
+          <div class="fg">
+            <label class="fl">Start Date</label>
+            <input class="fi" type="date">
+          </div>
+          <div class="fg">
+            <label class="fl">End Date</label>
+            <input class="fi" type="date">
+          </div>
+          <div class="fg">
+            <label class="fl">Bank Statement (optional)</label>
+            <input class="fi" type="file">
+          </div>
+          <div style="display:flex;gap:8px;margin-top:4px;">
+            <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--txt2);cursor:pointer;">
+              <input type="checkbox" checked> Auto-match
+            </label>
+          </div>
+          <button class="btn btn-cyan" style="width:100%;justify-content:center;margin-top:16px;"
+            onclick="runRecon()">⚖️ Run Reconciliation</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="ph"><div class="ph-title">Last Batch — REC-20250320</div></div>
+        <div class="pb">
+          <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px;">
+            <div class="ring-wrap">
+              <svg viewBox="0 0 80 80">
+                <circle class="ring-bg" cx="40" cy="40" r="34"/>
+                <circle class="ring-fill" cx="40" cy="40" r="34"
+                  stroke="var(--cyan)"
+                  stroke-dasharray="213.63"
+                  stroke-dashoffset="42.7"/>
+              </svg>
+              <div class="ring-txt">
+                <div class="ring-val">80%</div>
+                <div class="ring-sub">Matched</div>
+              </div>
+            </div>
+            <div style="flex:1;">
+              <div style="font-size:22px;font-family:'Anybody',sans-serif;font-weight:800;margin-bottom:4px;">481 / 600</div>
+              <div style="font-size:12px;color:var(--txt2);">Payments reconciled</div>
+            </div>
+          </div>
+          <div id="reconStats"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ AUDIT LOGS ════ -->
+  <div class="section" id="sec-audit">
+    <div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;">
+      <select class="fi" style="width:160px;padding:6px 10px;">
+        <option>All Actions</option>
+        <option>CREATE</option>
+        <option>UPDATE</option>
+        <option>DELETE</option>
+        <option>SUSPEND</option>
+        <option>LOGIN</option>
+      </select>
+      <select class="fi" style="width:160px;padding:6px 10px;">
+        <option>All Admins</option>
+        <option>Super Admin</option>
+        <option>Regional Admin</option>
+      </select>
+      <button class="btn btn-ghost">Export Logs</button>
+    </div>
+
+    <div class="panel fu">
+      <div class="ph">
+        <div class="ph-title">Audit Trail</div>
+        <div style="font-size:11px;color:var(--txt3);">47 entries today</div>
+      </div>
+      <div class="pb" style="padding-top:8px;" id="auditFull"></div>
+    </div>
+  </div>
+
+  <!-- ════ USERS ════ -->
+  <div class="section" id="sec-users">
+    <div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;">
+      <button class="btn btn-cyan" onclick="openModal('create-user')">+ Create User</button>
+      <button class="btn btn-ghost">Import CSV</button>
+      <button class="btn btn-ghost">Export</button>
+      <input class="fi" style="width:220px;padding:6px 12px;" placeholder="Search users…" type="text">
+    </div>
+    <div class="tabs">
+      <div class="tab on">All (15,234)</div>
+      <div class="tab">Active (14,890)</div>
+      <div class="tab">Suspended (344)</div>
+      <div class="tab">Unverified (128)</div>
+    </div>
+    <div class="panel fu">
+      <div class="ph"><div class="ph-title">User Accounts</div></div>
+      <div style="overflow-x:auto;">
+        <table class="tbl" id="userTbl"></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ ANALYTICS ════ -->
+  <div class="section" id="sec-analytics">
+    <div class="kpi-grid fu">
+      <div class="kpi c">
+        <div class="kpi-icon kci-c">📊</div>
+        <div class="kpi-val">+12%</div>
+        <div class="kpi-lbl">User Growth (30d)</div>
+      </div>
+      <div class="kpi b">
+        <div class="kpi-icon kci-b">💰</div>
+        <div class="kpi-val">KES 124K</div>
+        <div class="kpi-lbl">MTD Revenue</div>
+        <div class="kpi-delta up">+15%</div>
+      </div>
+      <div class="kpi v">
+        <div class="kpi-icon kci-v">📚</div>
+        <div class="kpi-val">78%</div>
+        <div class="kpi-lbl">Avg Attendance</div>
+        <div class="kpi-delta up">+5%</div>
+      </div>
+      <div class="kpi a">
+        <div class="kpi-icon kci-a">🏆</div>
+        <div class="kpi-val">4.7/5</div>
+        <div class="kpi-lbl">Platform Satisfaction</div>
+      </div>
+    </div>
+
+    <div class="g2 fu">
+      <div class="panel">
+        <div class="ph"><div class="ph-title">User Growth (30 Days)</div></div>
+        <div class="pb">
+          <div class="bar-chart" id="growthChart" style="height:150px;"></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="ph"><div class="ph-title">Revenue by Payment Type</div></div>
+        <div class="pb" id="payTypeBreakdown"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ HEALTH ════ -->
+  <div class="section" id="sec-health">
+    <div class="kpi-grid fu">
+      <div class="kpi e">
+        <div class="kpi-icon kci-e">🖥</div>
+        <div class="si"><div class="si-dot si-green"></div>All Systems Operational</div>
+        <div class="kpi-lbl" style="margin-top:4px;">Status</div>
+      </div>
+      <div class="kpi b">
+        <div class="kpi-icon kci-b">⚡</div>
+        <div class="kpi-val">142<span style="font-size:12px;color:var(--txt2)">ms</span></div>
+        <div class="kpi-lbl">API Response Time</div>
+        <div class="kpi-delta up">Healthy</div>
+      </div>
+      <div class="kpi a">
+        <div class="kpi-icon kci-a">💾</div>
+        <div class="kpi-val">67%</div>
+        <div class="kpi-lbl">Server CPU</div>
+        <div class="kpi-delta dn">High</div>
+      </div>
+      <div class="kpi c">
+        <div class="kpi-icon kci-c">🔄</div>
+        <div class="kpi-val">98.5%</div>
+        <div class="kpi-lbl">Uptime (30d)</div>
+        <div class="kpi-delta up">Good</div>
+      </div>
+    </div>
+
+    <div class="g2 fu">
+      <div class="panel">
+        <div class="ph"><div class="ph-title">Service Status</div></div>
+        <div class="pb" id="serviceStatus"></div>
+      </div>
+      <div class="panel">
+        <div class="ph"><div class="ph-title">System Metrics</div></div>
+        <div class="pb" id="sysMetrics"></div>
+      </div>
+    </div>
+
+    <div class="g3 fu">
+      <div class="panel">
+        <div class="ph"><div class="ph-title">Queue Status</div></div>
+        <div class="pb" id="queueStatus"></div>
+      </div>
+      <div class="panel">
+        <div class="ph"><div class="ph-title">Cache</div></div>
+        <div class="pb" id="cacheStatus"></div>
+      </div>
+      <div class="panel">
+        <div class="ph">
+          <div class="ph-title">Maintenance</div>
+        </div>
+        <div class="pb" style="display:flex;flex-direction:column;gap:10px;">
+          <div class="si"><div class="si-dot si-green"></div><span style="font-size:12px;">System is operational</span></div>
+          <button class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="toast('🔧 Maintenance mode toggled')">Toggle Maintenance</button>
+          <button class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="toast('🗑 Cache cleared!')">Clear Cache</button>
+          <button class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="toast('📊 Metrics reset!')">Reset Metrics</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ SECURITY ════ -->
+  <div class="section" id="sec-security">
+    <div class="kpi-grid fu">
+      <div class="kpi r">
+        <div class="kpi-icon kci-r">🚨</div>
+        <div class="kpi-val">3</div>
+        <div class="kpi-lbl">Active Threats</div>
+        <div class="kpi-delta dn">Review</div>
+      </div>
+      <div class="kpi a">
+        <div class="kpi-icon kci-a">🔒</div>
+        <div class="kpi-val">18</div>
+        <div class="kpi-lbl">Blocked IPs</div>
+      </div>
+      <div class="kpi b">
+        <div class="kpi-icon kci-b">📡</div>
+        <div class="kpi-val">1,247</div>
+        <div class="kpi-lbl">Active Sessions</div>
+      </div>
+      <div class="kpi e">
+        <div class="kpi-icon kci-e">✅</div>
+        <div class="kpi-val">99.1%</div>
+        <div class="kpi-lbl">Login Success Rate</div>
+      </div>
+    </div>
+
+    <div class="g22 fu">
+      <div class="panel">
+        <div class="ph">
+          <div class="ph-title">Blocked IP Addresses</div>
+          <button class="btn btn-cyan btn-sm" onclick="openModal('block-ip')">+ Block IP</button>
+        </div>
+        <div class="pb" id="ipBlockList"></div>
+      </div>
+      <div class="panel">
+        <div class="ph"><div class="ph-title">Security Alerts</div></div>
+        <div class="pb" id="secAlerts"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ BACKUP ════ -->
+  <div class="section" id="sec-backup">
+    <div style="display:flex;gap:10px;margin-bottom:20px;">
+      <button class="btn btn-cyan" onclick="openModal('create-backup')">+ Create Backup</button>
+      <button class="btn btn-ghost">⏱ Schedule</button>
+    </div>
+
+    <div class="kpi-grid fu">
+      <div class="kpi e">
+        <div class="kpi-icon kci-e">💾</div>
+        <div class="kpi-val">14</div>
+        <div class="kpi-lbl">Total Backups</div>
+      </div>
+      <div class="kpi b">
+        <div class="kpi-icon kci-b">📦</div>
+        <div class="kpi-val">2.4 GB</div>
+        <div class="kpi-lbl">Total Storage</div>
+      </div>
+      <div class="kpi c">
+        <div class="kpi-icon kci-c">⏰</div>
+        <div class="kpi-val">2h ago</div>
+        <div class="kpi-lbl">Last Backup</div>
+      </div>
+      <div class="kpi a">
+        <div class="kpi-icon kci-a">✓</div>
+        <div class="kpi-val">100%</div>
+        <div class="kpi-lbl">Verification Rate</div>
+      </div>
+    </div>
+
+    <div class="panel fu">
+      <div class="ph"><div class="ph-title">Backup History</div></div>
+      <table class="tbl" id="backupTbl"></table>
+    </div>
+  </div>
+
+  <!-- ════ CONFIG ════ -->
+  <div class="section" id="sec-config">
+    <div class="tabs">
+      <div class="tab on">General</div>
+      <div class="tab">Payments</div>
+      <div class="tab">Email/SMS</div>
+      <div class="tab">Feature Flags</div>
+      <div class="tab">Rate Limits</div>
+    </div>
+
+    <div class="g22 fu">
+      <div class="panel">
+        <div class="ph"><div class="ph-title">System Configuration</div></div>
+        <div class="pb">
+          <div class="fg">
+            <label class="fl">Platform Name</label>
+            <input class="fi" type="text" value="Smart Comrade">
+          </div>
+          <div class="fg">
+            <label class="fl">Max Group Size</label>
+            <input class="fi" type="number" value="30">
+          </div>
+          <div class="fg">
+            <label class="fl">Trial Period (days)</label>
+            <input class="fi" type="number" value="14">
+          </div>
+          <div class="fg">
+            <label class="fl">Group Subscription Fee (KES)</label>
+            <input class="fi" type="number" value="100">
+          </div>
+          <div class="fg">
+            <label class="fl">Extra Member Fee (KES/month)</label>
+            <input class="fi" type="number" value="20">
+          </div>
+          <button class="btn btn-cyan" style="width:100%;justify-content:center;" onclick="toast('✅ Configuration saved!')">Save Configuration</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="ph"><div class="ph-title">Feature Flags</div></div>
+        <div class="pb" id="featureFlags"></div>
+      </div>
+    </div>
+  </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+</div><!-- /shell -->
+
+<!-- ── MODALS ── -->
+<div class="mo-wrap" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modalBody"></div>
+</div>
+
+<!-- ── TOASTS ── -->
+<div class="tc" id="tc"></div>
+
+<script>
+// ── DATA ──
+const adminData = [
+  {id:1, name:'System Administrator', email:'super.admin@smartcomrade.com', type:'super_admin', status:'active', region:null, uni:null, actions:1240, last:'5 min ago'},
+  {id:2, name:'David Kipchoge', email:'d.kipchoge@smartcomrade.com', type:'regional_admin', status:'active', region:'Nairobi', uni:null, actions:342, last:'1 hr ago'},
+  {id:3, name:'Mary Wanjiku', email:'m.wanjiku@smartcomrade.com', type:'regional_admin', status:'active', region:'Mombasa', uni:null, actions:218, last:'3 hrs ago'},
+  {id:4, name:'James Odhiambo', email:'j.odhiambo@uon.ac.ke', type:'university_admin', status:'active', region:null, uni:'UoN', actions:567, last:'20 min ago'},
+  {id:5, name:'Grace Kamau', email:'g.kamau@strathmore.edu', type:'university_admin', status:'active', region:null, uni:'Strathmore', actions:413, last:'45 min ago'},
+  {id:6, name:'Peter Otieno', email:'p.otieno@ku.ac.ke', type:'university_admin', status:'suspended', region:null, uni:'KU', actions:89, last:'2 days ago'},
+];
+
+const payData = [
+  {id:1001, user:'john.mutua@uon.ac.ke', type:'group_subscription', method:'M-PESA', amount:100, status:'completed', ref:'QA2930SX', risk:'low', date:'2025-03-20'},
+  {id:1002, user:'sarah.k@strathmore.edu', type:'solo_learner', method:'M-PESA', amount:150, status:'completed', ref:'BC3812YZ', risk:'low', date:'2025-03-20'},
+  {id:1003, user:'james.o@ku.ac.ke', type:'extra_member', method:'M-PESA', amount:40, status:'pending', ref:'XD9021AB', risk:'medium', date:'2025-03-20'},
+  {id:1004, user:'grace.w@gmail.com', type:'public_event', method:'M-PESA', amount:200, status:'completed', ref:'EF1234GH', risk:'low', date:'2025-03-19'},
+  {id:1005, user:'peter.n@yahoo.com', type:'group_subscription', method:'Bank', amount:100, status:'failed', ref:'IJ5678KL', risk:'high', date:'2025-03-19'},
+  {id:1006, user:'mary.j@uon.ac.ke', type:'solo_learner', method:'M-PESA', amount:150, status:'on_hold', ref:'MN9012OP', risk:'medium', date:'2025-03-18'},
+];
+
+const auditData = [
+  {action:'CREATE_ADMIN', category:'admin', admin:'Super Admin', detail:'Created regional admin: David Kipchoge', time:'5 min ago', icon:'👤', color:'rgba(0,212,200,.12)'},
+  {action:'SUSPEND_USER', category:'user', admin:'Super Admin', detail:'Suspended user: peter.o@ku.ac.ke — Policy violation', time:'1 hr ago', icon:'🚫', color:'rgba(244,63,94,.12)'},
+  {action:'PROCESS_REFUND', category:'payment', admin:'James Odhiambo', detail:'Refunded KES 100 to john.m@uon.ac.ke', time:'2 hrs ago', icon:'💳', color:'rgba(59,130,246,.12)'},
+  {action:'UPDATE_PRIVILEGE', category:'admin', admin:'Super Admin', detail:'Added VIEW_PAYMENTS privilege to Grace Kamau', time:'3 hrs ago', icon:'🔑', color:'rgba(139,92,246,.12)'},
+  {action:'BLOCK_IP', category:'security', admin:'Super Admin', detail:'Blocked IP 41.90.xx.xx — Brute force attempt', time:'5 hrs ago', icon:'🛡', color:'rgba(245,158,11,.12)'},
+  {action:'CREATE_BACKUP', category:'system', admin:'System', detail:'Automated daily backup completed — 184 MB', time:'6 hrs ago', icon:'💾', color:'rgba(16,185,129,.12)'},
+  {action:'RECONCILIATION', category:'payment', admin:'James Odhiambo', detail:'Reconciled 481/600 payments (80% match rate)', time:'8 hrs ago', icon:'⚖️', color:'rgba(0,212,200,.12)'},
+  {action:'KILL_SESSIONS', category:'security', admin:'Super Admin', detail:'Terminated 12 stale sessions', time:'12 hrs ago', icon:'🔒', color:'rgba(244,63,94,.12)'},
+];
+
+const userData = [
+  {id:1, name:'John Mutua', email:'john.m@uon.ac.ke', role:'Group Leader', uni:'UoN', status:'active', verified:true, joined:'Jan 2025'},
+  {id:2, name:'Sarah Kamau', email:'sarah.k@strathmore.edu', role:'Member', uni:'Strathmore', status:'active', verified:true, joined:'Feb 2025'},
+  {id:3, name:'Peter Otieno', email:'p.otieno@ku.ac.ke', role:'Member', uni:'KU', status:'suspended', verified:true, joined:'Jan 2025'},
+  {id:4, name:'Grace Wanjiku', email:'grace.w@gmail.com', role:'Member', uni:'JKUAT', status:'active', verified:false, joined:'Mar 2025'},
+  {id:5, name:'James Ochieng', email:'james.o@gmail.com', role:'Secretary', uni:'UoN', status:'active', verified:true, joined:'Dec 2024'},
+];
+
+const backupData = [
+  {id:1, name:'daily-2025-03-20', type:'full', status:'completed', size:'184 MB', verified:true, created:'2025-03-20 02:00', expires:'2025-04-20'},
+  {id:2, name:'daily-2025-03-19', type:'full', status:'completed', size:'181 MB', verified:true, created:'2025-03-19 02:00', expires:'2025-04-19'},
+  {id:3, name:'weekly-2025-03-17', type:'incremental', status:'completed', size:'42 MB', verified:true, created:'2025-03-17 03:00', expires:'2025-06-17'},
+  {id:4, name:'config-2025-03-15', type:'config', status:'completed', size:'1.2 MB', verified:false, created:'2025-03-15 10:00', expires:'2025-12-15'},
+];
+
+const privGroups = {
+  'User Management': ['create_user','update_user','delete_user','suspend_user','view_users'],
+  'Group Management': ['create_group','update_group','delete_group','approve_group','view_groups'],
+  'Payment Management': ['view_payments','manage_payments','refund_payments','view_payment_analytics'],
+  'System Management': ['manage_admins','view_system_logs','manage_system_settings','view_analytics'],
+  'Resource Management': ['create_resource','approve_resource','delete_resource'],
+  'Reports': ['generate_reports','export_data','view_audit_logs'],
+};
+
+// ── NAVIGATION ──
+const titles = {dashboard:'Dashboard',admins:'Admin Management',users:'User Management',privileges:'Privilege Management',payments:'Payment Management',reconciliation:'Payment Reconciliation',audit:'Audit Logs',analytics:'Analytics',health:'System Health',security:'Security Center',backup:'Backup Management',config:'System Configuration'};
+
+function go(page, el) {
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('on'));
+  const sec = document.getElementById('sec-'+page);
+  if(sec) sec.classList.add('on');
+  document.getElementById('pageHead').textContent = titles[page] || page;
+  if(el) el.classList.add('on');
+  window.scrollTo(0,0);
+  if(window.innerWidth < 640) document.getElementById('side').classList.remove('on');
+}
+
+function switchView(v, el) {
+  document.querySelectorAll('.rtab').forEach(t=>t.classList.remove('on'));
+  el.classList.add('on');
+  toast('👁 Switched to '+el.textContent+' view');
+}
+
+// ── MODAL ──
+const modals = {
+  'create-admin': {title:'Create Admin', body:`
+    <div class="fg"><label class="fl">Full Name</label><input class="fi" placeholder="e.g. Mary Njeri"></div>
+    <div class="fg"><label class="fl">Email</label><input class="fi" type="email" placeholder="admin@domain.com"></div>
+    <div class="fg"><label class="fl">Phone (Kenyan)</label><input class="fi" placeholder="+254700000000"></div>
+    <div class="fg"><label class="fl">Password</label><input class="fi" type="password" placeholder="Min 8 chars, uppercase, number"></div>
+    <div class="fg"><label class="fl">Admin Type</label>
+      <select class="fi"><option>regional_admin</option><option>university_admin</option><option>school_admin</option></select></div>
+    <div class="fg"><label class="fl">Region / University / School ID</label><input class="fi" type="number" placeholder="Enter ID"></div>
+    <div class="mo-acts">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-cyan" onclick="closeModal();toast('✅ Admin created & notified!')">Create Admin</button>
+    </div>`},
+  'bulk-create': {title:'Bulk Create Admins', body:`
+    <p style="font-size:13px;color:var(--txt2);margin-bottom:16px;">Upload a CSV file with columns: full_name, email, phone, password, admin_type, jurisdiction_id</p>
+    <div class="fg"><label class="fl">Upload CSV</label><input class="fi" type="file"></div>
+    <div class="fg">
+      <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--txt2);cursor:pointer;">
+        <input type="checkbox" checked> Skip on error
+      </label>
+    </div>
+    <div class="fg">
+      <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--txt2);cursor:pointer;">
+        <input type="checkbox" checked> Send welcome notifications
+      </label>
+    </div>
+    <div class="mo-acts">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-cyan" onclick="closeModal();toast('📤 Batch processing started — 0/5 created')">Start Import</button>
+    </div>`},
+  'transfer': {title:'Transfer Admin Responsibilities', body:`
+    <p style="font-size:12px;color:var(--txt2);margin-bottom:16px;">Transfer responsibilities from one admin to another.</p>
+    <div class="fg"><label class="fl">Source Admin</label><input class="fi" placeholder="Admin ID or name"></div>
+    <div class="transfer-arrow">⟶</div>
+    <div class="fg"><label class="fl">Target Admin</label><input class="fi" placeholder="Admin ID or name"></div>
+    <div class="fg"><label class="fl">Transfer Type</label>
+      <select class="fi"><option>full</option><option>partial</option><option>temporary</option></select></div>
+    <div class="fg"><label class="fl">Reason</label><textarea class="fi" rows="2" placeholder="Reason for transfer…"></textarea></div>
+    <div class="mo-acts">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-cyan" onclick="closeModal();toast('↔ Transfer initiated!')">Execute Transfer</button>
+    </div>`},
+  'add-privilege': {title:'Add Privilege to Admin', body:`
+    <div class="fg"><label class="fl">Admin</label><input class="fi" placeholder="Search admin…"></div>
+    <div class="fg"><label class="fl">Privilege Code</label>
+      <select class="fi">
+        <option>manage_payments</option><option>refund_payments</option>
+        <option>suspend_user</option><option>view_analytics</option>
+        <option>generate_reports</option><option>export_data</option>
+      </select></div>
+    <div class="fg"><label class="fl">Category</label>
+      <select class="fi"><option>payment_management</option><option>user_management</option><option>analytics_view</option></select></div>
+    <div class="fg"><label class="fl">Expires At (optional)</label><input class="fi" type="datetime-local"></div>
+    <div class="mo-acts">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-cyan" onclick="closeModal();toast('🔑 Privilege granted!')">Grant Privilege</button>
+    </div>`},
+  'payment-export': {title:'Export Payments', body:`
+    <div class="fg"><label class="fl">Format</label>
+      <select class="fi"><option>CSV</option><option>Excel</option><option>JSON</option><option>PDF</option></select></div>
+    <div class="fg"><label class="fl">Date From</label><input class="fi" type="date"></div>
+    <div class="fg"><label class="fl">Date To</label><input class="fi" type="date"></div>
+    <div class="fg">
+      <label style="display:flex;gap:8px;align-items:center;font-size:12px;color:var(--txt2);cursor:pointer;">
+        <input type="checkbox" checked> Include refunds & disputes
+      </label>
+    </div>
+    <div class="mo-acts">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-cyan" onclick="closeModal();toast('📤 Export job started — ETA 2.4 seconds')">Start Export</button>
+    </div>`},
+  'create-user': {title:'Create User', body:`
+    <div class="fg"><label class="fl">Full Name</label><input class="fi" placeholder="Full name"></div>
+    <div class="fg"><label class="fl">Email</label><input class="fi" type="email"></div>
+    <div class="fg"><label class="fl">Phone</label><input class="fi" placeholder="+254…"></div>
+    <div class="fg"><label class="fl">Role</label>
+      <select class="fi"><option>member</option><option>group_leader</option><option>secretary</option></select></div>
+    <div class="fg"><label class="fl">University</label><input class="fi" placeholder="University ID"></div>
+    <div class="mo-acts">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-cyan" onclick="closeModal();toast('✅ User created & welcome email sent!')">Create User</button>
+    </div>`},
+  'create-backup': {title:'Create Backup', body:`
+    <div class="fg"><label class="fl">Backup Type</label>
+      <select class="fi"><option>full</option><option>incremental</option><option>config</option></select></div>
+    <div class="fg">
+      <label style="display:flex;gap:8px;margin-bottom:6px;font-size:12px;color:var(--txt2);">Include:</label>
+      <label style="display:flex;gap:8px;align-items:center;font-size:12px;color:var(--txt2);cursor:pointer;margin-bottom:5px;">
+        <input type="checkbox" checked> Database</label>
+      <label style="display:flex;gap:8px;align-items:center;font-size:12px;color:var(--txt2);cursor:pointer;margin-bottom:5px;">
+        <input type="checkbox"> Files</label>
+      <label style="display:flex;gap:8px;align-items:center;font-size:12px;color:var(--txt2);cursor:pointer;">
+        <input type="checkbox" checked> Configuration</label>
+    </div>
+    <div class="fg"><label class="fl">Description (optional)</label><input class="fi" placeholder="Notes about this backup…"></div>
+    <div class="mo-acts">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-cyan" onclick="closeModal();toast('💾 Backup started — processing in background')">Create Backup</button>
+    </div>`},
+  'block-ip': {title:'Block IP Address', body:`
+    <div class="fg"><label class="fl">IP Address</label><input class="fi" placeholder="e.g. 192.168.1.1 or CIDR"></div>
+    <div class="fg"><label class="fl">Reason</label>
+      <select class="fi"><option>brute_force</option><option>spam</option><option>fraud</option><option>other</option></select></div>
+    <div class="fg"><label class="fl">Block Until (optional)</label><input class="fi" type="datetime-local"></div>
+    <div class="fg"><label class="fl">Notes</label><input class="fi" placeholder="Additional notes…"></div>
+    <div class="mo-acts">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-danger" onclick="closeModal();toast('🛡 IP address blocked!')">Block IP</button>
+    </div>`},
+};
+
+function openModal(key) {
+  const m = modals[key];
+  if(!m) return;
+  document.getElementById('modalBody').innerHTML = `<div class="mo-title">${m.title}</div>${m.body}`;
+  document.getElementById('modal').classList.add('on');
+}
+function closeModal(){ document.getElementById('modal').classList.remove('on'); }
+
+// ── TOAST ──
+function toast(msg) {
+  const c = document.getElementById('tc');
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  c.appendChild(t);
+  setTimeout(()=>{ t.style.opacity='0'; t.style.transform='translateX(20px)'; t.style.transition='.25s'; setTimeout(()=>t.remove(),250); }, 3000);
+}
+
+// ── BUILD REVENUE CHART ──
+function buildChart(elId, data, cls='') {
+  const el = document.getElementById(elId);
+  if(!el) return;
+  el.innerHTML = '';
+  const max = Math.max(...data.map(d=>d.v));
+  data.forEach(d => {
+    el.innerHTML += `<div class="bar-col"><div class="bar-el${cls?' '+cls:''}" style="height:${Math.max((d.v/max)*100,4)}px;" title="${d.v}"></div><div class="bar-lbl">${d.l}</div></div>`;
+  });
+}
+
+// ── BUILD TABLES ──
+function buildAdminTable(elId, rows) {
+  const el = document.getElementById(elId);
+  if(!el) return;
+  const typeBadge = {super_admin:'bd-super',regional_admin:'bd-regional',university_admin:'bd-uni',school_admin:'bd-school'};
+  const typeLabel = {super_admin:'Super Admin',regional_admin:'Regional',university_admin:'University',school_admin:'School'};
+  el.innerHTML = `<thead><tr><th>Name</th><th>Type</th><th>Jurisdiction</th><th>Status</th><th>Actions</th><th>Last Active</th></tr></thead><tbody>${
+    rows.map(a=>`<tr>
+      <td><div style="font-weight:600">${a.name}</div><div style="font-size:10px;color:var(--txt3)">${a.email}</div></td>
+      <td><span class="badge ${typeBadge[a.type]||''}">${typeLabel[a.type]||a.type}</span></td>
+      <td style="color:var(--txt2)">${a.region || a.uni || '— Global —'}</td>
+      <td><span class="badge ${a.status==='active'?'bd-active':'bd-suspended'}">${a.status}</span></td>
+      <td style="font-family:monospace;font-size:11px;color:var(--txt2)">${a.actions.toLocaleString()}</td>
+      <td style="color:var(--txt3)">${a.last}</td>
+    </tr>`).join('')
+  }</tbody>`;
+}
+
+function buildPayTable() {
+  const el = document.getElementById('payTbl');
+  if(!el) return;
+  const stBadge = {completed:'bd-completed',pending:'bd-pending',failed:'bd-failed',on_hold:'bd-hold'};
+  const riskBadge = {low:'bd-low',medium:'bd-medium',high:'bd-high'};
+  el.innerHTML = `<thead><tr><th>ID</th><th>User</th><th>Type</th><th>Method</th><th>Amount</th><th>Status</th><th>Risk</th><th>Ref</th><th>Date</th><th>Actions</th></tr></thead><tbody>${
+    payData.map(p=>`<tr>
+      <td style="font-family:monospace;color:var(--txt2)">#${p.id}</td>
+      <td style="font-size:11px">${p.user}</td>
+      <td style="font-size:11px;color:var(--txt2)">${p.type.replace(/_/g,' ')}</td>
+      <td><span class="badge ${p.method==='M-PESA'?'bd-super':'bd-uni'}">${p.method}</span></td>
+      <td style="font-weight:700;font-family:'Anybody',sans-serif">KES ${p.amount}</td>
+      <td><span class="badge ${stBadge[p.status]||''}">${p.status.replace(/_/g,' ')}</span></td>
+      <td><span class="badge ${riskBadge[p.risk]||''}">${p.risk}</span></td>
+      <td style="font-family:monospace;font-size:10px;color:var(--txt3)">${p.ref}</td>
+      <td style="color:var(--txt3);font-size:11px">${p.date}</td>
+      <td>
+        ${p.status==='completed'?`<button class="btn btn-ghost btn-sm" onclick="toast('💳 Refund modal opened')">Refund</button>`:''}
+        ${p.status==='pending'?`<button class="btn btn-ghost btn-sm" onclick="toast('⏸ Hold placed')">Hold</button>`:''}
+        ${p.risk==='high'||p.status==='failed'?`<button class="btn btn-danger btn-sm" onclick="toast('🚩 Payment flagged')">Flag</button>`:''}
+      </td>
+    </tr>`).join('')
+  }</tbody>`;
+}
+
+function buildUserTable() {
+  const el = document.getElementById('userTbl');
+  if(!el) return;
+  el.innerHTML = `<thead><tr><th>Name</th><th>Email</th><th>Role</th><th>University</th><th>Status</th><th>Verified</th><th>Joined</th><th>Actions</th></tr></thead><tbody>${
+    userData.map(u=>`<tr>
+      <td style="font-weight:600">${u.name}</td>
+      <td style="font-size:11px;color:var(--txt2)">${u.email}</td>
+      <td style="font-size:11px">${u.role}</td>
+      <td style="font-size:11px;color:var(--txt2)">${u.uni}</td>
+      <td><span class="badge ${u.status==='active'?'bd-active':'bd-suspended'}">${u.status}</span></td>
+      <td style="text-align:center">${u.verified?'✅':'⚠️'}</td>
+      <td style="font-size:11px;color:var(--txt3)">${u.joined}</td>
+      <td style="display:flex;gap:5px;">
+        <button class="btn btn-ghost btn-sm" onclick="toast('👁 User details loaded')">View</button>
+        ${u.status==='active'?`<button class="btn btn-danger btn-sm" onclick="toast('🚫 User suspended')">Suspend</button>`:
+        `<button class="btn btn-ghost btn-sm" onclick="toast('✅ User activated')">Activate</button>`}
+        ${!u.verified?`<button class="btn btn-ghost btn-sm" onclick="toast('✅ Email verified!')">Verify</button>`:''}
+      </td>
+    </tr>`).join('')
+  }</tbody>`;
+}
+
+function buildBackupTable() {
+  const el = document.getElementById('backupTbl');
+  if(!el) return;
+  el.innerHTML = `<thead><tr><th>Name</th><th>Type</th><th>Size</th><th>Status</th><th>Verified</th><th>Created</th><th>Expires</th><th>Actions</th></tr></thead><tbody>${
+    backupData.map(b=>`<tr>
+      <td style="font-family:monospace;font-size:11px">${b.name}</td>
+      <td><span class="badge ${b.type==='full'?'bd-super':b.type==='incremental'?'bd-regional':'bd-uni'}">${b.type}</span></td>
+      <td style="font-size:12px;color:var(--txt2)">${b.size}</td>
+      <td><span class="badge bd-active">${b.status}</span></td>
+      <td style="text-align:center">${b.verified?'✅':'⚠️'}</td>
+      <td style="font-size:11px;color:var(--txt3)">${b.created}</td>
+      <td style="font-size:11px;color:var(--txt3)">${b.expires}</td>
+      <td style="display:flex;gap:5px;">
+        <button class="btn btn-ghost btn-sm" onclick="toast('📥 Restore initiated…')">Restore</button>
+        <button class="btn btn-danger btn-sm" onclick="toast('🗑 Backup deleted')">Delete</button>
+      </td>
+    </tr>`).join('')
+  }</tbody>`;
+}
+
+// ── BUILD AUDIT LOG ──
+function buildAudit(elId) {
+  const el = document.getElementById(elId);
+  if(!el) return;
+  el.innerHTML = auditData.map(a=>`
+    <div class="audit-item">
+      <div class="audit-ico" style="background:${a.color}">${a.icon}</div>
+      <div style="flex:1;">
+        <div class="audit-action">${a.action}</div>
+        <div class="audit-detail">${a.admin} · ${a.detail}</div>
+      </div>
+      <div class="audit-time">${a.time}</div>
+    </div>`).join('');
+}
+
+// ── BUILD HEALTH ──
+function buildHealth() {
+  const services = [
+    {name:'Database (PostgreSQL)', v:100, color:var('--emerald'), pct:100},
+    {name:'Cache (Redis)', v:99, color:var('--cyan'), pct:99},
+    {name:'M-PESA Gateway', v:100, color:var('--emerald'), pct:100},
+    {name:'Email Service', v:97, color:var('--emerald'), pct:97},
+    {name:'SMS Gateway', v:95, color:var('--amber'), pct:95},
+    {name:'Background Jobs', v:88, color:var('--amber'), pct:88},
+  ];
+  function var_(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+  function var2(v){ return v; }
+
+  const ss = document.getElementById('serviceStatus');
+  if(ss) ss.innerHTML = services.map(s=>`
+    <div class="health-row">
+      <div class="health-lbl">${s.name}</div>
+      <div class="health-bar"><div class="health-fill" style="width:${s.pct}%;background:${s.pct>=97?'var(--emerald)':s.pct>=90?'var(--amber)':'var(--rose)'}"></div></div>
+      <div class="health-val" style="color:${s.pct>=97?'var(--emerald)':s.pct>=90?'var(--amber)':'var(--rose)'}">${s.pct}%</div>
+    </div>`).join('');
+
+  const sm = document.getElementById('sysMetrics');
+  const metrics = [{l:'CPU Usage',v:67,w:'var(--amber)'},{l:'Memory',v:52,w:'var(--cyan)'},{l:'Disk',v:38,w:'var(--emerald)'},{l:'Network I/O',v:24,w:'var(--blue)'}];
+  if(sm) sm.innerHTML = metrics.map(m=>`
+    <div class="health-row">
+      <div class="health-lbl">${m.l}</div>
+      <div class="health-bar"><div class="health-fill" style="width:${m.v}%;background:${m.w}"></div></div>
+      <div class="health-val" style="color:${m.w}">${m.v}%</div>
+    </div>`).join('');
+
+  const qs = document.getElementById('queueStatus');
+  if(qs) qs.innerHTML = `
+    <div style="font-size:28px;font-family:'Anybody',sans-serif;font-weight:800;color:var(--cyan);margin-bottom:4px;">14</div>
+    <div style="font-size:11px;color:var(--txt2);margin-bottom:14px;">Items in queue</div>
+    <div style="font-size:12px;color:var(--txt2);display:flex;flex-direction:column;gap:6px;">
+      <div style="display:flex;justify-content:space-between"><span>Processing</span><strong style="color:var(--txt)">3</strong></div>
+      <div style="display:flex;justify-content:space-between"><span>Pending</span><strong style="color:var(--txt)">11</strong></div>
+      <div style="display:flex;justify-content:space-between"><span>Failed (24h)</span><strong style="color:var(--rose)">0</strong></div>
+    </div>
+    <button class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:12px;" onclick="toast('🧹 Queue cleared!')">Clear Failed</button>`;
+
+  const cs = document.getElementById('cacheStatus');
+  if(cs) cs.innerHTML = `
+    <div style="font-size:28px;font-family:'Anybody',sans-serif;font-weight:800;color:var(--emerald);margin-bottom:4px;">97.3%</div>
+    <div style="font-size:11px;color:var(--txt2);margin-bottom:14px;">Cache hit rate</div>
+    <div style="font-size:12px;color:var(--txt2);display:flex;flex-direction:column;gap:6px;">
+      <div style="display:flex;justify-content:space-between"><span>Memory</span><strong style="color:var(--txt)">128 MB / 512 MB</strong></div>
+      <div style="display:flex;justify-content:space-between"><span>Items</span><strong style="color:var(--txt)">8,421</strong></div>
+      <div style="display:flex;justify-content:space-between"><span>Evictions</span><strong style="color:var(--txt)">34</strong></div>
+    </div>
+    <button class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:12px;" onclick="toast('🧹 Cache flushed!')">Flush Cache</button>`;
+
+  // Dashboard health summary
+  const hs = document.getElementById('healthSummary');
+  if(hs) hs.innerHTML = services.map(s=>`
+    <div class="health-row">
+      <div class="si"><div class="si-dot ${s.pct>=97?'si-green':s.pct>=90?'si-amber':'si-red'}"></div><span style="font-size:12px;">${s.name}</span></div>
+      <div style="font-size:11px;color:${s.pct>=97?'var(--emerald)':s.pct>=90?'var(--amber)':'var(--rose)'};">${s.pct}%</div>
+    </div>`).join('');
+}
+
+// ── BUILD SECURITY ──
+function buildSecurity() {
+  const ipl = document.getElementById('ipBlockList');
+  const ips = [
+    {ip:'41.90.65.xx', reason:'brute_force', blocked:'2 hrs ago', until:'Permanent'},
+    {ip:'196.207.8.xx', reason:'spam', blocked:'1 day ago', until:'2025-04-20'},
+    {ip:'102.219.3.xx', reason:'fraud', blocked:'3 days ago', until:'2025-06-01'},
+  ];
+  if(ipl) ipl.innerHTML = ips.map(ip=>`
+    <div class="ip-item">
+      <div class="ip-addr">${ip.ip}</div>
+      <span class="badge bd-rose">${ip.reason}</span>
+      <div style="font-size:10px;color:var(--txt3)">Until: ${ip.until}</div>
+      <button class="btn btn-ghost btn-sm" onclick="toast('✅ IP ${ip.ip} unblocked')">Unblock</button>
+    </div>`).join('');
+
+  const sa = document.getElementById('secAlerts');
+  const alerts = [
+    {msg:'3 failed login attempts from 41.90.xx.xx', time:'5 min ago', level:'high'},
+    {msg:'Unusual M-PESA transaction pattern detected', time:'2 hrs ago', level:'medium'},
+    {msg:'Admin session from new device: James Odhiambo', time:'3 hrs ago', level:'low'},
+  ];
+  if(sa) sa.innerHTML = alerts.map(a=>`
+    <div class="tl-item">
+      <div class="tl-dot" style="background:${a.level==='high'?'rgba(244,63,94,.15)':a.level==='medium'?'rgba(245,158,11,.15)':'rgba(16,185,129,.15)'}">
+        ${a.level==='high'?'🚨':a.level==='medium'?'⚠️':'ℹ️'}
+      </div>
+      <div style="flex:1;">
+        <div class="tl-text">${a.msg}</div>
+        <div class="tl-meta">${a.time}</div>
+      </div>
+      <span class="badge ${a.level==='high'?'bd-high':a.level==='medium'?'bd-medium':'bd-low'}">${a.level}</span>
+    </div>`).join('');
+}
+
+// ── BUILD PRIVILEGES ──
+function buildPrivileges() {
+  const pm = document.getElementById('privMatrix');
+  if(pm) {
+    pm.innerHTML = Object.entries(privGroups).map(([cat,privs])=>`
+      <div class="priv-cat">
+        <div class="priv-cat-label">${cat}</div>
+        <div class="priv-list">${privs.map(p=>`<span class="priv-tag">✓ ${p}</span>`).join('')}</div>
+      </div>`).join('');
+  }
+
+  const dp = document.getElementById('defaultPrivs');
+  const roles = {
+    'Regional Admin': ['view_analytics','manage_complaints','approve_advertisements'],
+    'University Admin': ['view_payments','approve_group','manage_complaints'],
+    'School Admin': ['create_resource','view_groups','approve_resource'],
+  };
+  if(dp) dp.innerHTML = Object.entries(roles).map(([role,privs])=>`
+    <div style="margin-bottom:14px;">
+      <div style="font-size:11px;font-weight:700;color:var(--txt2);margin-bottom:6px;">${role}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:3px;">${privs.map(p=>`<span class="priv-tag">${p}</span>`).join('')}</div>
+    </div>`).join('');
+}
+
+// ── BUILD RECON ──
+function buildRecon() {
+  const rs = document.getElementById('reconStats');
+  if(!rs) return;
+  const stats = [
+    {l:'Total Payments',v:'600',c:'var(--txt)'},
+    {l:'Total Amount',v:'KES 84,200',c:'var(--cyan)'},
+    {l:'✅ Matched',v:'481 (80%)',c:'var(--emerald)'},
+    {l:'❌ Unmatched',v:'119 (20%)',c:'var(--rose)'},
+    {l:'⚠️ Discrepancies',v:'7',c:'var(--amber)'},
+  ];
+  rs.innerHTML = stats.map(s=>`
+    <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:12px;">
+      <span style="color:var(--txt2)">${s.l}</span>
+      <strong style="color:${s.c}">${s.v}</strong>
+    </div>`).join('') + `<button class="btn btn-cyan" style="width:100%;justify-content:center;margin-top:14px;" onclick="toast('📊 Full report downloaded!')">Download Full Report</button>`;
+}
+
+function runRecon() {
+  toast('⚖️ Reconciliation running… 0/600 processed');
+  setTimeout(()=>toast('✅ Reconciliation complete — 481 matched, 119 unmatched'),1500);
+}
+
+// ── BUILD ANALYTICS ──
+function buildAnalytics() {
+  buildChart('growthChart', [
+    {l:'Mar 1',v:142},{l:'Mar 5',v:198},{l:'Mar 10',v:163},{l:'Mar 15',v:234},
+    {l:'Mar 20',v:187},{l:'Mar 25',v:256},{l:'Today',v:301}
+  ], 'v2');
+
+  const ptb = document.getElementById('payTypeBreakdown');
+  const types = [{t:'Group Subscription',v:48,amt:'KES 59,760'},{t:'Solo Learner',v:28,amt:'KES 34,860'},{t:'Public Event',v:14,amt:'KES 17,430'},{t:'Extra Member',v:10,amt:'KES 12,450'}];
+  if(ptb) ptb.innerHTML = types.map(t=>`
+    <div style="margin-bottom:14px;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;">
+        <span>${t.t}</span><span style="color:var(--txt2)">${t.amt} · ${t.v}%</span>
+      </div>
+      <div class="prog"><div class="prog-fill" style="width:${t.v}%;background:linear-gradient(90deg,var(--cyan),var(--blue))"></div></div>
+    </div>`).join('');
+}
+
+// ── BUILD CONFIG ──
+function buildConfig() {
+  const ff = document.getElementById('featureFlags');
+  const flags = [
+    {name:'OTP Login (Super Admin)',on:true},{name:'M-PESA Integration',on:true},
+    {name:'Bank Transfer Payments',on:false},{name:'Public Events',on:true},
+    {name:'Advertisement System',on:true},{name:'Gamification',on:true},
+    {name:'Solo Learner Mode',on:true},{name:'Card Payments',on:false},
+  ];
+  if(ff) ff.innerHTML = flags.map(f=>`
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);">
+      <span style="font-size:12px;color:var(--txt2)">${f.name}</span>
+      <div class="toggle" onclick="this.classList.toggle('on');toast('🚩 Flag toggled!')"
+        style="width:36px;height:20px;border-radius:10px;background:${f.on?'var(--cyan)':'var(--panel2)'};cursor:pointer;position:relative;transition:background .2s;flex-shrink:0;">
+        <div style="position:absolute;top:3px;${f.on?'right:3px':'left:3px'};width:14px;height:14px;border-radius:50%;background:#fff;transition:left .2s,right .2s"></div>
+      </div>
+    </div>`).join('');
+}
+
+// ── BUILD ADMIN BY TYPE/STATUS ──
+function buildAdminStats() {
+  const abt = document.getElementById('adminByType');
+  const types = [{t:'Super Admin',c:1,col:'var(--cyan)'},{t:'Regional',c:3,col:'var(--blue)'},{t:'University',c:5,col:'var(--violet)'},{t:'School',c:3,col:'var(--amber)'}];
+  if(abt) abt.innerHTML = types.map(t=>`
+    <div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);">
+      <div style="width:8px;height:8px;border-radius:50%;background:${t.col};flex-shrink:0;"></div>
+      <span style="font-size:12px;flex:1">${t.t}</span>
+      <strong style="font-family:'Anybody',sans-serif;color:${t.col}">${t.c}</strong>
+    </div>`).join('');
+
+  const abs = document.getElementById('adminByStatus');
+  const stats2 = [{t:'Active',c:11,col:'var(--emerald)'},{t:'Suspended',c:1,col:'var(--rose)'},{t:'Pending',c:0,col:'var(--amber)'}];
+  if(abs) abs.innerHTML = stats2.map(s=>`
+    <div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);">
+      <div style="width:8px;height:8px;border-radius:50%;background:${s.col};flex-shrink:0;"></div>
+      <span style="font-size:12px;flex:1">${s.t}</span>
+      <strong style="font-family:'Anybody',sans-serif;color:${s.col}">${s.c}</strong>
+    </div>`).join('');
+
+  const aa = document.getElementById('adminActivity');
+  if(aa) aa.innerHTML = `
+    <div style="text-align:center;margin-bottom:10px;">
+      <div style="font-family:'Anybody',sans-serif;font-size:36px;font-weight:800;color:var(--cyan)">8</div>
+      <div style="font-size:11px;color:var(--txt2)">Admins active in last 24h</div>
+    </div>
+    <div style="font-size:12px;color:var(--txt2);display:flex;flex-direction:column;gap:5px;">
+      <div style="display:flex;justify-content:space-between;"><span>Total actions (24h)</span><strong style="color:var(--txt)">234</strong></div>
+      <div style="display:flex;justify-content:space-between;"><span>Avg per admin</span><strong style="color:var(--txt)">19.5</strong></div>
+      <div style="display:flex;justify-content:space-between;"><span>Most active</span><strong style="color:var(--cyan)">James O.</strong></div>
+    </div>`;
+}
+
+// ── INIT ──
+function init() {
+  buildChart('revChart', [
+    {l:'Mon',v:12400},{l:'Tue',v:18200},{l:'Wed',v:15800},{l:'Thu',v:21000},{l:'Fri',v:19500},{l:'Sat',v:8200},{l:'Sun',v:9100}
+  ]);
+
+  buildAdminTable('adminTbl', adminData.slice(0,4));
+  buildAdminTable('adminFullTbl', adminData);
+  buildPayTable();
+  buildUserTable();
+  buildBackupTable();
+  buildAudit('actLog');
+  buildAudit('auditFull');
+  buildHealth();
+  buildSecurity();
+  buildPrivileges();
+  buildRecon();
+  buildAnalytics();
+  buildConfig();
+  buildAdminStats();
+}
+
+init();
+</script>
+</body>
+</html>
